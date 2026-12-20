@@ -2,6 +2,19 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v5
+
+Tavily and Composio, wired against the official specs.
+
+- Tavily client rewritten to the published spec (checked Dec 2026): `search_depth=basic`, `/extract` with `format=text`, `failed_results` handled, search snippet used as fallback evidence for the same URL, only https allowlisted hosts are fetched or cited, 429 retried once (Retry-After capped at 5 s), 401/432/433 fail fast, text capped at 200k chars, errors never contain the key. Per-incident call cap kept.
+- Composio live path wired through the Tool Router (`composio.create(...)`, `session.execute("GITHUB_CREATE_AN_ISSUE", ...)`, `session.search(...)` for discovery). Signatures verified by installing composio 0.37 and introspecting; the SDK is imported lazily and lives in `requirements-live.txt`.
+- Live-write safety, enforced in the client and the API: `DRY_RUN=false` + Composio key + non-empty `ALLOWED_REPOS` containing the repo + human approval; only `github/create_issue`; length caps; the body is re-scanned and refused if anything would still be redacted. Refusals happen BEFORE the one-time token is spent; a failed live call spends it (must be re-approved).
+- `/healthz`: `composio_live_wired: true`, `composio_live_tested: false`; the UI header shows "wired, untested".
+- New: `scripts/smoke_tavily.py`, `scripts/smoke_composio.py` (read-only discovery, connect a test GitHub account, create one test issue after typing the repo name), `docs/live-integration-notes.md`.
+- Tests: mocked-HTTP tests for Tavily (request shape, allowlist, fallbacks, retries, caps, key never leaked), fake-SDK tests for Composio and the API paths. Both allowlist guards were mutation-checked (tests fail when the guard is removed).
+
+Not changed: Nebius client still untested live, nothing here has been run against the real Tavily or Composio service, replay responses still synthetic placeholders, tiling never run against the real model.
+
 ## v4
 
 Fixtures, tiling, quieter tests.

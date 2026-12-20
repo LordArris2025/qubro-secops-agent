@@ -16,7 +16,7 @@ async function api(path, opts) {
 async function init() {
   try {
     const h = await api("/healthz");
-    $("mode").textContent = `${h.version} | ${h.mode} mode | dry-run ${h.dry_run ? "ON" : "OFF"} | Composio live: ${h.composio_live_wired ? "wired" : "not wired"}`;
+    $("mode").textContent = `${h.version} | ${h.mode} mode | dry-run ${h.dry_run ? "ON" : "OFF"} | Composio live: ${h.composio_live_wired ? (h.composio_live_tested ? "tested" : "wired, untested") : "not wired"}`;
   } catch (e) { $("mode").textContent = "backend unreachable"; }
   try {
     const list = await api("/api/v1/fixtures");

@@ -1,0 +1,3 @@
+# Only needed for live Composio calls (REPLAY_MODE and DRY_RUN do not import it).
+-r requirements.txt
+composio>=0.37

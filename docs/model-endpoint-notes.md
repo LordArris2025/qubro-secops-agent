@@ -23,3 +23,5 @@ Tiling of large screenshots is implemented (`app/core/tiling.py`, settings `TILE
 
 `app/clients/nebius.py` assumes the OpenAI-compatible `/chat/completions` shape with an `image_url` data URL.
 Change it here and in the client if the real API differs.
+
+See also docs/live-integration-notes.md for Tavily and Composio (what was checked against official docs, and the first live run).

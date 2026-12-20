@@ -144,13 +144,13 @@ def test_api_full_flow_dry_run(client):
     assert audit["chain_ok"] and any(e["event"] == "executed" for e in audit["entries"])
 
 
-def test_api_live_execute_is_not_wired_and_says_so(settings):
-    c = TestClient(create_app(settings.model_copy(update={"dry_run": False})))
+def test_api_live_execute_without_a_composio_key_is_refused_before_the_token_is_spent(settings):
+    c = TestClient(create_app(settings.model_copy(update={"dry_run": False, "composio_api_key": ""})))
     inc = start(c, "f01-gateway-beacon")
     iid = inc["incident_id"]
     c.post(f"/api/v1/incidents/{iid}/approve", json={"payload_sha256": inc["payload_sha256"], "approver": "a"})
     r = c.post(f"/api/v1/incidents/{iid}/execute")
-    assert r.status_code == 501 and "not wired" in r.json()["error"]
+    assert r.status_code == 422 and "COMPOSIO_API_KEY" in r.json()["error"]
 
 
 def test_api_rejects_bad_uploads_and_unknown_fixture(client):
@@ -163,7 +163,7 @@ def test_api_rejects_bad_uploads_and_unknown_fixture(client):
 
 def test_api_healthz_is_honest_about_composio(client):
     h = client.get("/healthz").json()
-    assert h["mode"] == "replay" and h["composio_live_wired"] is False
+    assert h["mode"] == "replay" and h["composio_live_wired"] is True and h["composio_live_tested"] is False
     assert "NEBIUS" not in json.dumps(h)
 
 

@@ -9,9 +9,9 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.clients.composio_gh import ComposioGitHub, ComposioNotWired
+from app.clients.composio_gh import ComposioError, ComposioGitHub, ComposioNotWired, ComposioRefused
 from app.clients.nebius import NebiusClient, NebiusError
-from app.clients.tavily import TavilyClient
+from app.clients.tavily import TavilyClient, TavilyError
 from app.config import ROOT, Settings, load_settings
 from app.core.approval import ApprovalError, ApprovalGate
 from app.core.audit import AuditLog
@@ -22,13 +22,13 @@ UI_DIR = ROOT / "app" / "ui"
 MAX_FILES = 6
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, composio: ComposioGitHub | None = None) -> FastAPI:
     s = settings or load_settings()
     app = FastAPI(title="Qubro SecOps Agent", version=(ROOT / "VERSION").read_text().strip())
     audit = AuditLog(s.data_dir / "audit.jsonl")
     s.data_dir.mkdir(parents=True, exist_ok=True)
     gate = ApprovalGate(s.approval_secret, s.approval_ttl_seconds, db_path=s.data_dir / "approvals.db")
-    composio = ComposioGitHub(s)
+    composio = composio or ComposioGitHub(s)
     incidents: dict[str, dict] = {}
 
     def _clients():
@@ -54,7 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
         except PipelineError as exc:
             raise HTTPException(exc.status, exc.message) from exc
-        except NebiusError as exc:
+        except (NebiusError, TavilyError) as exc:
             raise HTTPException(502, str(exc)) from exc
         record = {"result": res, "events": events, "token": None, "executed": None}
         incidents[res.incident_id] = record
@@ -69,7 +69,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "nebius_configured": bool(s.nebius_api_key and s.nebius_base_url and s.nebius_model),
             "tavily_configured": bool(s.tavily_api_key),
             "composio_configured": bool(s.composio_api_key),
-            "composio_live_wired": False,
+            "composio_live_wired": True,
+            "composio_live_tested": False,
         }
 
     @app.get("/api/v1/fixtures")
@@ -152,6 +153,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if rec["token"] is None or res.action_payload is None:
             raise HTTPException(409, "not approved")
         payload = res.action_payload
+        if not s.dry_run:
+            # Local safety rules run BEFORE the one-time token is spent, so a refusal can be fixed and retried.
+            try:
+                composio.check_payload(payload)
+            except ComposioRefused as exc:
+                audit.append("execute_refused", {"incident_id": incident_id, "reason": str(exc)})
+                raise HTTPException(422, f"refused: {exc}") from exc
         try:
             gate.verify_and_consume(rec["token"], payload, s.allowed_repos)
         except ApprovalError as exc:
@@ -160,10 +168,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             out = composio.create_issue(payload, s.dry_run)
         except ComposioNotWired as exc:
-            audit.append("execute_failed", {"incident_id": incident_id, "reason": "composio_not_wired"})
+            audit.append("execute_failed", {"incident_id": incident_id, "reason": "composio_sdk_missing"})
             raise HTTPException(501, str(exc)) from exc
+        except (ComposioRefused, ComposioError) as exc:
+            # The one-time token is already spent: a failed live call must be re-approved, never silently retried.
+            audit.append("execute_failed", {"incident_id": incident_id, "reason": str(exc)})
+            raise HTTPException(502 if isinstance(exc, ComposioError) else 422, str(exc)) from exc
         rec["executed"] = out
-        audit.append("executed", {"incident_id": incident_id, "dry_run": s.dry_run, "live_composio_call": out.get("live_composio_call", False)})
+        audit.append("executed", {"incident_id": incident_id, "dry_run": s.dry_run, "live_composio_call": out.get("live_composio_call", False),
+                                  "issue_url": out.get("issue_url")})
         return out
 
     @app.get("/api/v1/audit/{incident_id}")
