@@ -1,3 +1,7 @@
+<p align="center"><img src="docs/assets/banner.jpg" alt="Qubro SecOps Agent" width="820"></p>
+
+<p align="center"><img src="docs/assets/logo-256.png" alt="Qubro SecOps Agent logo" width="96"></p>
+
 # Qubro SecOps Agent
 
 Evidence-grounded, multimodal SecOps triage with human-approved remediation.
@@ -12,7 +16,7 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v2) - read this first
+## Status (v3) - read this first
 
 | Area | State |
 |---|---|

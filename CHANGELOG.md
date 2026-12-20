@@ -2,6 +2,15 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v3
+
+Branding.
+
+- Logo (shield-and-eye emblem), favicon and banner added under `docs/assets/` and `app/ui/`; used in the UI header, browser tab icon and README.
+- Image source: provided by the project owner (original artwork for this project).
+
+Not changed: code behaviour. Nebius/Tavily clients still untested live, Composio still dry-run only, replay responses still synthetic placeholders, tiling fallback still not implemented.
+
 ## v2
 
 Pre-lock hardening (review of v1).
