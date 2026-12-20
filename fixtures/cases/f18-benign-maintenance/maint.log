@@ -1,0 +1,3 @@
+2027-01-31T01:00:00Z backup-01 cron[1]: nightly backup started
+2027-01-31T01:14:10Z backup-01 cron[1]: nightly backup finished ok, 41 GB
+2027-01-31T01:15:00Z cam-gw-01 sshd[9]: Accepted publickey for svc-maint from 10.20.0.5 (scheduled maintenance window MW-114)

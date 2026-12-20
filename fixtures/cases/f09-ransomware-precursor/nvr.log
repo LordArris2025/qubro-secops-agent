@@ -1,0 +1,4 @@
+2027-01-22T22:40:02Z nvr-01 proc[3301]: vssadmin delete shadows /all /quiet started by svc-backup
+2027-01-22T22:40:05Z nvr-01 proc[3304]: bcdedit /set recoveryenabled no started by svc-backup
+2027-01-22T22:39:10Z nvr-01 sshd[900]: Accepted password for svc-backup from 203.0.113.81 port 52100
+2027-01-22T22:41:00Z nvr-01 agent[12]: backup agent 6.1.0 (CVE-2099-1009 affects versions before 6.1.2)

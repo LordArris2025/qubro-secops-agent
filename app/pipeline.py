@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from app.config import Settings
 from app.core import graph as graphmod
 from app.core import overlay as overlaymod
+from app.core import tiling
 from app.core.approval import payload_sha256
 from app.core.audit import AuditLog
 from app.core.scoring import score_severity
@@ -127,7 +128,14 @@ def run_pipeline(
         mode = "live"
         if nebius is None:
             raise PipelineError(503, "live mode requires a Nebius client")
-        raw_triage, model_meta = nebius.triage(text_blocks, image_bytes)
+        if image_bytes:
+            raw_triage, model_meta = tiling.triage_with_tiling(
+                nebius, text_blocks, image_bytes, max_side=settings.tile_max_side, tile_size=settings.tile_size,
+                overlap=settings.tile_overlap, max_tiles=settings.tile_max)
+            if model_meta.get("tiled"):
+                warnings.append(f"large image: analysed as overview + {model_meta['tiles']} tiles")
+        else:
+            raw_triage, model_meta = nebius.triage(text_blocks, image_bytes)
         model_meta = {**model_meta, "mode": "live"}
     triage = TriageResult.model_validate(raw_triage)
     triage = triage.model_copy(update={"incident_id": incident_id})

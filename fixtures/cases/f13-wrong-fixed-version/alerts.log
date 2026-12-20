@@ -1,0 +1,2 @@
+2027-01-26T09:01:00Z cam-gw-01 sshd[811]: Accepted password for svc-maint from 203.0.113.91 port 50111
+2027-01-26T09:01:30Z cam-gw-01 firmware-agent[902]: running version 2.4.0 (CVE-2099-1013 affects versions before 2.5.0)

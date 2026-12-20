@@ -51,6 +51,11 @@ class Settings(BaseModel):
     max_tavily_calls: int = 5
     blast_hops: int = 2
     asset_criticality: str = "medium"  # low | medium | high
+    # Tiling fallback for large screenshots (live mode only)
+    tile_max_side: int = 2048   # longest side above this triggers tiling
+    tile_size: int = 1280
+    tile_overlap: float = 0.15
+    tile_max: int = 6           # cap on full-resolution tile calls per image
 
     def effective_citation_domains(self) -> list[str]:
         domains = list(self.citation_domains)
@@ -78,6 +83,10 @@ def load_settings(use_dotenv: bool = True) -> Settings:
         allow_unredacted_images=_bool(env("ALLOW_UNREDACTED_IMAGES"), False),
         redact_ips=(env("REDACT_IPS") or "public").lower(),
         approval_ttl_seconds=int(env("APPROVAL_TTL_SECONDS") or 600),
+        tile_max_side=int(env("TILE_MAX_SIDE") or 2048),
+        tile_size=int(env("TILE_SIZE") or 1280),
+        tile_overlap=float(env("TILE_OVERLAP") or 0.15),
+        tile_max=int(env("TILE_MAX") or 6),
     )
     if env("APPROVAL_SECRET"):
         kwargs["approval_secret"] = env("APPROVAL_SECRET")

@@ -1,0 +1,32 @@
+{
+  "evidence_sha256": "64847f6ded6c86fe4791255772e45146016ce3afc99a4c952b6d1e3183be3dca",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "log"
+    ],
+    "iocs": [],
+    "visual_findings": [],
+    "hypotheses": [],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [],
+    "claims": []
+  },
+  "tavily": {}
+}

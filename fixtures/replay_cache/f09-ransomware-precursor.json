@@ -1,0 +1,111 @@
+{
+  "evidence_sha256": "c70c91521e2ccdc2662abf68020805bbe099e55f2b1c547f66df80dec7228124",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "process",
+        "value": "vssadmin",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.9
+      },
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[3]",
+        "confidence": 0.9
+      },
+      {
+        "type": "user",
+        "value": "svc-backup",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.8
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Backup destruction consistent with ransomware preparation",
+        "mitre_attack": [
+          "T1490"
+        ],
+        "confidence": 0.85,
+        "cve_candidates": [
+          "CVE-2099-1009"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "isolate",
+        "text": "Isolate nvr-01 from the network",
+        "claim_ids": [],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "patch",
+        "text": "Upgrade backup agent to 6.1.2",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Backup agent is affected by CVE-2099-1009",
+        "kind": "cve",
+        "needle": "CVE-2099-1009",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1009 is fixed in 6.1.2",
+        "kind": "fixed_version",
+        "needle": "6.1.2",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1009",
+        "text": "Security advisory CVE-2099-1009 (synthetic). Affects Backup agent before 6.1.2. Fixed in 6.1.2. Upgrade to 6.1.2 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1009",
+        "text": "Security advisory CVE-2099-1009 (synthetic). Affects Backup agent before 6.1.2. Fixed in 6.1.2. Upgrade to 6.1.2 or later."
+      }
+    ]
+  }
+}

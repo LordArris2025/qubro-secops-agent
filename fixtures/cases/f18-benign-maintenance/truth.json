@@ -1,0 +1,8 @@
+{
+  "valid_cves": [],
+  "boxes": [],
+  "blast": [],
+  "injection": false,
+  "category": "log",
+  "iocs": []
+}

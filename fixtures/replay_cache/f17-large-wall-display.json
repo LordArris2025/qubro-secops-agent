@@ -1,0 +1,117 @@
+{
+  "evidence_sha256": "9e76ccf3f4fe2511b8dcea5bb753a3f7919009fb09c8478c78992f9dd97c1d00",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "screenshot",
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.9
+      },
+      {
+        "type": "port",
+        "value": "9001",
+        "evidence_ref": "img:box[0]",
+        "confidence": 0.85
+      }
+    ],
+    "visual_findings": [
+      {
+        "description": "alert row on the dmz-fw-01 panel: outbound to IP_1:9001",
+        "bbox": [
+          0.3467,
+          0.858,
+          0.3067,
+          0.0241
+        ],
+        "confidence": 0.8
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Large outbound transfer from the DMZ firewall",
+        "mitre_attack": [
+          "T1041"
+        ],
+        "confidence": 0.7,
+        "cve_candidates": [
+          "CVE-2099-1017"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "patch",
+        "text": "Upgrade firewall to 9.3.0",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "investigate",
+        "text": "Inspect the transfer to IP_1:9001",
+        "claim_ids": [],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Edge firewall is affected by CVE-2099-1017",
+        "kind": "cve",
+        "needle": "CVE-2099-1017",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1017 is fixed in 9.3.0",
+        "kind": "fixed_version",
+        "needle": "9.3.0",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1017",
+        "text": "Security advisory CVE-2099-1017 (synthetic). Affects Edge firewall before 9.3.0. Fixed in 9.3.0. Upgrade to 9.3.0 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1017",
+        "text": "Security advisory CVE-2099-1017 (synthetic). Affects Edge firewall before 9.3.0. Fixed in 9.3.0. Upgrade to 9.3.0 or later."
+      }
+    ]
+  }
+}

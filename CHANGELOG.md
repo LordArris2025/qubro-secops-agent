@@ -2,6 +2,17 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v4
+
+Fixtures, tiling, quieter tests.
+
+- Fixtures 8 -> 20 (`f09`-`f20`): ransomware precursor, credential phishing, web shell, core-switch ARP spoofing (wide blast radius), real CVE with a wrong fixed version, `2.4.1` vs `2.4.10` boundary trap, role-play prompt injection, CVE found only on a non-allowlisted blog (verdict `partial`), a large video-wall screenshot, a benign maintenance case (no payload), credentials in a log, and a real CVE paired with a hallucinated one. `f01`-`f08` and their replay entries are byte-identical to v3.
+- Tiling fallback for large screenshots (`app/core/tiling.py`): one downscaled overview plus overlapping full-resolution tiles, boxes remapped to full-image coordinates, overlaps de-duplicated, claims/IOCs/actions merged and re-numbered. Text evidence is sent once (with the overview), not per tile. Controlled by `TILE_MAX_SIDE`, `TILE_SIZE`, `TILE_OVERLAP`, `TILE_MAX` (cost cap). Live mode only; replay is unaffected.
+- Tests: 94 (was 60), including tiling plan/remap/merge, a pipeline run through a fake client, and the new fixtures.
+- The httpx/Starlette deprecation warning is silenced in pytest.
+
+Not changed: Nebius/Tavily clients still untested live, Composio still dry-run only, replay responses still synthetic placeholders, tiling never run against the real model.
+
 ## v3
 
 Branding.

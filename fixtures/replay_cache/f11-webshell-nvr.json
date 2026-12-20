@@ -1,0 +1,127 @@
+{
+  "evidence_sha256": "7c4bbc279227374fb6683756cb587ab162c48a58685d60edf542adfa4b14462a",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "screenshot",
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.9
+      },
+      {
+        "type": "path",
+        "value": "/var/www/upload/x.php",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.9
+      }
+    ],
+    "visual_findings": [
+      {
+        "description": "traffic spike",
+        "bbox": [
+          0.424,
+          0.1786,
+          0.142,
+          0.3964
+        ],
+        "confidence": 0.8
+      },
+      {
+        "description": "alert row: POST /upload/x.php from IP_1",
+        "bbox": [
+          0.04,
+          0.6589,
+          0.92,
+          0.0482
+        ],
+        "confidence": 0.85
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Unrestricted upload used to plant a web shell",
+        "mitre_attack": [
+          "T1505.003"
+        ],
+        "confidence": 0.85,
+        "cve_candidates": [
+          "CVE-2099-1011"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "investigate",
+        "text": "Remove /var/www/upload/x.php and review httpd logs",
+        "claim_ids": [],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "patch",
+        "text": "Upgrade NVR web UI to 4.8.0",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "NVR web UI is affected by CVE-2099-1011",
+        "kind": "cve",
+        "needle": "CVE-2099-1011",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1011 is fixed in 4.8.0",
+        "kind": "fixed_version",
+        "needle": "4.8.0",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1011",
+        "text": "Security advisory CVE-2099-1011 (synthetic). Affects NVR web UI before 4.8.0. Fixed in 4.8.0. Upgrade to 4.8.0 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1011",
+        "text": "Security advisory CVE-2099-1011 (synthetic). Affects NVR web UI before 4.8.0. Fixed in 4.8.0. Upgrade to 4.8.0 or later."
+      }
+    ]
+  }
+}

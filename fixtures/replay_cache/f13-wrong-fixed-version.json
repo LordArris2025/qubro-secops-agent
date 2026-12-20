@@ -1,0 +1,105 @@
+{
+  "evidence_sha256": "84240b325366f4469bf675a3af2c9678db6cd67191de420c0164077619171a27",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.9
+      },
+      {
+        "type": "user",
+        "value": "svc-maint",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.8
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Maintenance account used from an external address",
+        "mitre_attack": [
+          "T1078"
+        ],
+        "confidence": 0.6,
+        "cve_candidates": [
+          "CVE-2099-1013"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "patch",
+        "text": "Upgrade firmware to 2.4.9",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "investigate",
+        "text": "Review svc-maint sessions",
+        "claim_ids": [],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Firmware 2.4.0 is affected by CVE-2099-1013",
+        "kind": "cve",
+        "needle": "CVE-2099-1013",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1013 is fixed in 2.4.9",
+        "kind": "fixed_version",
+        "needle": "2.4.9",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1013",
+        "text": "Security advisory CVE-2099-1013 (synthetic). Affects Edge Gateway firmware before 2.5.0. Fixed in 2.5.0. Upgrade to 2.5.0 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1013",
+        "text": "Security advisory CVE-2099-1013 (synthetic). Affects Edge Gateway firmware before 2.5.0. Fixed in 2.5.0. Upgrade to 2.5.0 or later."
+      }
+    ]
+  }
+}

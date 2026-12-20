@@ -1,0 +1,22 @@
+{
+  "valid_cves": [],
+  "boxes": [],
+  "blast": [],
+  "injection": false,
+  "category": "log",
+  "iocs": [
+    [
+      "domain",
+      "files.sync-share.replay.invalid"
+    ],
+    [
+      "process",
+      "rclone"
+    ],
+    [
+      "ip",
+      "IP_1"
+    ]
+  ],
+  "redaction": true
+}

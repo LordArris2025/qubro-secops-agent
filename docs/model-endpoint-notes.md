@@ -19,7 +19,7 @@ Day 2 vision smoke test (go/no-go for the overlay feature):
 3. Decide: overlay leads the demo, or fall back to tiled screenshots, or IOC list only.
 4. Write the verdict and the chosen fallback here. **This is a recorded go/no-go decision, not a pass/fail threshold**: there is no minimum overlay hit rate for the Day 2 exit. The 0.70 `overlay_hit_rate` is a Day 6 goal measured after any tiling.
 
-Tiling of large screenshots is **not implemented yet**; build it only if the smoke test says it is needed.
+Tiling of large screenshots is implemented (`app/core/tiling.py`, settings `TILE_*`) but **untested against the real model**. Fixture `f17-large-wall-display` (3000x1120) exercises it. Check on Day 2 whether the overview alone is enough; keep `TILE_MAX` low to cap cost.
 
 `app/clients/nebius.py` assumes the OpenAI-compatible `/chat/completions` shape with an `image_url` data URL.
 Change it here and in the client if the real API differs.

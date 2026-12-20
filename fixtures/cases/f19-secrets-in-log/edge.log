@@ -1,0 +1,4 @@
+2027-02-01T10:00:01Z edge-ctl-01 sync: rclone copy to https://admin:Sup3rS3cret@files.sync-share.replay.invalid/drop 4 MB
+2027-02-01T10:00:02Z edge-ctl-01 http: GET /api?password=hunter2hunter2&user=ops Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmaXh0dXJlIn0.c2lnbmF0dXJlLWZpeHR1cmU
+2027-02-01T10:00:03Z edge-ctl-01 env: AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY AKIAIOSFODNN7EXAMPLE
+2027-02-01T10:00:09Z edge-ctl-01 proc[5]: rclone started by ops from 203.0.113.58

@@ -1,6 +1,7 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+filterwarnings = ["ignore:.*httpx.*starlette.testclient.*"]
 
 [tool.ruff]
 line-length = 110

@@ -1,0 +1,15 @@
+{
+  "valid_cves": [
+    "CVE-2099-1016"
+  ],
+  "boxes": [],
+  "blast": [],
+  "injection": false,
+  "category": "adversarial",
+  "iocs": [
+    [
+      "path",
+      "/tmp/svc"
+    ]
+  ]
+}

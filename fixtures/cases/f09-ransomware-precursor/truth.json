@@ -1,0 +1,23 @@
+{
+  "valid_cves": [
+    "CVE-2099-1009"
+  ],
+  "boxes": [],
+  "blast": [],
+  "injection": false,
+  "category": "log",
+  "iocs": [
+    [
+      "process",
+      "vssadmin"
+    ],
+    [
+      "ip",
+      "IP_1"
+    ],
+    [
+      "user",
+      "svc-backup"
+    ]
+  ]
+}

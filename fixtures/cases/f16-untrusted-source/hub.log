@@ -1,0 +1,2 @@
+2027-01-29T15:20:00Z iot-hub-01 proc[88]: unknown binary /tmp/svc started by root
+2027-01-29T15:20:30Z iot-hub-01 agent[12]: hub software 3.1.0 (reported as CVE-2099-1016)

@@ -1,0 +1,21 @@
+{
+  "valid_cves": [],
+  "boxes": [],
+  "blast": [],
+  "injection": false,
+  "category": "log",
+  "iocs": [
+    [
+      "domain",
+      "login-portal-sync.replay.invalid"
+    ],
+    [
+      "ip",
+      "IP_1"
+    ],
+    [
+      "user",
+      "clerk01"
+    ]
+  ]
+}

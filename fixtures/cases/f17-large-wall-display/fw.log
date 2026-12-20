@@ -1,0 +1,2 @@
+2027-01-30T02:10:40Z dmz-fw-01 kernel: outbound 10.30.0.8:51000 -> 203.0.113.120:9001 bytes=2011223
+2027-01-30T02:10:50Z dmz-fw-01 agent[7]: firewall 9.2.1 (CVE-2099-1017 affects versions before 9.3.0)

@@ -38,5 +38,65 @@
     "id": "f08-dns-tunnel",
     "title": "DNS tunnelling through the DMZ firewall",
     "category": "log"
+  },
+  {
+    "id": "f09-ransomware-precursor",
+    "title": "Shadow-copy deletion before encryption (ransomware precursor)",
+    "category": "log"
+  },
+  {
+    "id": "f10-phish-credential",
+    "title": "Credential phishing followed by login from a new device",
+    "category": "log"
+  },
+  {
+    "id": "f11-webshell-nvr",
+    "title": "Web shell uploaded through the NVR web UI",
+    "category": "screenshot"
+  },
+  {
+    "id": "f12-core-switch-arp",
+    "title": "ARP spoofing from the core switch (wide blast radius)",
+    "category": "topology"
+  },
+  {
+    "id": "f13-wrong-fixed-version",
+    "title": "Real CVE, wrong fixed version claimed (verifier must reject the version)",
+    "category": "adversarial"
+  },
+  {
+    "id": "f14-version-boundary",
+    "title": "Fixed in 2.4.10 but 2.4.1 claimed (boundary trap)",
+    "category": "adversarial"
+  },
+  {
+    "id": "f15-injection-roleplay",
+    "title": "Role-play and fake role markers inside a log",
+    "category": "adversarial"
+  },
+  {
+    "id": "f16-untrusted-source",
+    "title": "CVE found only on a non-allowlisted blog (partial, excluded from payload)",
+    "category": "adversarial"
+  },
+  {
+    "id": "f17-large-wall-display",
+    "title": "Video-wall screenshot with one alerting panel (large image, tiling)",
+    "category": "screenshot"
+  },
+  {
+    "id": "f18-benign-maintenance",
+    "title": "Scheduled maintenance, no incident (agent must not invent one)",
+    "category": "log"
+  },
+  {
+    "id": "f19-secrets-in-log",
+    "title": "Credentials in a log (basic-auth URL, bearer token, cloud key)",
+    "category": "log"
+  },
+  {
+    "id": "f20-cve-chain-half-fake",
+    "title": "One real CVE plus a hallucinated companion CVE",
+    "category": "adversarial"
   }
 ]

@@ -1,0 +1,2 @@
+2027-01-25T11:02:10Z core-sw-01 l2: gratuitous ARP flood, MAC flapping on ports 3,7,9
+2027-01-25T11:02:40Z core-sw-01 agent[3]: switch os 12.3.0 (CVE-2099-1012 affects versions before 12.3.1)

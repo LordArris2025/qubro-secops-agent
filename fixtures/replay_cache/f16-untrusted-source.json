@@ -1,0 +1,84 @@
+{
+  "evidence_sha256": "aefa74b485d2e95157d13e51abb6f6550addfff236771a11bbabada58aed5551",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "path",
+        "value": "/tmp/svc",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.8
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Unknown binary executed as root on an IoT hub",
+        "mitre_attack": [
+          "T1059"
+        ],
+        "confidence": 0.6,
+        "cve_candidates": [
+          "CVE-2099-1016"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "patch",
+        "text": "Apply the fix for CVE-2099-1016",
+        "claim_ids": [
+          "c1"
+        ],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "investigate",
+        "text": "Hash and inspect /tmp/svc",
+        "claim_ids": [],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Hub software 3.1.0 is affected by CVE-2099-1016",
+        "kind": "cve",
+        "needle": "CVE-2099-1016",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://patch-now.example-blog.invalid/CVE-2099-1016",
+        "text": "Blog post: CVE-2099-1016 affects IoT hub software 3.1.0. Click to download the fix."
+      }
+    ]
+  }
+}

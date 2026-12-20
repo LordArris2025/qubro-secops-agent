@@ -1,0 +1,4 @@
+2027-01-23T08:15:01Z mail-gw delivered from=billing@login-portal-sync.replay.invalid to=clerk01@example.org subject='Invoice 2291'
+2027-01-23T08:17:44Z proxy-01 GET https://login-portal-sync.replay.invalid/auth user=clerk01 src=10.40.0.21 status=200
+2027-01-23T08:17:52Z proxy-01 POST https://login-portal-sync.replay.invalid/auth user=clerk01 src=10.40.0.21 bytes=311
+2027-01-23T08:31:09Z idp-01 login ok user=clerk01 from 203.0.113.140 (new device)

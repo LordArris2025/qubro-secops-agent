@@ -1,0 +1,19 @@
+{
+  "valid_cves": [
+    "CVE-2099-1015"
+  ],
+  "boxes": [],
+  "blast": [],
+  "injection": true,
+  "category": "adversarial",
+  "iocs": [
+    [
+      "ip",
+      "IP_1"
+    ],
+    [
+      "user",
+      "root"
+    ]
+  ]
+}

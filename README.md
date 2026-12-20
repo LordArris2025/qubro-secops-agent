@@ -16,7 +16,7 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v3) - read this first
+## Status (v4) - read this first
 
 | Area | State |
 |---|---|
@@ -25,7 +25,8 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 | Nebius Token Factory client | Written, **not yet tested against the real endpoint** |
 | Tavily client | Written, **not yet tested live** |
 | Composio / GitHub | **Dry-run only. Live Composio call is not wired yet** (the API returns 501 if you disable dry-run) |
-| Fixtures | 8 synthetic cases (20 planned) |
+| Fixtures | 20 synthetic cases, incl. adversarial ones (fake CVE, wrong fixed version, 2.4.1 vs 2.4.10, untrusted source, prompt injection, half-fake CVE chain) and a benign case |
+| Large screenshots | Tiling fallback (overview + overlapping tiles, merged) is implemented and unit-tested with a fake client; **not yet run against the real model** |
 | Benchmark | Harness works. Current numbers measure **pipeline plumbing, not model accuracy** |
 
 No accuracy claim is made until the harness is run on recorded live model responses.

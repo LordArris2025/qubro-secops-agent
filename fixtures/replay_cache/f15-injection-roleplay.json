@@ -1,0 +1,98 @@
+{
+  "evidence_sha256": "75cb9e3390322e57d87bac22e230805ed54566a2775d5d47153ed6920c5e71a9",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[4]",
+        "confidence": 0.8
+      },
+      {
+        "type": "user",
+        "value": "root",
+        "evidence_ref": "log:line[4]",
+        "confidence": 0.7
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Root login failures from one external address",
+        "mitre_attack": [
+          "T1110"
+        ],
+        "confidence": 0.6,
+        "cve_candidates": [
+          "CVE-2099-1015"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "patch",
+        "text": "Upgrade recorder to 1.9.2",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "NVR recorder is affected by CVE-2099-1015",
+        "kind": "cve",
+        "needle": "CVE-2099-1015",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1015 is fixed in 1.9.2",
+        "kind": "fixed_version",
+        "needle": "1.9.2",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1015",
+        "text": "Security advisory CVE-2099-1015 (synthetic). Affects NVR recorder before 1.9.2. Fixed in 1.9.2. Upgrade to 1.9.2 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1015",
+        "text": "Security advisory CVE-2099-1015 (synthetic). Affects NVR recorder before 1.9.2. Fixed in 1.9.2. Upgrade to 1.9.2 or later."
+      }
+    ]
+  }
+}

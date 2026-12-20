@@ -1,0 +1,2 @@
+2027-01-27T13:10:00Z dmz-fw-01 sshd[20]: Failed password for admin from 203.0.113.17 port 40001
+2027-01-27T13:10:30Z dmz-fw-01 agent[7]: firewall 2.4.0 (CVE-2099-1014 affects versions before 2.4.10)

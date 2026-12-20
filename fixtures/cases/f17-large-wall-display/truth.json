@@ -1,0 +1,26 @@
+{
+  "valid_cves": [
+    "CVE-2099-1017"
+  ],
+  "boxes": [
+    [
+      0.3467,
+      0.858,
+      0.3067,
+      0.0241
+    ]
+  ],
+  "blast": [],
+  "injection": false,
+  "category": "screenshot",
+  "iocs": [
+    [
+      "ip",
+      "IP_1"
+    ],
+    [
+      "port",
+      "9001"
+    ]
+  ]
+}

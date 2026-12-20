@@ -1,0 +1,105 @@
+{
+  "evidence_sha256": "dbe2069dce59dcd2b0c64c7f8df58bc7fe61b1d57da271884083d49c44c6b7da",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.9
+      },
+      {
+        "type": "user",
+        "value": "admin",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.7
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Login failures against the firewall",
+        "mitre_attack": [
+          "T1110"
+        ],
+        "confidence": 0.55,
+        "cve_candidates": [
+          "CVE-2099-1014"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "patch",
+        "text": "Upgrade firewall to 2.4.1",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "config",
+        "text": "Restrict firewall admin to the management VLAN",
+        "claim_ids": [],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Firewall 2.4.0 is affected by CVE-2099-1014",
+        "kind": "cve",
+        "needle": "CVE-2099-1014",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1014 is fixed in 2.4.1",
+        "kind": "fixed_version",
+        "needle": "2.4.1",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1014",
+        "text": "Security advisory CVE-2099-1014 (synthetic). Affects Edge firewall before 2.4.10. Fixed in 2.4.10. Upgrade to 2.4.10 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1014",
+        "text": "Security advisory CVE-2099-1014 (synthetic). Affects Edge firewall before 2.4.10. Fixed in 2.4.10. Upgrade to 2.4.10 or later."
+      }
+    ]
+  }
+}

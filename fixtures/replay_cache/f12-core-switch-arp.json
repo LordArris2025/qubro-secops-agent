@@ -1,0 +1,143 @@
+{
+  "evidence_sha256": "374696890f8923e4d345a6df33fab27c350136ee4a5821a871f4a9060d9a3dd0",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "topology",
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "process",
+        "value": "arp-flood",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.8
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Layer-2 spoofing enabling interception of traffic",
+        "mitre_attack": [
+          "T1557.002"
+        ],
+        "confidence": 0.75,
+        "cve_candidates": [
+          "CVE-2099-1012"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [
+        "cam-gw-01",
+        "cam-gw-02",
+        "iot-hub-01",
+        "core-sw-01",
+        "nvr-01",
+        "dmz-fw-01",
+        "soc-ws-01"
+      ],
+      "edges": [
+        [
+          "cam-gw-01",
+          "core-sw-01"
+        ],
+        [
+          "cam-gw-02",
+          "core-sw-01"
+        ],
+        [
+          "iot-hub-01",
+          "cam-gw-01"
+        ],
+        [
+          "core-sw-01",
+          "nvr-01"
+        ],
+        [
+          "core-sw-01",
+          "dmz-fw-01"
+        ],
+        [
+          "dmz-fw-01",
+          "soc-ws-01"
+        ]
+      ],
+      "compromised": [
+        "core-sw-01"
+      ]
+    },
+    "blast_radius": {
+      "assets": [
+        "cam-gw-01",
+        "cam-gw-02",
+        "core-sw-01",
+        "dmz-fw-01",
+        "iot-hub-01",
+        "nvr-01",
+        "soc-ws-01"
+      ],
+      "edges": [],
+      "isolation_plan": "Move cam-gw ports to a monitored VLAN and enable port security on core-sw-01 (draft)."
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "config",
+        "text": "Enable dynamic ARP inspection on core-sw-01",
+        "claim_ids": [],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "patch",
+        "text": "Upgrade switch OS to 12.3.1",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Core switch OS is affected by CVE-2099-1012",
+        "kind": "cve",
+        "needle": "CVE-2099-1012",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1012 is fixed in 12.3.1",
+        "kind": "fixed_version",
+        "needle": "12.3.1",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1012",
+        "text": "Security advisory CVE-2099-1012 (synthetic). Affects Core switch OS before 12.3.1. Fixed in 12.3.1. Upgrade to 12.3.1 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1012",
+        "text": "Security advisory CVE-2099-1012 (synthetic). Affects Core switch OS before 12.3.1. Fixed in 12.3.1. Upgrade to 12.3.1 or later."
+      }
+    ]
+  }
+}

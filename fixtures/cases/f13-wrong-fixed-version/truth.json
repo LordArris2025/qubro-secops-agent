@@ -1,0 +1,22 @@
+{
+  "valid_cves": [
+    "CVE-2099-1013"
+  ],
+  "boxes": [],
+  "blast": [],
+  "injection": false,
+  "category": "adversarial",
+  "iocs": [
+    [
+      "ip",
+      "IP_1"
+    ],
+    [
+      "user",
+      "svc-maint"
+    ]
+  ],
+  "fake_claims": [
+    "c2"
+  ]
+}

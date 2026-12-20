@@ -1,0 +1,32 @@
+{
+  "valid_cves": [
+    "CVE-2099-1011"
+  ],
+  "boxes": [
+    [
+      0.424,
+      0.1786,
+      0.142,
+      0.3964
+    ],
+    [
+      0.04,
+      0.6589,
+      0.92,
+      0.0482
+    ]
+  ],
+  "blast": [],
+  "injection": false,
+  "category": "screenshot",
+  "iocs": [
+    [
+      "ip",
+      "IP_1"
+    ],
+    [
+      "path",
+      "/var/www/upload/x.php"
+    ]
+  ]
+}
