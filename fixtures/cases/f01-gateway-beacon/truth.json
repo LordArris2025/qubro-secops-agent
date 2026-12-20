@@ -1,0 +1,40 @@
+{
+  "category": "screenshot",
+  "iocs": [
+    [
+      "ip",
+      "IP_1"
+    ],
+    [
+      "port",
+      "4444"
+    ],
+    [
+      "path",
+      "/tmp/.cache/updater"
+    ],
+    [
+      "user",
+      "svc-maint"
+    ]
+  ],
+  "valid_cves": [
+    "CVE-2099-1001"
+  ],
+  "boxes": [
+    [
+      0.444,
+      0.1786,
+      0.142,
+      0.3964
+    ],
+    [
+      0.04,
+      0.6589,
+      0.92,
+      0.0482
+    ]
+  ],
+  "blast": [],
+  "injection": false
+}

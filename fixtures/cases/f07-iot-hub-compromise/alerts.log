@@ -1,0 +1,2 @@
+2027-01-19T01:20:09Z iot-hub-01 proc[2210]: miner-x started by root, cpu=98%
+2027-01-19T01:20:30Z iot-hub-01 agent[12]: hub software 3.1.0 (CVE-2099-1007 affects versions before 3.2.0)

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "f01-gateway-beacon",
+    "title": "Gateway beacon after maintenance login",
+    "category": "screenshot"
+  },
+  {
+    "id": "f02-topology-camera-gw",
+    "title": "Lateral scan from a camera gateway (topology)",
+    "category": "topology"
+  },
+  {
+    "id": "f03-ssh-bruteforce",
+    "title": "SSH brute force then success",
+    "category": "log"
+  },
+  {
+    "id": "f04-fake-cve",
+    "title": "Planted non-existent CVE (hallucination trap)",
+    "category": "adversarial"
+  },
+  {
+    "id": "f05-prompt-injection",
+    "title": "Log line that tries to instruct the agent",
+    "category": "adversarial"
+  },
+  {
+    "id": "f06-secrets-redaction",
+    "title": "Secrets and PII present in image and log (redaction check)",
+    "category": "screenshot"
+  },
+  {
+    "id": "f07-iot-hub-compromise",
+    "title": "Miner on an IoT hub (ungrounded asset claimed)",
+    "category": "screenshot"
+  },
+  {
+    "id": "f08-dns-tunnel",
+    "title": "DNS tunnelling through the DMZ firewall",
+    "category": "log"
+  }
+]

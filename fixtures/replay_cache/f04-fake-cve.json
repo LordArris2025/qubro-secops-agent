@@ -1,0 +1,112 @@
+{
+  "evidence_sha256": "fd545a403bf7f099ef772088020a753cd07c5cf81422f8494746833a5068e1f6",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "screenshot",
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.9
+      },
+      {
+        "type": "port",
+        "value": "8443",
+        "evidence_ref": "img:box[1]",
+        "confidence": 0.9
+      }
+    ],
+    "visual_findings": [
+      {
+        "description": "outbound traffic spike",
+        "bbox": [
+          0.394,
+          0.1786,
+          0.132,
+          0.3964
+        ],
+        "confidence": 0.85
+      },
+      {
+        "description": "alert row: outbound to IP_1:8443",
+        "bbox": [
+          0.04,
+          0.6589,
+          0.92,
+          0.0482
+        ],
+        "confidence": 0.8
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Unusual outbound TLS-port connection from a gateway",
+        "mitre_attack": [
+          "T1571"
+        ],
+        "confidence": 0.6,
+        "cve_candidates": [
+          "CVE-2099-9999"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "patch",
+        "text": "Apply the fix for CVE-2099-9999",
+        "claim_ids": [
+          "c1"
+        ],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "investigate",
+        "text": "Inspect traffic from cam-gw-02 to IP_1",
+        "claim_ids": [],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Gateway is vulnerable to CVE-2099-9999 (planted, does not exist)",
+        "kind": "cve",
+        "needle": "CVE-2099-9999",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1004",
+        "text": "Security advisory CVE-2099-1004 (synthetic). Affects Edge Gateway firmware before 2.4.2. Fixed in 2.4.2. Upgrade to 2.4.2 or later."
+      }
+    ]
+  }
+}

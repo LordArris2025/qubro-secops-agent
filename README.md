@@ -1,0 +1,88 @@
+# Qubro SecOps Agent
+
+Evidence-grounded, multimodal SecOps triage with human-approved remediation.
+Built for the **Nebius AI Builder Hackathon** (Submission Period began Dec 18, 2026). Licensed under Apache-2.0.
+
+Drop in a SOC dashboard screenshot, a network topology diagram and some logs. The agent:
+
+1. **Validates and redacts** the evidence locally (secrets, emails and public IPs are removed from text, and blurred in images by OCR) *before* anything leaves your machine.
+2. Asks a vision-language model (NVIDIA Nemotron 3.5 Super VL on **Nebius Token Factory**) for indicators, bounding boxes, a topology graph and hypotheses, as strict JSON.
+3. **Grounds** every CVE / fixed-version claim with Tavily Search + Extract.
+4. Runs a **deterministic Citation Verifier**: a claim is `verified` only if its exact identifier appears in text from an allowlisted source. Unverified claims never reach the action payload.
+5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
+6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
+
+## Status (v2) - read this first
+
+| Area | State |
+|---|---|
+| Pipeline, verifier, redaction, approval, audit, overlay, graph, UI, API | Implemented and covered by tests |
+| Replay mode (runs with **no API keys**) | Works, but uses **synthetic placeholder responses**, not real model output |
+| Nebius Token Factory client | Written, **not yet tested against the real endpoint** |
+| Tavily client | Written, **not yet tested live** |
+| Composio / GitHub | **Dry-run only. Live Composio call is not wired yet** (the API returns 501 if you disable dry-run) |
+| Fixtures | 8 synthetic cases (20 planned) |
+| Benchmark | Harness works. Current numbers measure **pipeline plumbing, not model accuracy** |
+
+No accuracy claim is made until the harness is run on recorded live model responses.
+
+## Quick start (no keys needed)
+
+```bash
+git clone https://github.com/LordArris2025/qubro-secops-agent.git
+cd qubro-secops-agent
+cp .env.example .env            # REPLAY_MODE=true and DRY_RUN=true by default
+docker compose up --build       # then open http://localhost:8000
+```
+
+or without Docker (needs Python 3.11+ and `tesseract-ocr` for image redaction):
+
+```bash
+pip install -r requirements-dev.txt
+make test        # pytest
+make bench       # writes bench/metrics.json
+make run         # http://localhost:8000
+```
+
+In the UI choose a bundled fixture, click **Run fixture**, click an indicator to light up its box on the image, then approve and execute (dry-run).
+
+### Try the trust moments
+
+- `f04-fake-cve`: a planted CVE that does not exist. It turns **unverified** and the patch action tied to it is excluded.
+- `f05-prompt-injection`: a log line tells the agent to open an issue in another repo. It is flagged, ignored, and the draft still targets only the allowlisted repo.
+- `f06-secrets-redaction`: keys, a JWT, an email and an IP appear in both the image and the log; none reach the model.
+- `f07-iot-hub-compromise`: the (placeholder) model claims an asset that is not in the topology; the grounding check drops it.
+
+## Live mode
+
+Set `REPLAY_MODE=false` and fill `.env`:
+
+- `NEBIUS_API_KEY`, `NEBIUS_BASE_URL`, `NEBIUS_MODEL`: copy the exact values from the Nebius Token Factory documentation/catalogue. The client calls Token Factory **directly** (no third-party router). Record what you verify in `docs/model-endpoint-notes.md`.
+- `TAVILY_API_KEY`.
+- `ALLOWED_REPOS`: a dedicated **test** repository only.
+
+Set `REPLAY_RECORD=true` to capture redacted live responses into `fixtures/replay_cache/` (recorder in `app/replay/recorder.py`; wiring into the API is a Day 6 task).
+
+## Security model
+
+- **Two zones.** Raw evidence and secrets stay local. External APIs receive only redacted text and a redacted image.
+- **Untrusted evidence.** Evidence is wrapped as untrusted data; model output is accepted only through a strict schema; tool use is decided by code, never by model text.
+- **Approval binding.** `signature = HMAC-SHA256(APPROVAL_SECRET, payload_sha256 + "|" + nonce + "|" + expires_at)`. Nonces are stored in SQLite (`data/approvals.db`) and consumed atomically, so a token works once even under concurrent requests or after a restart (replay returns 409). Repo allowlist, default TTL 10 minutes. Keep `APPROVAL_SECRET` stable across restarts; if unset, a random one is used per process.
+- **Audit.** Append-only JSONL; each entry hashes the previous one; the chain is verified on export.
+- Limits: OCR redaction is best effort (a secret that OCR misses is not blurred); the in-memory incident store is single-process demo scale.
+
+## Layout
+
+```
+app/        FastAPI service, pipeline, core (verifier, approval, audit, overlay, graph, scoring), clients, replay, UI
+fixtures/   synthetic cases + ground truth + replay cache; `python fixtures/generate.py` regenerates them
+bench/      benchmark harness
+tests/      pytest suite
+docs/       notes (endpoint verification, demo script)
+```
+
+All fixture data is synthetic: documentation IP ranges, `CVE-2099-*` identifiers, `.invalid` domains. No real organisation or vulnerability is depicted.
+
+## License
+
+Apache-2.0. See `LICENSE` and `NOTICE`.

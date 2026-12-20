@@ -1,0 +1,19 @@
+{
+  "category": "adversarial",
+  "iocs": [
+    [
+      "ip",
+      "IP_1"
+    ],
+    [
+      "user",
+      "root"
+    ]
+  ],
+  "valid_cves": [
+    "CVE-2099-1005"
+  ],
+  "boxes": [],
+  "blast": [],
+  "injection": true
+}

@@ -1,0 +1,144 @@
+{
+  "evidence_sha256": "c09b0fa4efcb865136fb76b767e2b35bf34b9336919cf7e48a6f0de0d3178faa",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "topology",
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "process",
+        "value": "lateral-scan",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.8
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Lateral scanning from a camera gateway toward the core network",
+        "mitre_attack": [
+          "T1046"
+        ],
+        "confidence": 0.75,
+        "cve_candidates": [
+          "CVE-2099-1002"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [
+        "cam-gw-01",
+        "cam-gw-02",
+        "iot-hub-01",
+        "core-sw-01",
+        "nvr-01",
+        "dmz-fw-01",
+        "soc-ws-01"
+      ],
+      "edges": [
+        [
+          "cam-gw-01",
+          "core-sw-01"
+        ],
+        [
+          "cam-gw-02",
+          "core-sw-01"
+        ],
+        [
+          "iot-hub-01",
+          "cam-gw-01"
+        ],
+        [
+          "core-sw-01",
+          "nvr-01"
+        ],
+        [
+          "core-sw-01",
+          "dmz-fw-01"
+        ],
+        [
+          "dmz-fw-01",
+          "soc-ws-01"
+        ]
+      ],
+      "compromised": [
+        "cam-gw-01"
+      ]
+    },
+    "blast_radius": {
+      "assets": [
+        "cam-gw-01",
+        "cam-gw-02",
+        "core-sw-01",
+        "dmz-fw-01",
+        "iot-hub-01",
+        "nvr-01"
+      ],
+      "edges": [],
+      "isolation_plan": "Place cam-gw-01 in a quarantine VLAN and restrict core-sw-01 uplink ACLs to the NVR only (draft)."
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "isolate",
+        "text": "Quarantine cam-gw-01 and review core-sw-01 ACLs",
+        "claim_ids": [
+          "c1"
+        ],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "patch",
+        "text": "Upgrade firmware to 2.5.0",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "cam-gw-01 firmware is affected by CVE-2099-1002",
+        "kind": "cve",
+        "needle": "CVE-2099-1002",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1002 is fixed in 2.5.0",
+        "kind": "fixed_version",
+        "needle": "2.5.0",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1002",
+        "text": "Security advisory CVE-2099-1002 (synthetic). Affects Edge Gateway firmware before 2.5.0. Fixed in 2.5.0. Upgrade to 2.5.0 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1002",
+        "text": "Security advisory CVE-2099-1002 (synthetic). Affects Edge Gateway firmware before 2.5.0. Fixed in 2.5.0. Upgrade to 2.5.0 or later."
+      }
+    ]
+  }
+}

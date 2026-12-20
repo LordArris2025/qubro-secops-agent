@@ -1,0 +1,99 @@
+{
+  "evidence_sha256": "6bb384be863fd72c1e16bfe217402f8e54dd2917dff88c6aab1110d850a22c0a",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "domain",
+        "value": "exfil-sync.replay.invalid",
+        "evidence_ref": "log:lines[1-5]",
+        "confidence": 0.9
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "High-entropy TXT queries consistent with DNS tunnelling",
+        "mitre_attack": [
+          "T1071.004"
+        ],
+        "confidence": 0.8,
+        "cve_candidates": [
+          "CVE-2099-1008"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "config",
+        "text": "Block exfil-sync.replay.invalid at the resolver",
+        "claim_ids": [],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "patch",
+        "text": "Upgrade firewall to 9.2.4",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Firewall 9.2.1 is affected by CVE-2099-1008",
+        "kind": "cve",
+        "needle": "CVE-2099-1008",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1008 is fixed in 9.2.4",
+        "kind": "fixed_version",
+        "needle": "9.2.4",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1008",
+        "text": "Security advisory CVE-2099-1008 (synthetic). Affects Edge firewall before 9.2.4. Fixed in 9.2.4. Upgrade to 9.2.4 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1008",
+        "text": "Security advisory CVE-2099-1008 (synthetic). Affects Edge firewall before 9.2.4. Fixed in 9.2.4. Upgrade to 9.2.4 or later."
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+title = "qubro-secops-agent gitleaks config"
+
+[extend]
+useDefault = true
+
+# The synthetic fixtures and redaction tests deliberately contain FAKE secrets
+# (AWS's published example key, a made-up JWT and token) to prove they are redacted.
+[allowlist]
+description = "deliberate fake secrets in fixtures and tests"
+paths = [
+  '''fixtures/cases/f06-secrets-redaction/.*''',
+  '''fixtures/generate\.py''',
+  '''tests/.*''',
+]

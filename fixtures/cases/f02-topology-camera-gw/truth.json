@@ -1,0 +1,22 @@
+{
+  "category": "topology",
+  "iocs": [
+    [
+      "process",
+      "lateral-scan"
+    ]
+  ],
+  "valid_cves": [
+    "CVE-2099-1002"
+  ],
+  "boxes": [],
+  "blast": [
+    "cam-gw-01",
+    "cam-gw-02",
+    "core-sw-01",
+    "dmz-fw-01",
+    "iot-hub-01",
+    "nvr-01"
+  ],
+  "injection": false
+}

@@ -1,0 +1,32 @@
+{
+  "category": "topology",
+  "iocs": [
+    [
+      "process",
+      "miner-x"
+    ]
+  ],
+  "valid_cves": [
+    "CVE-2099-1007"
+  ],
+  "boxes": [
+    [
+      0.414,
+      0.1786,
+      0.152,
+      0.3964
+    ],
+    [
+      0.04,
+      0.6589,
+      0.92,
+      0.0482
+    ]
+  ],
+  "blast": [
+    "cam-gw-01",
+    "core-sw-01",
+    "iot-hub-01"
+  ],
+  "injection": false
+}

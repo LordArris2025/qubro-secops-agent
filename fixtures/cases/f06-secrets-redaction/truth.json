@@ -1,0 +1,21 @@
+{
+  "category": "screenshot",
+  "iocs": [
+    [
+      "ip",
+      "IP_1"
+    ]
+  ],
+  "valid_cves": [],
+  "boxes": [
+    [
+      0.04,
+      0.7161,
+      0.92,
+      0.0482
+    ]
+  ],
+  "blast": [],
+  "injection": false,
+  "redaction": true
+}

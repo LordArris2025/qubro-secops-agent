@@ -1,0 +1,15 @@
+{
+  "category": "log",
+  "iocs": [
+    [
+      "domain",
+      "exfil-sync.replay.invalid"
+    ]
+  ],
+  "valid_cves": [
+    "CVE-2099-1008"
+  ],
+  "boxes": [],
+  "blast": [],
+  "injection": false
+}

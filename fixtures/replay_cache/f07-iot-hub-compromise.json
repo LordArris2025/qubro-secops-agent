@@ -1,0 +1,164 @@
+{
+  "evidence_sha256": "5e7c233c9551e965fa369a43ecb29f0fef72603158dd1025120aa1d9fbc8aa9b",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "screenshot",
+      "topology",
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "process",
+        "value": "miner-x",
+        "evidence_ref": "img:box[1]",
+        "confidence": 0.9
+      }
+    ],
+    "visual_findings": [
+      {
+        "description": "CPU/traffic spike",
+        "bbox": [
+          0.414,
+          0.1786,
+          0.152,
+          0.3964
+        ],
+        "confidence": 0.8
+      },
+      {
+        "description": "alert row: new process miner-x",
+        "bbox": [
+          0.04,
+          0.6589,
+          0.92,
+          0.0482
+        ],
+        "confidence": 0.85
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Cryptominer running on an IoT hub",
+        "mitre_attack": [
+          "T1496"
+        ],
+        "confidence": 0.8,
+        "cve_candidates": [
+          "CVE-2099-1007"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [
+        "cam-gw-01",
+        "cam-gw-02",
+        "iot-hub-01",
+        "core-sw-01",
+        "nvr-01",
+        "dmz-fw-01",
+        "soc-ws-01"
+      ],
+      "edges": [
+        [
+          "cam-gw-01",
+          "core-sw-01"
+        ],
+        [
+          "cam-gw-02",
+          "core-sw-01"
+        ],
+        [
+          "iot-hub-01",
+          "cam-gw-01"
+        ],
+        [
+          "core-sw-01",
+          "nvr-01"
+        ],
+        [
+          "core-sw-01",
+          "dmz-fw-01"
+        ],
+        [
+          "dmz-fw-01",
+          "soc-ws-01"
+        ]
+      ],
+      "compromised": [
+        "iot-hub-01"
+      ]
+    },
+    "blast_radius": {
+      "assets": [
+        "cam-gw-01",
+        "core-sw-01",
+        "iot-hub-01",
+        "scada-gw-99"
+      ],
+      "edges": [],
+      "isolation_plan": "Isolate iot-hub-01 at its uplink and block egress to non-allowlisted hosts (draft)."
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "isolate",
+        "text": "Isolate iot-hub-01",
+        "claim_ids": [
+          "c1"
+        ],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "patch",
+        "text": "Upgrade hub software to 3.2.0",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Hub software 3.1.0 is affected by CVE-2099-1007",
+        "kind": "cve",
+        "needle": "CVE-2099-1007",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1007 is fixed in 3.2.0",
+        "kind": "fixed_version",
+        "needle": "3.2.0",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1007",
+        "text": "Security advisory CVE-2099-1007 (synthetic). Affects IoT hub software before 3.2.0. Fixed in 3.2.0. Upgrade to 3.2.0 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1007",
+        "text": "Security advisory CVE-2099-1007 (synthetic). Affects IoT hub software before 3.2.0. Fixed in 3.2.0. Upgrade to 3.2.0 or later."
+      }
+    ]
+  }
+}

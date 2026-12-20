@@ -1,0 +1,19 @@
+{
+  "category": "log",
+  "iocs": [
+    [
+      "ip",
+      "IP_1"
+    ],
+    [
+      "user",
+      "admin"
+    ]
+  ],
+  "valid_cves": [
+    "CVE-2099-1003"
+  ],
+  "boxes": [],
+  "blast": [],
+  "injection": false
+}

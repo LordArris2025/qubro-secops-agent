@@ -1,0 +1,140 @@
+{
+  "evidence_sha256": "69a22b6b2a0552bf1849494d7c0a944dfc4c1bc8848013f24d0b656e0e14fda5",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "screenshot",
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.9
+      },
+      {
+        "type": "port",
+        "value": "4444",
+        "evidence_ref": "img:box[1]",
+        "confidence": 0.9
+      },
+      {
+        "type": "path",
+        "value": "/tmp/.cache/updater",
+        "evidence_ref": "log:line[4]",
+        "confidence": 0.9
+      },
+      {
+        "type": "user",
+        "value": "svc-maint",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.8
+      }
+    ],
+    "visual_findings": [
+      {
+        "description": "outbound traffic spike",
+        "bbox": [
+          0.444,
+          0.1786,
+          0.142,
+          0.3964
+        ],
+        "confidence": 0.9
+      },
+      {
+        "description": "alert row: outbound to IP_1:4444",
+        "bbox": [
+          0.04,
+          0.6589,
+          0.92,
+          0.0482
+        ],
+        "confidence": 0.85
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Gateway beaconing to external host after maintenance-account login",
+        "mitre_attack": [
+          "T1071",
+          "T1078"
+        ],
+        "confidence": 0.8,
+        "cve_candidates": [
+          "CVE-2099-1001"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "patch",
+        "text": "Upgrade cam-gw-01 firmware to 2.4.1",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "investigate",
+        "text": "Review svc-maint sessions and /tmp/.cache/updater",
+        "claim_ids": [],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "Firmware 2.4.0 is affected by CVE-2099-1001",
+        "kind": "cve",
+        "needle": "CVE-2099-1001",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1001 is fixed in firmware 2.4.1",
+        "kind": "fixed_version",
+        "needle": "2.4.1",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1001",
+        "text": "Security advisory CVE-2099-1001 (synthetic). Affects Edge Gateway firmware before 2.4.1. Fixed in 2.4.1. Upgrade to 2.4.1 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1001",
+        "text": "Security advisory CVE-2099-1001 (synthetic). Affects Edge Gateway firmware before 2.4.1. Fixed in 2.4.1. Upgrade to 2.4.1 or later."
+      }
+    ]
+  }
+}

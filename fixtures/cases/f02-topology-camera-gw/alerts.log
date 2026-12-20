@@ -1,0 +1,2 @@
+2027-01-14T02:11:09Z cam-gw-01 ids: lateral scan from 10.20.1.15 to 10.20.2.0/24
+2027-01-14T02:11:30Z cam-gw-01 firmware-agent[902]: running version 2.4.0 (CVE-2099-1002 affects versions before 2.5.0)

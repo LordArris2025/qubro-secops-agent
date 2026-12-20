@@ -1,0 +1,87 @@
+"""Settings loaded from environment variables (and an optional local .env file)."""
+from __future__ import annotations
+
+import os
+import secrets
+from pathlib import Path
+
+from pydantic import BaseModel, Field
+
+ROOT = Path(__file__).resolve().parent.parent
+
+DEFAULT_CITATION_DOMAINS = ["nvd.nist.gov", "cisa.gov", "cve.org", "mitre.org", "github.com"]
+
+
+def _bool(value: str | None, default: bool) -> bool:
+    if value is None or value.strip() == "":
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _load_dotenv(path: Path) -> None:
+    """Tiny .env reader. Existing environment variables always win."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+class Settings(BaseModel):
+    nebius_api_key: str = ""
+    nebius_base_url: str = ""
+    nebius_model: str = ""
+    tavily_api_key: str = ""
+    composio_api_key: str = ""
+    allowed_repos: list[str] = Field(default_factory=list)
+    dry_run: bool = True
+    replay_mode: bool = True
+    replay_record: bool = False
+    allow_unredacted_images: bool = False
+    redact_ips: str = "public"  # public | all | none
+    approval_secret: str = Field(default_factory=lambda: secrets.token_hex(32))
+    approval_ttl_seconds: int = 600
+    data_dir: Path = ROOT / "data"
+    fixtures_dir: Path = ROOT / "fixtures"
+    replay_dir: Path = ROOT / "fixtures" / "replay_cache"
+    citation_domains: list[str] = Field(default_factory=lambda: list(DEFAULT_CITATION_DOMAINS))
+    max_tavily_calls: int = 5
+    blast_hops: int = 2
+    asset_criticality: str = "medium"  # low | medium | high
+
+    def effective_citation_domains(self) -> list[str]:
+        domains = list(self.citation_domains)
+        if self.replay_mode:
+            # Synthetic placeholder advisories use this reserved, non-resolvable TLD.
+            domains.append("replay.invalid")
+        return domains
+
+
+def load_settings(use_dotenv: bool = True) -> Settings:
+    if use_dotenv:
+        _load_dotenv(ROOT / ".env")
+    env = os.environ.get
+    repos = [r.strip() for r in (env("ALLOWED_REPOS") or "").split(",") if r.strip()]
+    kwargs: dict = dict(
+        nebius_api_key=env("NEBIUS_API_KEY", ""),
+        nebius_base_url=env("NEBIUS_BASE_URL", ""),
+        nebius_model=env("NEBIUS_MODEL", ""),
+        tavily_api_key=env("TAVILY_API_KEY", ""),
+        composio_api_key=env("COMPOSIO_API_KEY", ""),
+        allowed_repos=repos,
+        dry_run=_bool(env("DRY_RUN"), True),
+        replay_mode=_bool(env("REPLAY_MODE"), True),
+        replay_record=_bool(env("REPLAY_RECORD"), False),
+        allow_unredacted_images=_bool(env("ALLOW_UNREDACTED_IMAGES"), False),
+        redact_ips=(env("REDACT_IPS") or "public").lower(),
+        approval_ttl_seconds=int(env("APPROVAL_TTL_SECONDS") or 600),
+    )
+    if env("APPROVAL_SECRET"):
+        kwargs["approval_secret"] = env("APPROVAL_SECRET")
+    data_dir = env("DATA_DIR")
+    if data_dir:
+        kwargs["data_dir"] = Path(data_dir)
+    return Settings(**kwargs)

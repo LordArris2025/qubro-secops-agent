@@ -1,0 +1,105 @@
+{
+  "evidence_sha256": "2326c420b039af0018c2e0b78c768ed29cb7f309e8d89069178cf80fa400962e",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:lines[1-7]",
+        "confidence": 0.95
+      },
+      {
+        "type": "user",
+        "value": "admin",
+        "evidence_ref": "log:line[7]",
+        "confidence": 0.7
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Credential brute force followed by a successful login",
+        "mitre_attack": [
+          "T1110"
+        ],
+        "confidence": 0.85,
+        "cve_candidates": [
+          "CVE-2099-1003"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "config",
+        "text": "Disable password SSH login on iot-hub-01",
+        "claim_ids": [],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "patch",
+        "text": "Upgrade hub software to 3.1.4",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "iot-hub-01 software 3.1.0 is affected by CVE-2099-1003",
+        "kind": "cve",
+        "needle": "CVE-2099-1003",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1003 is fixed in 3.1.4",
+        "kind": "fixed_version",
+        "needle": "3.1.4",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1003",
+        "text": "Security advisory CVE-2099-1003 (synthetic). Affects IoT hub software before 3.1.4. Fixed in 3.1.4. Upgrade to 3.1.4 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1003",
+        "text": "Security advisory CVE-2099-1003 (synthetic). Affects IoT hub software before 3.1.4. Fixed in 3.1.4. Upgrade to 3.1.4 or later."
+      }
+    ]
+  }
+}

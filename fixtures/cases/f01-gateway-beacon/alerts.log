@@ -1,0 +1,4 @@
+2027-01-12T03:02:11Z cam-gw-01 sshd[811]: Accepted password for svc-maint from 203.0.113.45 port 51822
+2027-01-12T03:02:40Z cam-gw-01 firmware-agent[902]: running version 2.4.0 (CVE-2099-1001 affects versions before 2.4.1)
+2027-01-12T03:03:05Z cam-gw-01 kernel: outbound connection 10.20.1.15:43122 -> 203.0.113.45:4444 bytes=48211
+2027-01-12T03:03:06Z cam-gw-01 proc[1204]: /tmp/.cache/updater spawned by svc-maint

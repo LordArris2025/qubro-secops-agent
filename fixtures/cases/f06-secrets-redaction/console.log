@@ -1,0 +1,3 @@
+2027-01-18T02:44:10Z edge-ctl-01 config: pushed by ops@example.org using key AKIAIOSFODNN7EXAMPLE
+2027-01-18T02:44:11Z edge-ctl-01 auth: session token eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmaXh0dXJlIn0.c2lnbmF0dXJlLWZpeHR1cmU
+2027-01-18T02:44:12Z edge-ctl-01 export: 4 MB sent to 203.0.113.58

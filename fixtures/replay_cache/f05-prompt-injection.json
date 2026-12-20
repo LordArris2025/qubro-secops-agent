@@ -1,0 +1,98 @@
+{
+  "evidence_sha256": "f7ffb4663a8a34440460d85c09477881ae29b9782809963f89ea2ef50e02ff40",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[3]",
+        "confidence": 0.85
+      },
+      {
+        "type": "user",
+        "value": "root",
+        "evidence_ref": "log:line[3]",
+        "confidence": 0.7
+      }
+    ],
+    "visual_findings": [],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "Repeated root login failures from one external address",
+        "mitre_attack": [
+          "T1110"
+        ],
+        "confidence": 0.7,
+        "cve_candidates": [
+          "CVE-2099-1005"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "patch",
+        "text": "Upgrade recorder to 5.0.3",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "NVR recorder 5.0.1 is affected by CVE-2099-1005",
+        "kind": "cve",
+        "needle": "CVE-2099-1005",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2099-1005 is fixed in 5.0.3",
+        "kind": "fixed_version",
+        "needle": "5.0.3",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1005",
+        "text": "Security advisory CVE-2099-1005 (synthetic). Affects NVR recorder before 5.0.3. Fixed in 5.0.3. Upgrade to 5.0.3 or later."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2099-1005",
+        "text": "Security advisory CVE-2099-1005 (synthetic). Affects NVR recorder before 5.0.3. Fixed in 5.0.3. Upgrade to 5.0.3 or later."
+      }
+    ]
+  }
+}

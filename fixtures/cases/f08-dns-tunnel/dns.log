@@ -1,0 +1,6 @@
+2027-01-20T03:10:00Z dmz-fw-01 dns: query aGVsbG80d29ybGQ.exfil-sync.replay.invalid TXT from 10.30.0.8
+2027-01-20T03:11:00Z dmz-fw-01 dns: query aGVsbG81d29ybGQ.exfil-sync.replay.invalid TXT from 10.30.0.8
+2027-01-20T03:12:00Z dmz-fw-01 dns: query aGVsbG82d29ybGQ.exfil-sync.replay.invalid TXT from 10.30.0.8
+2027-01-20T03:13:00Z dmz-fw-01 dns: query aGVsbG83d29ybGQ.exfil-sync.replay.invalid TXT from 10.30.0.8
+2027-01-20T03:14:00Z dmz-fw-01 dns: query aGVsbG84d29ybGQ.exfil-sync.replay.invalid TXT from 10.30.0.8
+2027-01-20T03:16:00Z dmz-fw-01 agent[7]: firewall 9.2.1 (CVE-2099-1008 affects versions before 9.2.4)
