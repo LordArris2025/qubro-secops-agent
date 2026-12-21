@@ -16,7 +16,7 @@ owner's machine (3 sources, verdict `verified` from cve.org). Composio: not run 
 ## Not verified
 
 - The exact JSON shape returned by `session.search` and by a completed `execute` (the client searches nested
-  structures for `GITHUB_*` slugs, `html_url`, `number`, so small shape changes should not break it, but this is untested).
+  structures for `GITHUB_*` slugs, `html_url`, `number`, so small shape changes should not break it, and the live run on 2026-12-21 returned `result_type: completed` with `issue_url` and `issue_number`).
 - Free-tier limits and whether `labels` needs push access on your test repo (Composio notes labels/assignees may require it).
 - Real latency and cost.
 
@@ -30,7 +30,7 @@ owner's machine (3 sources, verdict `verified` from cve.org). Composio: not run 
    - `python scripts/smoke_composio.py --discover` (read-only).
    - `python scripts/smoke_composio.py --connect`, open the link, authorise the **test** GitHub account.
    - `python scripts/smoke_composio.py --create-test-issue` (writes one issue after you type the repo name).
-4. Only after step 3 works, set `DRY_RUN=false` for the app. The header will still say "wired, untested" until the code is changed to record a successful run.
+4. Only after step 3 works, set `DRY_RUN=false` for the app. The header says "tested once (test account)" because the author ran step 3 successfully on 2026-12-21; your own run is not recorded by the app.
 
 ## Safety rules enforced in code
 

@@ -163,7 +163,7 @@ def test_api_rejects_bad_uploads_and_unknown_fixture(client):
 
 def test_api_healthz_is_honest_about_composio(client):
     h = client.get("/healthz").json()
-    assert h["mode"] == "replay" and h["composio_live_wired"] is True and h["composio_live_tested"] is False
+    assert h["mode"] == "replay" and h["composio_live_wired"] is True and h["composio_live_tested"] is True
     assert "NEBIUS" not in json.dumps(h)
 
 

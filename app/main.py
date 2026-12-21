@@ -70,7 +70,7 @@ def create_app(settings: Settings | None = None, composio: ComposioGitHub | None
             "tavily_configured": bool(s.tavily_api_key),
             "composio_configured": bool(s.composio_api_key),
             "composio_live_wired": True,
-            "composio_live_tested": False,
+            "composio_live_tested": True,  # one real issue created on a test account, 2026-12-21 (see CHANGELOG v7)
         }
 
     @app.get("/api/v1/fixtures")

@@ -2,6 +2,16 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v7
+
+First successful live Composio run.
+
+- Owner's machine, 2026-12-21: `--discover` listed `GITHUB_CREATE_AN_ISSUE` and six more GitHub tools; `--connect` authorised a separate test GitHub account; `--create-test-issue` created issue #1 in the throw-away sandbox repo (`result_type: completed`, issue URL and number returned as expected by `create_issue`). No code change was needed for the write path.
+- `/healthz` now reports `composio_live_tested: true`; the UI header says "tested once (test account)". This records the author's run only; the app does not verify it on other machines.
+- README and `docs/live-integration-notes.md` updated. Setup note learned the hard way: the SDK needs a **project API key** (`ak_...`) created with **Write All**; the `ck_...` "Sessions & API Key" consumer key and a Read-only project key do not work.
+
+Not changed: Nebius still not run live; replay responses still synthetic placeholders; tiling never run against the real model; the approval-gated app path (`DRY_RUN=false` through the UI) is not yet exercised end to end.
+
 ## v6
 
 Stricter citation allowlist, found by the first live Tavily run.
