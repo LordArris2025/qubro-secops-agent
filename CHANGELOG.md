@@ -2,6 +2,15 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v9
+
+Pre-publication check and a banner fix.
+
+- New `scripts/check_public_ready.py`: run before making the GitHub repo Public. Scans tracked files **and the whole git history** (a key deleted later is still public) for Tavily/Composio/GitHub/AWS/OpenAI-style keys, private-key blocks, bearer tokens and non-empty `*_API_KEY=`/`*_SECRET=` lines; reports a committed `.env` or runtime data (`approvals.db`, `audit.jsonl`); never prints a matched secret in full. Deliberately fake values in fixtures/tests are recognised by their value (e.g. `AKIAIOSFODNN7EXAMPLE`), not by path, so a real key pasted into a test file is still reported. 5 new tests (clean repo, fake vs real value, secret deleted in a later commit, committed `.env`).
+- Banner (`docs/assets/banner.jpg`): the subtitle said "Autonomous Threat & Incident Command Agent", which contradicts the human-in-the-loop design. Now "Human-Approved Threat & Incident Triage Agent".
+
+Not changed: application code.
+
 ## v8
 
 Test isolation and secret hygiene, found when the owner ran the suite on a machine with a real `.env`.

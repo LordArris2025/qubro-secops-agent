@@ -50,3 +50,11 @@ cve.org, mitre.org). Rules: https only, port 443 only, no `..` or encoded slashe
 path rule matches the host exactly (no gist.github.com, no raw.githubusercontent.com). Tavily only accepts domains, so
 `include_domains` gets the hosts and the paths are enforced client-side before anything is extracted.
 Side effect to watch: the search may now return fewer usable GitHub hits; `max_results` was raised to 10 (same credit cost).
+
+## Before making the repo Public
+
+```bash
+python scripts/check_public_ready.py   # must print OK
+```
+
+If it reports a secret in history, revoke that key at the provider first; deleting the file does not remove it from history.
