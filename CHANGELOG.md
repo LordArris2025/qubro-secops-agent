@@ -2,6 +2,19 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v6
+
+Stricter citation allowlist, found by the first live Tavily run.
+
+- The live smoke run (owner's machine, Dec 2026) passed, but returned two ordinary GitHub repositories as sources. With `github.com` allowlisted as a whole domain, any user repository could count as a verified citation. Fixed: allowlist entries can now be a domain or domain + path prefix, and `github.com` is limited to `/advisories/` and `/*/*/security/advisories/`.
+- `host_allowed` is stricter for every entry: https only, port 443 only, rejects `..`, `.` and encoded `%2e`/`%2f` path tricks, malformed URLs and userinfo tricks; a path rule matches the host exactly (no gist.github.com, raw.githubusercontent.com).
+- Tavily gets hosts only (its `include_domains` does not take paths); paths are enforced client-side before extraction, so off-limit pages are never fetched or billed. `max_results` 5 -> 10 at the same credit cost.
+- A claim whose text appears only on an untrusted page stays `partial` and is excluded from the payload (tested with the real Log4Shell repo URLs).
+- `scripts/smoke_tavily.py` now marks each returned source trusted / NOT trusted.
+- Tests: 32 new (allowlist table of allowed and refused URLs, wildcard rules, Tavily end-to-end). Mutation-checked: restoring bare `github.com` makes them fail.
+
+Not changed: Composio and Nebius still not run live; replay responses still synthetic placeholders; tiling never run against the real model. `CITATION_DOMAINS` is still not configurable from `.env` (defaults only).
+
 ## v5
 
 Tavily and Composio, wired against the official specs.

@@ -16,12 +16,11 @@ deterministic Citation Verifier; it is never given to a language model.
 from __future__ import annotations
 
 import time
-from urllib.parse import urlparse
 
 import httpx
 
 from app.config import Settings
-from app.core.verifier import host_allowed
+from app.core.verifier import entry_hosts, host_allowed
 
 BASE = "https://api.tavily.com"
 MAX_URLS_EXTRACT = 3
@@ -86,15 +85,15 @@ class TavilyClient:
         domains = self.s.effective_citation_domains()
         search = self._post("/search", {
             "query": f"{needle} {claim_text}"[:300],
-            "max_results": 5,
-            "include_domains": domains,
+            "max_results": 10,  # same credit cost as 5; room for advisory pages among off-topic hits on shared hosts
+            "include_domains": entry_hosts(domains),  # Tavily takes hosts only; paths are enforced below
             "search_depth": "basic",
         })
         hits: dict[str, str] = {}
         for item in search.get("results", []):
             url = item.get("url", "")
             # Defence in depth: only allowlisted https hosts are fetched or cited.
-            if urlparse(url).scheme == "https" and host_allowed(url, domains) and url not in hits:
+            if host_allowed(url, domains) and url not in hits:  # https + host + path rules
                 hits[url] = str(item.get("content") or "")
         urls = list(hits)[:MAX_URLS_EXTRACT]
         if not urls:

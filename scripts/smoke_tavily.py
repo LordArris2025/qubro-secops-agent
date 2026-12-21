@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.clients.tavily import TavilyClient, TavilyError  # noqa: E402
 from app.config import load_settings  # noqa: E402
-from app.core.verifier import verify_claim  # noqa: E402
+from app.core.verifier import host_allowed, verify_claim  # noqa: E402
 from app.schemas import Claim  # noqa: E402
 
 
@@ -31,7 +31,8 @@ def main() -> int:
         return 1
     print(f"sources returned: {len(sources)}")
     for src in sources:
-        print(f"  {src['url']}  ({len(src['text'])} chars)")
+        trusted = "trusted" if host_allowed(src["url"], s.effective_citation_domains()) else "NOT trusted"
+        print(f"  {src['url']}  ({len(src['text'])} chars, {trusted})")
     claim = Claim(id="c1", text="Log4Shell is CVE-2021-44228", kind="cve", needle="CVE-2021-44228")
     verdict = verify_claim(claim, sources, s.effective_citation_domains())
     print(f"verifier verdict: {verdict.verdict}  citation: {verdict.citation.url}")

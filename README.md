@@ -16,14 +16,14 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v5) - read this first
+## Status (v6) - read this first
 
 | Area | State |
 |---|---|
 | Pipeline, verifier, redaction, approval, audit, overlay, graph, UI, API | Implemented and covered by tests |
 | Replay mode (runs with **no API keys**) | Works, but uses **synthetic placeholder responses**, not real model output |
 | Nebius Token Factory client | Written, **not yet tested against the real endpoint** |
-| Tavily client | Matches the published API spec, tested with mocked HTTP. **Not yet run live** (`scripts/smoke_tavily.py`) |
+| Tavily client | Matches the published API spec, tested with mocked HTTP, and one live smoke run passed (`scripts/smoke_tavily.py`, Dec 2026, owner's machine). Not yet exercised on the fixtures with real data |
 | Composio / GitHub | Live `GITHUB_CREATE_AN_ISSUE` via the Tool Router is **wired and mock-tested, not yet run live** (`scripts/smoke_composio.py`). Dry-run is the default; live writes need `DRY_RUN=false`, `ALLOWED_REPOS` and a human approval |
 | Fixtures | 20 synthetic cases, incl. adversarial ones (fake CVE, wrong fixed version, 2.4.1 vs 2.4.10, untrusted source, prompt injection, half-fake CVE chain) and a benign case |
 | Large screenshots | Tiling fallback (overview + overlapping tiles, merged) is implemented and unit-tested with a fake client; **not yet run against the real model** |

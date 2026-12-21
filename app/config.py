@@ -9,7 +9,12 @@ from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent.parent
 
-DEFAULT_CITATION_DOMAINS = ["nvd.nist.gov", "cisa.gov", "cve.org", "mitre.org", "github.com"]
+# Entries are domains (subdomains and any path allowed) or domain + path prefix. github.com is limited to
+# its advisory pages: an ordinary repository, issue or gist must never count as a verified citation.
+DEFAULT_CITATION_DOMAINS = [
+    "nvd.nist.gov", "cisa.gov", "cve.org", "mitre.org",
+    "github.com/advisories/", "github.com/*/*/security/advisories/",
+]
 
 
 def _bool(value: str | None, default: bool) -> bool:

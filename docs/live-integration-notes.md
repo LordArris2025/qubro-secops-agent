@@ -1,7 +1,7 @@
 # Live integration notes (Tavily, Composio)
 
-Written Dec 2026. Read this before the first live run. Nothing here has been run against the real
-services from this project yet; that is what the two smoke scripts are for.
+Written Dec 2026. Read this before the first live run. Tavily: one live smoke run passed on the
+owner's machine (3 sources, verdict `verified` from cve.org). Composio: not run live yet. The smoke scripts are for that.
 
 ## What was checked against official sources
 
@@ -40,3 +40,13 @@ services from this project yet; that is what the two smoke scripts are for.
 - A live call that fails spends the token: it must be re-approved, never silently retried (avoids double issues).
 - The issue body is re-scanned; if anything would still be redacted (secrets, emails, public IPs) the write is refused.
 - Error messages carry the exception type only, never its text (SDK errors can echo credentials).
+
+## Citation allowlist (v6)
+
+`github.com` is **not** allowed as a whole domain any more. The first live Tavily run returned two ordinary GitHub
+repositories as "sources"; with a bare `github.com` entry any user repo could have counted as a verified citation.
+Defaults now allow only `github.com/advisories/` and `github.com/*/*/security/advisories/` (plus nvd.nist.gov, cisa.gov,
+cve.org, mitre.org). Rules: https only, port 443 only, no `..` or encoded slashes, `*` = exactly one path segment, a
+path rule matches the host exactly (no gist.github.com, no raw.githubusercontent.com). Tavily only accepts domains, so
+`include_domains` gets the hosts and the paths are enforced client-side before anything is extracted.
+Side effect to watch: the search may now return fewer usable GitHub hits; `max_results` was raised to 10 (same credit cost).

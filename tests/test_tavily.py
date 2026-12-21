@@ -32,7 +32,7 @@ def test_request_shape_matches_the_published_spec(settings):
     out = client(settings, handler).ground("CVE-2099-1001", "affects firmware before 2.4.1")
     (p1, a1, b1), (p2, a2, b2) = seen
     assert (p1, p2) == ("/search", "/extract") and a1 == a2 == f"Bearer {KEY}"
-    assert b1["max_results"] == 5 and b1["search_depth"] == "basic" and "nvd.nist.gov" in b1["include_domains"]
+    assert b1["max_results"] == 10 and b1["search_depth"] == "basic" and "nvd.nist.gov" in b1["include_domains"]
     assert "replay.invalid" not in b1["include_domains"]  # synthetic domain only exists in replay mode
     assert b1["query"].startswith("CVE-2099-1001") and len(b1["query"]) <= 300
     assert b2 == {"urls": [NVD], "extract_depth": "basic", "format": "text"}

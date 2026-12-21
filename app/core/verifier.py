@@ -29,9 +29,45 @@ def _contains(haystack: str, needle: str) -> bool:
     return pattern is not None and pattern.search(haystack) is not None
 
 
-def host_allowed(url: str, domains: list[str]) -> bool:
-    host = (urlparse(url).hostname or "").lower()
-    return any(host == d or host.endswith("." + d) for d in domains)
+def entry_host(entry: str) -> str:
+    """Host part of an allowlist entry ("github.com/advisories/" -> "github.com")."""
+    return entry.split("/", 1)[0].lower()
+
+
+def entry_hosts(entries: list[str]) -> list[str]:
+    """Unique hosts, for APIs that only take domains (Tavily include_domains)."""
+    return list(dict.fromkeys(entry_host(e) for e in entries))
+
+
+def _path_matches(url_segments: list[str], pattern: str) -> bool:
+    want = [seg for seg in pattern.strip("/").split("/") if seg]
+    return len(url_segments) >= len(want) and all(w == "*" or w == u for w, u in zip(want, url_segments, strict=False))
+
+
+def host_allowed(url: str, entries: list[str]) -> bool:
+    """True if `url` is https on an allowed host. An entry is a bare domain ("nvd.nist.gov", which
+    also allows its subdomains and any path) or a domain plus path prefix ("github.com/advisories/",
+    "github.com/*/*/security/advisories/", where * is exactly one path segment). Path-limited entries
+    match the host exactly, so a path rule on github.com never opens up gist.github.com or any repo."""
+    try:
+        u = urlparse(url)
+        port = u.port
+    except ValueError:
+        return False
+    host = (u.hostname or "").lower()
+    if u.scheme != "https" or not host or port not in (None, 443):
+        return False
+    segments = [seg.lower() for seg in u.path.split("/") if seg]
+    if any(seg in (".", "..") for seg in segments) or "%2e" in u.path.lower() or "%2f" in u.path.lower():
+        return False  # no path tricks
+    for entry in entries:
+        e = entry.lower()
+        if "/" not in e:
+            if host == e or host.endswith("." + e):
+                return True
+        elif host == entry_host(e) and _path_matches(segments, e.split("/", 1)[1]):
+            return True
+    return False
 
 
 def verify_claim(claim: Claim, sources: list[dict], domains: list[str]) -> Claim:
