@@ -26,3 +26,12 @@ def test_live_mode_needs_all_three_nebius_values(monkeypatch, missing):
         monkeypatch.setenv(k, v)
     with pytest.raises(NebiusError):
         NebiusClient(load_settings(use_dotenv=False))
+
+
+def test_settings_repr_never_shows_secrets():
+    from app.config import Settings
+    s = Settings(nebius_api_key="nb-SECRET-1", tavily_api_key="tvly-SECRET-2",
+                 composio_api_key="ak_SECRET3", approval_secret="hmac-SECRET-4")
+    text = repr(s) + str(s)
+    for secret in ("SECRET-1", "SECRET-2", "SECRET3", "SECRET-4"):
+        assert secret not in text

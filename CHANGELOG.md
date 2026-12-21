@@ -2,6 +2,16 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v8
+
+Test isolation and secret hygiene, found when the owner ran the suite on a machine with a real `.env`.
+
+- Bug: `app/main.py` builds the app at import time, which loaded the developer's real `.env` (live Tavily/Composio keys) into the test process, so `test_discovery_lists_slugs_and_degrades_without_a_key` failed on any machine with a Composio key. Fixed: `conftest.py` sets `QUBRO_NO_DOTENV=1` before any app import, and an autouse fixture clears every config env var for each test. The sandbox had no `.env`, which is why this was not seen earlier.
+- Secret leak: pytest printed the `Settings` object in the failure output, including the Tavily key. Fixed: `nebius_api_key`, `tavily_api_key`, `composio_api_key` and `approval_secret` are `repr=False`; new test proves no secret appears in `repr`/`str`.
+- Verified by running the suite with a fake `.env` containing keys (all pass).
+
+Not changed: no behaviour change in the app itself.
+
 ## v7
 
 First successful live Composio run.

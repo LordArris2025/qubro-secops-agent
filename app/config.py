@@ -24,6 +24,8 @@ def _bool(value: str | None, default: bool) -> bool:
 
 
 def _load_dotenv(path: Path) -> None:
+    if os.environ.get("QUBRO_NO_DOTENV"):  # set by the test suite so a real .env never leaks into tests
+        return
     """Tiny .env reader. Existing environment variables always win."""
     if not path.exists():
         return
@@ -36,11 +38,11 @@ def _load_dotenv(path: Path) -> None:
 
 
 class Settings(BaseModel):
-    nebius_api_key: str = ""
+    nebius_api_key: str = Field(default="", repr=False)
     nebius_base_url: str = ""
     nebius_model: str = ""
-    tavily_api_key: str = ""
-    composio_api_key: str = ""
+    tavily_api_key: str = Field(default="", repr=False)
+    composio_api_key: str = Field(default="", repr=False)
     composio_user_id: str = "qubro-secops-demo"  # Tool Router user id (scopes the connected GitHub account)
     allowed_repos: list[str] = Field(default_factory=list)
     dry_run: bool = True
@@ -48,7 +50,7 @@ class Settings(BaseModel):
     replay_record: bool = False
     allow_unredacted_images: bool = False
     redact_ips: str = "public"  # public | all | none
-    approval_secret: str = Field(default_factory=lambda: secrets.token_hex(32))
+    approval_secret: str = Field(default_factory=lambda: secrets.token_hex(32), repr=False)
     approval_ttl_seconds: int = 600
     data_dir: Path = ROOT / "data"
     fixtures_dir: Path = ROOT / "fixtures"
