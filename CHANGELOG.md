@@ -2,6 +2,17 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v12
+
+Nebius smoke test, ready for the first live run.
+
+- New `scripts/smoke_nebius.py`: redacts fixture f01 locally, calls Token Factory once, checks the answer against the triage schema and prints counts, latency and usage. It sends nothing if the image cannot be OCR-redacted and never prints the key.
+- `NebiusError` now includes the HTTP status code (never the response body).
+- `docs/model-endpoint-notes.md`: base URL and model id as published in Nebius documentation (checked 22 Dec 2026), not yet confirmed by a live call.
+- 3 new tests with the network mocked.
+
+Not changed: Nebius has still not been run live.
+
 ## v11
 
 Pitch deck.

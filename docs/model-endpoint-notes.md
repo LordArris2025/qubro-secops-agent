@@ -1,13 +1,13 @@
 # Nebius Token Factory: verification notes
 
-Fill this in on Day 1/2, after the Builder Program credits arrive. Nothing below is verified yet.
+Nothing below is confirmed by a live call yet. Entries marked "docs" were read from Nebius pages on 22 Dec 2026.
 
 | Item | Value | Verified how / when |
 |---|---|---|
-| Base URL | _copy from Token Factory docs_ | |
-| Exact model id for NVIDIA Nemotron 3.5 Super VL | _copy from the catalogue_ | |
-| Endpoint style (OpenAI-compatible chat completions?) | _unconfirmed_ | |
-| Image input format (data URL vs URL) | _unconfirmed_ | |
+| Base URL | `https://api.tokenfactory.nebius.com/v1/` | docs (vision-capabilities page) |
+| Exact model id for NVIDIA Nemotron 3.5 Super VL | `nvidia/Nemotron-3.5-Super-VL` | docs (Nemotron models page); confirm in the catalogue |
+| Endpoint style (OpenAI-compatible chat completions?) | `/chat/completions`, Bearer token | docs |
+| Image input format (data URL vs URL) | `image_url` part; docs say URL or base64, example shows URL only | data URL form unconfirmed |
 | JSON / structured-output mode available? | _unconfirmed_ | |
 | Max image size / count per request | _unconfirmed_ | |
 | Rate limits | _unconfirmed_ | |

@@ -83,7 +83,10 @@ class NebiusClient:
             except (httpx.HTTPError, KeyError, ValueError) as exc:
                 last = exc
                 time.sleep(min(2 ** attempt, 4))
-        raise NebiusError(f"Token Factory call failed after retries: {type(last).__name__}")
+        reason = type(last).__name__
+        if isinstance(last, httpx.HTTPStatusError):
+            reason += f" {last.response.status_code}"  # status only: never the body or headers
+        raise NebiusError(f"Token Factory call failed after retries: {reason}")
 
     def triage(self, text_blocks: list[str], image: bytes | None) -> tuple[dict, dict]:
         messages = self._messages(text_blocks, image)
