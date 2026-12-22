@@ -2,6 +2,15 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v11
+
+Pitch deck.
+
+- New `docs/Qubro_SecOps_Agent_Deck.pptx`: 11-slide deck (problem, pipeline, trust zones, evidence overlay, citation verifier, blast radius, safety, partner status, what is proven and what is next). Screenshots are from replay mode (synthetic placeholder responses) and labelled as such. No accuracy claim.
+- README status heading bumped and links the deck.
+
+Not changed: application code and tests. Nebius still not run live.
+
 ## v10
 
 System documentation.

@@ -9,6 +9,8 @@ Built for the **Nebius AI Builder Hackathon** (Submission Period began Dec 18, 2
 
 Full technical write-up: [`docs/Qubro_SecOps_Agent_System_Documentation.pdf`](docs/Qubro_SecOps_Agent_System_Documentation.pdf) (architecture, system flow, security model, API, configuration).
 
+Pitch deck: [`docs/Qubro_SecOps_Agent_Deck.pptx`](docs/Qubro_SecOps_Agent_Deck.pptx).
+
 Drop in a SOC dashboard screenshot, a network topology diagram and some logs. The agent:
 
 1. **Validates and redacts** the evidence locally (secrets, emails and public IPs are removed from text, and blurred in images by OCR) *before* anything leaves your machine.
@@ -18,7 +20,7 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v10) - read this first
+## Status (v11) - read this first
 
 | Area | State |
 |---|---|
