@@ -25,16 +25,31 @@ Return ONLY one JSON object matching the schema below, no prose, no markdown fen
 Bounding boxes are [x, y, w, h] normalised to 0..1 on the image. Only list CVE ids that are explicitly visible \
 in the evidence or that you can justify from product and version; every CVE or fixed-version statement must be \
 a claim with an exact `needle` string so it can be verified later. Topology nodes and edges must come from the diagram.
-Schema keys: schema_version("1"), incident_id, source_modalities, iocs[{type,value,evidence_ref,confidence}], \
-visual_findings[{description,bbox,confidence}], hypotheses[{id,summary,mitre_attack,confidence,cve_candidates}], \
-topology{nodes,edges,compromised}, blast_radius{assets,edges,isolation_plan}, severity{score,label,rationale}|null, \
-recommended_actions[{id,type,text,claim_ids,requires_approval}], claims[{id,text,kind,needle,citation,verdict}]."""
+The object must be an INSTANCE that validates against the JSON Schema below (do not repeat the schema). \
+Use exactly these property names and enum values, add no other properties, and use [] for empty lists. \
+Leave claims[].citation and claims[].verdict out: they are filled in later by code."""
+
+SYSTEM_PROMPT += "\nJSON Schema:\n" + json.dumps(TriageResult.model_json_schema(), separators=(",", ":"))
 
 REPAIR_PROMPT = "Your previous output was not valid for the schema: {error}. Return ONLY the corrected JSON object."
 
 
 class NebiusError(Exception):
-    pass
+    """`raw` and `meta` are set when the model answered but the answer was unusable (for local debugging)."""
+
+    def __init__(self, message: str, raw: str = "", meta: dict | None = None):
+        super().__init__(message)
+        self.raw = raw
+        self.meta = meta or {}
+
+
+def _describe(exc: Exception) -> str:
+    """Where the answer broke the schema: field paths and rule messages, never the values."""
+    if isinstance(exc, ValidationError):
+        errors = exc.errors()
+        shown = "; ".join(f"{'.'.join(map(str, e['loc'])) or '(root)'}: {e['msg']}" for e in errors[:8])
+        return f"{len(errors)} error(s): {shown}"
+    return f"not parseable as JSON ({type(exc).__name__})"
 
 
 def _extract_json(text: str) -> dict:
@@ -78,8 +93,9 @@ class NebiusClient:
                     "request_id": data.get("id", ""),
                     "latency_s": round(time.monotonic() - t0, 2),
                     "usage": data.get("usage", {}),
+                    "finish_reason": data["choices"][0].get("finish_reason", ""),
                 }
-                return data["choices"][0]["message"]["content"], meta
+                return data["choices"][0]["message"]["content"] or "", meta
             except (httpx.HTTPError, KeyError, ValueError) as exc:
                 last = exc
                 time.sleep(min(2 ** attempt, 4))
@@ -98,7 +114,9 @@ class NebiusClient:
                 return data, meta
             except (ValueError, ValidationError) as exc:
                 if attempt == 1:
-                    raise NebiusError("model output did not match schema after one repair attempt") from exc
+                    raise NebiusError(
+                        f"model output did not match schema after one repair attempt "
+                        f"(finish_reason={meta['finish_reason'] or '?'}): {_describe(exc)}", content, meta) from exc
                 messages += [
                     {"role": "assistant", "content": content},
                     {"role": "user", "content": REPAIR_PROMPT.format(error=str(exc)[:400])},

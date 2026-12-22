@@ -71,3 +71,16 @@ def test_nothing_sent_without_ocr(settings, monkeypatch, capsys):
     monkeypatch.setattr(httpx, "post", post)
     assert smoke.run(_live(settings)) == 1
     assert post.calls == [] and "Nothing was sent" in capsys.readouterr().out
+
+
+def test_schema_mismatch_is_explained_and_saved(settings, monkeypatch, capsys, fake_ocr):
+    reply = _answer()
+    reply["choices"][0] = {"finish_reason": "stop", "message": {"content": '{"summary": "value-not-printed"}'}}
+    post = _reply(200, reply)
+    monkeypatch.setattr(httpx, "post", post)
+    assert smoke.run(_live(settings)) == 1
+    out = capsys.readouterr().out
+    assert "summary: Extra inputs are not permitted" in out and "value-not-printed" not in out and KEY not in out
+    assert "value-not-printed" in (settings.data_dir / "smoke_nebius_f01_raw.txt").read_text()
+    system = post.calls[0][1]["messages"][0]["content"]
+    assert "JSON Schema:" in system and '"investigate"' in system

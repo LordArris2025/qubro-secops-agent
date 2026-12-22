@@ -2,6 +2,16 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v13
+
+First live Nebius call: the model answered, but not in our schema.
+
+- Owner's run, 22 Dec 2026: `smoke_nebius.py` reached Token Factory with the redacted screenshot and log; the answer failed schema validation, including after the one repair prompt.
+- The system prompt now carries the full JSON Schema (types, enums, required fields) generated from `app/schemas.py`, instead of a short list of key names.
+- A schema failure now reports the failing field paths and `finish_reason`; the smoke script saves the model's answer to `data/` (gitignored).
+
+Not changed: the schema itself. A schema-valid live answer has not been seen yet.
+
 ## v12
 
 Nebius smoke test, ready for the first live run.

@@ -54,6 +54,12 @@ def run(s: Settings) -> int:
         data, meta = client.triage(texts, image)
     except NebiusError as exc:
         print(f"FAIL: {exc}")
+        if exc.raw:
+            s.data_dir.mkdir(parents=True, exist_ok=True)
+            raw = s.data_dir / "smoke_nebius_f01_raw.txt"
+            raw.write_text(exc.raw, encoding="utf-8")
+            print(f"usage: {exc.meta.get('usage')}")
+            print(f"model answer saved: {raw}")
         return 1
     result = TriageResult.model_validate(data)
     boxes, dropped = validate_boxes(result.visual_findings)
