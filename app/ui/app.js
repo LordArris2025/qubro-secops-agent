@@ -84,13 +84,24 @@ function render(d) {
   } else { $("imgArea").textContent = "No image in this evidence set."; }
 
   // IOC table. A box is linked to an IOC when evidence_ref names it (e.g. img:box[0]).
-  const rows = d.triage.iocs.map((i) => {
+  const rows = d.triage.iocs.map((i, n) => {
+    const onImage = (d.ioc_locations?.[n] || []).length > 0;
     const m = /box\[(\d+)\]/.exec(i.evidence_ref || "");
-    return `<tr class="ioc" data-box="${m ? m[1] : ""}"><td>${esc(i.type)}</td><td><code>${esc(i.value)}</code></td><td>${(i.confidence * 100).toFixed(0)}%</td><td class="muted">${esc(i.evidence_ref)}</td></tr>`;
+    return `<tr class="ioc" data-n="${n}" data-box="${m ? m[1] : ""}"><td>${esc(i.type)}</td><td><code>${esc(i.value)}</code></td><td>${(i.confidence * 100).toFixed(0)}%</td><td class="muted">${esc(i.evidence_ref)}${onImage ? ' <span class="onimg">on image</span>' : ""}</td></tr>`;
   }).join("");
   $("iocs").innerHTML = rows ? `<table><tr><th>type</th><th>value</th><th>conf</th><th>ref</th></tr>${rows}</table>` : "none";
   document.querySelectorAll("tr.ioc").forEach((tr) => tr.addEventListener("click", () => {
     document.querySelectorAll(".box").forEach((b) => b.classList.remove("hot"));
+    document.querySelectorAll(".found").forEach((f) => f.remove());
+    const spots = d.ioc_locations?.[Number(tr.dataset.n)] || [];
+    spots.forEach((s) => {
+      const el = document.createElement("div");
+      el.className = "found";
+      el.style.left = s[0] * 100 + "%"; el.style.top = s[1] * 100 + "%";
+      el.style.width = s[2] * 100 + "%"; el.style.height = s[3] * 100 + "%";
+      $("wrap").appendChild(el);
+    });
+    if (spots.length) { $("imgArea").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
     const idx = tr.dataset.box;
     if (idx !== "") { const b = document.querySelector(`.box[data-i="${idx}"]`); if (b) b.classList.add("hot"); }
   }));

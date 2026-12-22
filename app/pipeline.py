@@ -13,6 +13,7 @@ from app.core import overlay as overlaymod
 from app.core import tiling
 from app.core.approval import payload_sha256
 from app.core.audit import AuditLog
+from app.core.locate import locate_values
 from app.core.scoring import score_severity
 from app.core.verifier import verify_claims
 from app.ingest import injection
@@ -51,6 +52,7 @@ class IncidentResult:
     payload_sha256: str | None
     ip_map: dict[str, str] = field(default_factory=dict)  # local only: real IP -> token
     warnings: list[str] = field(default_factory=list)
+    ioc_locations: list[list[list[float]]] = field(default_factory=list)  # per IOC, found by local OCR
     image_png: bytes | None = None  # redacted image shown in the UI, never serialised
 
     def to_dict(self) -> dict:
@@ -208,6 +210,7 @@ def run_pipeline(
         claims=[c.model_dump(mode="json") for c in verified],
         sources={cid: [s["url"] for s in srcs] for cid, srcs in sources_by_claim.items()},
         action_payload=payload, payload_sha256=sha, warnings=warnings,
+        ioc_locations=locate_values(image_bytes, [i.value for i in triage.iocs]),
     )
 
 

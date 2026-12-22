@@ -2,6 +2,15 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v16
+
+Click an indicator and see where it is on the screenshot.
+
+- Live answers referenced log lines only, so clicking an indicator lit nothing. New `app/core/locate.py` reads the redacted image with local OCR and records where each indicator value appears; the UI highlights that spot and tags the row "on image". No model involved. Indicators seen only in logs, or redacted, have no location.
+- 3 new tests.
+
+Not changed: model prompt, verifier, approval. Owner's machine: live approve and dry-run execute through the UI passed on v15 (22 Dec 2026), audit chain verified.
+
 ## v15
 
 Show that a run is in progress.

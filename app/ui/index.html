@@ -34,6 +34,9 @@
   .muted { color:var(--mute); } .warn { color:var(--amber); } .err { color:var(--red); }
   pre { white-space:pre-wrap; background:#0e1628; border:1px solid var(--line); border-radius:6px; padding:8px; max-height:220px; overflow:auto; }
   svg text { fill:var(--ink); font-size:11px; }
+  .found { position:absolute; border:2px solid var(--red); border-radius:3px; background:rgba(229,89,75,.25); box-shadow:0 0 0 4px rgba(229,89,75,.45); pointer-events:none; animation:blink .7s ease-in-out 4; }
+  @keyframes blink { 50% { box-shadow:0 0 0 11px rgba(229,89,75,.15); } }
+  .onimg { color:var(--cyan); font-size:11px; border:1px solid var(--cyan); border-radius:8px; padding:0 5px; white-space:nowrap; }
   #busy { position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; background:rgba(5,10,20,.72); }
   #busy[hidden] { display:none; }
   .busycard { background:var(--panel); border:1px solid var(--cyan); border-radius:14px; padding:26px 34px; text-align:center; max-width:90vw; box-shadow:0 0 40px rgba(34,195,230,.35); }
