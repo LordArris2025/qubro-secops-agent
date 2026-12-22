@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor A as Analyst
+    participant API as FastAPI
+    participant G as Approval Gate (SQLite)
+    participant C as Composio guard
+    participant T as Composio / GitHub
+    participant L as Audit log
+    A->>API: POST /incidents (evidence)
+    API->>L: ingested, redacted, model_result, verified, payload_drafted
+    API-->>A: result + payload_sha256
+    A->>API: POST /approve {payload_sha256, approver}
+    API->>API: hash must equal current payload (else 409)
+    API->>G: issue(payload, approver)
+    G-->>API: token = sha, nonce, expires_at, HMAC signature
+    API->>L: approved
+    A->>API: POST /execute
+    alt DRY_RUN=false
+        API->>C: check_payload (allowlist, caps, secret re-scan)
+        C-->>API: refused -> 422, token NOT spent
+    end
+    API->>G: verify_and_consume(token, payload, ALLOWED_REPOS)
+    Note over G: signature, row exists, not used, not expired,<br/>payload re-hashed = approved hash, repo allowed,<br/>then atomic UPDATE ... WHERE used_at IS NULL
+    G-->>API: ok (or 409 replayed / expired / mismatch / repo_not_allowed)
+    API->>C: create_issue(payload, dry_run)
+    alt dry run (default)
+        C-->>API: validated, no network
+    else live
+        C->>T: GITHUB_CREATE_AN_ISSUE (session.execute)
+        T-->>C: result_type = completed, issue url + number
+    end
+    API->>L: executed
+    API-->>A: result

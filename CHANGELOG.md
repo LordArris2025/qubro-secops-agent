@@ -2,6 +2,14 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v10
+
+System documentation.
+
+- New `docs/Qubro_SecOps_Agent_System_Documentation.pdf`: architecture and trust zones, system flow, data model, model integration, grounding and verification, severity formula, approval and execution sequence, security model, HTTP API, configuration, tests, limitations. It states the live-test status of each integration and makes no accuracy claim.
+- Diagram sources (Graphviz and Mermaid) in `docs/diagrams/`.
+- README links the PDF. No application code changed.
+
 ## v9
 
 Pre-publication check and a banner fix.

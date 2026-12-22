@@ -1,0 +1,56 @@
+digraph G {
+  graph [rankdir=TB, splines=spline, nodesep=0.30, ranksep=0.55, fontname="Helvetica", pad=0.25, bgcolor="white", newrank=true, compound=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, color="#1B3A57", fillcolor="#EAF3FA", penwidth=1.3, margin="0.16,0.09"];
+  edge  [fontname="Helvetica", fontsize=12, color="#4A5B6B", penwidth=1.4, arrowsize=0.8];
+
+  subgraph cluster_local {
+    label="TRUSTED ZONE  -  analyst machine / container.  Raw evidence, secrets and the IP map never leave."
+    labeljust=l; fontsize=15; fontname="Helvetica-Bold"; fontcolor="#1B3A57";
+    style="rounded,filled"; fillcolor="#F6FAFD"; color="#1B3A57"; penwidth=2;
+
+    ui   [label="Browser UI  (app/ui)\nevidence overlay, stage ticker,\napproval + diff preview", fillcolor="#FFFFFF"];
+    api  [label="FastAPI service  (app/main.py)\n/api/v1/incidents ...  in-memory store"];
+    ing  [label="Ingest + Validator\nsize, magic bytes, dimensions,\nEXIF strip, SHA-256 fingerprint"];
+    red  [label="Redactor\ntext: secrets/PII regex + IP_n tokens\nimage: OCR black boxes (tesseract)", fillcolor="#FFF1D6", color="#B27A18"];
+    inj  [label="Injection scanner\nheuristic flags (visibility only)", fillcolor="#FFF1D6", color="#B27A18"];
+    pipe [label="Pipeline orchestrator  (app/pipeline.py)\ncode decides every tool call, never model text", fillcolor="#D9EEF7", penwidth=2.4];
+    ovl  [label="Overlay + Topology\nbbox validation, networkx\nblast radius, asset grounding"];
+    ver  [label="Citation Verifier\ndeterministic, no LLM\nverified / partial / unverified", fillcolor="#DDF3E6", color="#2E7D52", penwidth=2];
+    sev  [label="Severity scorer\nexplainable weights"];
+    gate [label="Approval Gate\nHMAC-SHA256 token\nSQLite single-use nonce", fillcolor="#FBE3E3", color="#A33A3A", penwidth=2.2];
+    cg   [label="Composio guard\nrepo allowlist, size caps,\nbody re-scan before send", fillcolor="#FBE3E3", color="#A33A3A"];
+    aud  [label="Audit log\nhash-chained JSONL"];
+    rep  [label="Replay cache\n(no API keys needed)", style="rounded,filled,dashed"];
+  }
+
+  subgraph cluster_ext {
+    label="EXTERNAL SERVICES  -  receive redacted data only"
+    labeljust=l; labelloc=b; fontsize=15; fontname="Helvetica-Bold"; fontcolor="#5B2B8A";
+    style="rounded,filled"; fillcolor="#F5EFFB"; color="#5B2B8A"; penwidth=2;
+    neb [label="Nebius Token Factory\nNVIDIA Nemotron 3.5 Super VL\nstrict-JSON triage", fillcolor="#EFE4FA", color="#5B2B8A"];
+    tav [label="Tavily  Search + Extract\nallowlisted hosts only", fillcolor="#EFE4FA", color="#5B2B8A"];
+    com [label="Composio Tool Router\nGITHUB_CREATE_AN_ISSUE", fillcolor="#EFE4FA", color="#5B2B8A"];
+    gh  [label="GitHub  (test repo only)", fillcolor="#EFE4FA", color="#5B2B8A"];
+  }
+
+  {rank=same; ui; api;}
+  {rank=same; ing; inj;}
+  {rank=same; ovl; ver; sev;}
+  {rank=same; gate; rep; aud;}
+
+  ui -> api [label=" upload / fixture"];
+  api -> ing;
+  ing -> red;
+  ing -> inj [constraint=false, label=" raw text", style=dashed];
+  red -> pipe [label=" redacted text + image"];
+  inj -> pipe [label=" flags"];
+  pipe -> ovl; pipe -> ver; pipe -> sev;
+  ovl -> gate [style=invis]; ver -> gate [label=" verified claims\n only"]; sev -> gate [style=invis];
+  pipe -> rep [style=dashed, constraint=false, label=" replay mode"];
+  pipe -> neb [color="#5B2B8A", fontcolor="#5B2B8A", penwidth=2.2, label=" redacted only"];
+  pipe -> tav [color="#5B2B8A", fontcolor="#5B2B8A", penwidth=2.2, label=" needle + hosts"];
+  gate -> cg [label=" valid, unused token"];
+  cg -> com [color="#5B2B8A", fontcolor="#5B2B8A", penwidth=2.2, label=" live write (DRY_RUN=false)"];
+  com -> gh [color="#5B2B8A"];
+  gate -> aud [style=dotted, arrowhead=none];
+}

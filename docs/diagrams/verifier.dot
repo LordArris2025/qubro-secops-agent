@@ -1,0 +1,17 @@
+digraph V {
+  graph [rankdir=TB, splines=spline, nodesep=0.5, ranksep=0.45, fontname="Helvetica", pad=0.2, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, color="#1B3A57", fillcolor="#EAF3FA", penwidth=1.4, margin="0.16,0.09"];
+  edge  [fontname="Helvetica", fontsize=13, color="#4A5B6B", penwidth=1.5];
+  c [label="Claim\nkind: cve | fixed_version | patch\nneedle: exact identifier (e.g. CVE-2021-44228, 2.17.1)", fillcolor="#FFFFFF"];
+  t [label="LAYER 1  -  Tavily client (live mode)\nsearch restricted to allowlisted hosts; every returned URL re-checked\nin code (https, port 443, path rules); off-list pages are never extracted", fillcolor="#EFE4FA", color="#5B2B8A"];
+  n [shape=diamond, style="filled", fillcolor="#FFF1D6", color="#B27A18", label="LAYER 2  -  Verifier\nneedle found in\nsource text?\n(exact match, not glued,\n2.4.1 != 2.4.10)"];
+  u [shape=diamond, style="filled", fillcolor="#FFF1D6", color="#B27A18", label="that source URL\nre-checked against\nthe allowlist:\npasses?"];
+  v [label="VERIFIED\ncitation = that URL + timestamp\nmay enter the action payload", fillcolor="#DDF3E6", color="#2E7D52", penwidth=2.4];
+  p [label="PARTIAL\nidentifier seen only on a\nnon-allowlisted source\nexcluded from payload", fillcolor="#FFF1D6", color="#B27A18"];
+  x [label="UNVERIFIED\nidentifier not found anywhere\nexcluded; linked actions excluded", fillcolor="#FBE3E3", color="#A33A3A", penwidth=2.2];
+  c->t->n;
+  n->u [label=" yes"];
+  n->x [label=" no"];
+  u->v [label=" yes"];
+  u->p [label=" no"];
+}
