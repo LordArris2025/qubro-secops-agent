@@ -69,6 +69,10 @@ def run(s: Settings) -> int:
     print(f"IOCs: {len(result.iocs)}   boxes: {len(boxes)} valid, {len(dropped)} dropped   claims: {len(result.claims)}")
     for ioc in result.iocs:
         print(f"  ioc {ioc.type}: {ioc.value}")
+    for box in boxes:
+        print(f"  box [x, y, w, h] {box['bbox']}  {box['description'][:60]}")
+    for box in dropped:
+        print(f"  box DROPPED ({box['reason']}) {box['bbox']}")
     for claim in result.claims:
         print(f"  claim {claim.kind}: {claim.needle}  (not verified here)")
 

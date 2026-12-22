@@ -84,3 +84,13 @@ def test_schema_mismatch_is_explained_and_saved(settings, monkeypatch, capsys, f
     assert "value-not-printed" in (settings.data_dir / "smoke_nebius_f01_raw.txt").read_text()
     system = post.calls[0][1]["messages"][0]["content"]
     assert "JSON Schema:" in system and '"investigate"' in system
+
+
+def test_corner_boxes_from_the_model_become_width_and_height(settings, monkeypatch):
+    reply = _answer()
+    triage = json.loads(reply["choices"][0]["message"]["content"])
+    triage["visual_findings"] = [{"description": "panel", "bbox": [0.67, 0.18, 0.96, 0.36], "confidence": 0.9}]
+    reply["choices"][0]["message"]["content"] = json.dumps(triage)
+    monkeypatch.setattr(httpx, "post", _reply(200, reply))
+    data, _ = smoke.NebiusClient(_live(settings)).triage(["x"], None)
+    assert data["visual_findings"][0]["bbox"] == [0.67, 0.18, 0.29, 0.18]

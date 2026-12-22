@@ -24,6 +24,9 @@ def _needle_pattern(needle: str) -> re.Pattern[str] | None:
     return re.compile(r"(?<![0-9a-z])" + body + r"(?![0-9a-z]|\.[0-9])", re.IGNORECASE)
 
 
+CVE_ID = re.compile(r"CVE[\s_\-]*\d{4}[\s_\-]*\d{4,7}", re.IGNORECASE)
+
+
 def _contains(haystack: str, needle: str) -> bool:
     pattern = _needle_pattern(needle)
     return pattern is not None and pattern.search(haystack) is not None
@@ -74,8 +77,14 @@ def verify_claim(claim: Claim, sources: list[dict], domains: list[str]) -> Claim
     needle = claim.needle
     best_url: str | None = None
     verdict = "unverified"
+    # A "cve" claim must be checked on a CVE id, never on a bare version number. A fixed-version or
+    # patch claim that names a CVE needs that CVE in the same source, so an unrelated page that merely
+    # contains the same version number cannot verify it.
+    if claim.kind == "cve" and not CVE_ID.fullmatch(needle.strip()):
+        sources = []
+    required = [needle, *CVE_ID.findall(claim.text)]
     for src in sources:
-        if _contains(src.get("text", ""), needle):
+        if all(_contains(src.get("text", ""), r) for r in required):
             if host_allowed(src.get("url", ""), domains):
                 best_url, verdict = src["url"], "verified"
                 break

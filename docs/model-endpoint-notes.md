@@ -1,13 +1,15 @@
 # Nebius Token Factory: verification notes
 
-Nothing below is confirmed by a live call yet. Entries marked "docs" were read from Nebius pages on 22 Dec 2026.
+Entries marked "live" were seen working from the owner's machine on 22 Dec 2026; "docs" were read from Nebius pages that day.
+
+Seen on fixture f01: about 9 s latency, about 6,300 tokens (roughly 3,000 of them reasoning tokens), 578 image tokens. Asked for `[x, y, w, h]` boxes, the model returned corner boxes `[x1, y1, x2, y2]`, so the client now asks for corners and converts.
 
 | Item | Value | Verified how / when |
 |---|---|---|
-| Base URL | `https://api.tokenfactory.nebius.com/v1/` | docs (vision-capabilities page) |
-| Exact model id for NVIDIA Nemotron 3.5 Super VL | `nvidia/Nemotron-3.5-Super-VL` | docs (Nemotron models page); confirm in the catalogue |
-| Endpoint style (OpenAI-compatible chat completions?) | `/chat/completions`, Bearer token | docs |
-| Image input format (data URL vs URL) | `image_url` part; docs say URL or base64, example shows URL only | data URL form unconfirmed |
+| Base URL | `https://api.tokenfactory.nebius.com/v1/` | live |
+| Exact model id for NVIDIA Nemotron 3.5 Super VL | `nvidia/Nemotron-3.5-Super-VL` | live |
+| Endpoint style (OpenAI-compatible chat completions?) | `/chat/completions`, Bearer token | live |
+| Image input format (data URL vs URL) | `image_url` part; docs say URL or base64, example shows URL only | live: base64 data URL (PNG) accepted |
 | JSON / structured-output mode available? | _unconfirmed_ | |
 | Max image size / count per request | _unconfirmed_ | |
 | Rate limits | _unconfirmed_ | |

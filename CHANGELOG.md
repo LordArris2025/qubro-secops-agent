@@ -2,6 +2,18 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v14
+
+Fixes from the first schema-valid live Nebius runs (owner's machine, 22 Dec 2026, fixture f01).
+
+- Bounding boxes: the model returned corner boxes, which were read as width/height, so boxes were dropped or oversized. The prompt now asks for corners and the client converts them.
+- Verifier: a `cve` claim must be checked on a CVE id (one live answer used a bare version number), and a fixed-version or patch claim that names a CVE needs that CVE in the same source.
+- Prompt: asks for `evidence_ref` on indicators, tight boxes, and topology only from a topology diagram (the live answers left refs empty and built a topology from a log).
+- Smoke script prints each box and why any was dropped.
+- README, endpoint notes and the pitch deck now state the live Nebius status. 178 tests.
+
+Not changed: tiled images are not run live, and box references are not yet remapped across tiles. The System Documentation PDF still describes v10. No accuracy claim.
+
 ## v13
 
 First live Nebius call: the model answered, but not in our schema.
