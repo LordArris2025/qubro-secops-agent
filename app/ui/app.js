@@ -29,14 +29,28 @@ function renderTicker(done) {
   $("ticker").innerHTML = STAGES.map((s) => `<span class="stage ${done.includes(s) ? "on" : ""}">${s}</span>`).join("");
 }
 
+let busyTimer = null;
+
+// The request returns only when the whole pipeline is done, so show that work is in progress.
+function setBusy(on) {
+  clearInterval(busyTimer);
+  $("busy").hidden = !on;
+  $("runFixture").disabled = $("runUpload").disabled = on;
+  if (!on) return;
+  const start = Date.now();
+  $("busyTime").textContent = "0 s";
+  busyTimer = setInterval(() => { $("busyTime").textContent = `${Math.floor((Date.now() - start) / 1000)} s`; }, 250);
+}
+
 async function run(form) {
   $("notice").textContent = "";
   $("actionOut").textContent = "";
   renderTicker([]);
   let data;
+  setBusy(true);
   try {
     data = await api("/api/v1/incidents", { method: "POST", body: form });
-  } catch (e) { $("notice").innerHTML = `<span class="err">${esc(e.message)}</span>`; return; }
+  } catch (e) { $("notice").innerHTML = `<span class="err">${esc(e.message)}</span>`; return; } finally { setBusy(false); }
   current = data;
   const seen = [];
   const es = new EventSource(`/api/v1/incidents/${data.incident_id}/events`);
@@ -49,7 +63,8 @@ function render(d) {
   const warns = [...(d.warnings || [])];
   if (d.injection_flags.length) warns.push(`${d.injection_flags.length} prompt-injection pattern(s) flagged in evidence and ignored`);
   if (d.overlay_dropped.length) warns.push(`${d.overlay_dropped.length} invalid bounding box(es) dropped`);
-  if (d.blast_dropped_assets.length) warns.push(`ungrounded assets removed: ${d.blast_dropped_assets.join(", ")}`);
+  if (!d.triage.topology.nodes.length) warns.push("no topology diagram in this evidence, so no blast radius");
+  else if (d.blast_dropped_assets.length) warns.push(`ungrounded assets removed: ${d.blast_dropped_assets.join(", ")}`);
   $("notice").innerHTML = `${esc(d.mode)} mode, model ${esc(d.model_meta.model || "n/a")} (${esc(d.model_meta.provenance || d.model_meta.mode || "")}). ` +
     warns.map((w) => `<span class="warn">${esc(w)}</span>`).join(" | ");
 

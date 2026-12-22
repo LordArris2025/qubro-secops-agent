@@ -2,6 +2,15 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v15
+
+Show that a run is in progress.
+
+- UI: a spinner overlay with an elapsed-time counter while a run is being processed (a live run showed an unchanged page for more than 30 seconds). Run and Upload are disabled meanwhile. It shows elapsed time only, not a per-stage progress.
+- UI: with no topology diagram, the notice says there is no blast radius instead of listing "ungrounded assets removed".
+
+Not changed: pipeline, verifier, API.
+
 ## v14
 
 Fixes from the first schema-valid live Nebius runs (owner's machine, 22 Dec 2026, fixture f01).
