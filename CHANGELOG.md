@@ -2,6 +2,15 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v24
+
+- Optional Toloka integration, read-only. A new panel shows the latest expert review run (status, items done, money spent, verdicts and explanations). The client only sends GET requests, so it cannot start a run or spend money.
+- Unverified claims can be downloaded as a JSONL file for manual upload to Toloka. The app sends nothing.
+- Expert verdicts never change verifier verdicts or the issue draft.
+- `scripts/smoke_toloka.py` checks the connection.
+
+Not changed: verifier, pipeline, approval, fixtures. The response handling is tested with mocked HTTP only and has not yet been confirmed against a finished live run.
+
 ## v23
 
 - An incident can be published to GitHub only once. A live run on 2026-12-23 created two issues for one incident: Approve and Execute were used twice, and the app allowed it. A second approval or execution after a real write now returns 409, and executions run one at a time.

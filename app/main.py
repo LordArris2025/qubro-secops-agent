@@ -13,9 +13,11 @@ from fastapi.staticfiles import StaticFiles
 from app.clients.composio_gh import ComposioError, ComposioGitHub, ComposioNotWired, ComposioRefused
 from app.clients.nebius import NebiusClient, NebiusError
 from app.clients.tavily import TavilyClient, TavilyError
+from app.clients.toloka import TolokaClient, TolokaError
 from app.config import ROOT, Settings, load_settings
 from app.core.approval import ApprovalError, ApprovalGate
 from app.core.audit import AuditLog
+from app.ingest.redactor import redact_text
 from app.ingest.validator import UploadRejected, validate_upload
 from app.pipeline import IncidentResult, PipelineError, run_pipeline
 
@@ -198,6 +200,27 @@ def create_app(settings: Settings | None = None, composio: ComposioGitHub | None
         audit.append("executed", {"incident_id": incident_id, "dry_run": s.dry_run, "live_composio_call": out.get("live_composio_call", False),
                                   "issue_url": out.get("issue_url")})
         return out
+
+    @app.get("/api/v1/expert-review")
+    def expert_review():
+        if not (s.toloka_api_key and s.toloka_pipeline_id):
+            return {"configured": False}
+        try:
+            return {"configured": True, **TolokaClient(s).latest_review()}
+        except TolokaError as exc:
+            raise HTTPException(502, str(exc)) from exc
+
+    @app.get("/api/v1/incidents/{incident_id}/expert-claims.jsonl")
+    def expert_claims(incident_id: str):
+        """Unverified claims as a file the analyst can upload to Toloka by hand. The app sends nothing."""
+        claims = [c for c in _get(incident_id)["result"].claims if c["verdict"] != "verified"]
+        if not claims:
+            raise HTTPException(404, "no unverified claims to review")
+        lines = [json.dumps({"item_id": f"{incident_id}-{c['id']}", "content": redact_text(c["text"], "all").text,
+                             "context": "Security claim taken from incident evidence; no trusted source was found."})
+                 for c in claims]
+        return Response("\n".join(lines) + "\n", media_type="application/x-ndjson",
+                        headers={"Content-Disposition": f'attachment; filename="expert-claims-{incident_id}.jsonl"'})
 
     @app.get("/api/v1/audit/{incident_id}")
     def audit_export(incident_id: str):

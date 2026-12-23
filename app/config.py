@@ -43,6 +43,8 @@ class Settings(BaseModel):
     nebius_model: str = ""
     tavily_api_key: str = Field(default="", repr=False)
     composio_api_key: str = Field(default="", repr=False)
+    toloka_api_key: str = Field(default="", repr=False)
+    toloka_pipeline_id: str = ""
     composio_user_id: str = "qubro-secops-demo"  # Tool Router user id (scopes the connected GitHub account)
     allowed_repos: list[str] = Field(default_factory=list)
     dry_run: bool = True
@@ -84,6 +86,8 @@ def load_settings(use_dotenv: bool = True) -> Settings:
         nebius_model=env("NEBIUS_MODEL", ""),
         tavily_api_key=env("TAVILY_API_KEY", ""),
         composio_api_key=env("COMPOSIO_API_KEY", ""),
+        toloka_api_key=env("TOLOKA_API_KEY", ""),
+        toloka_pipeline_id=env("TOLOKA_PIPELINE_ID", ""),
         composio_user_id=env("COMPOSIO_USER_ID") or "qubro-secops-demo",
         allowed_repos=repos,
         dry_run=_bool(env("DRY_RUN"), True),

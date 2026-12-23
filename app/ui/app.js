@@ -118,6 +118,9 @@ function render(d) {
 
   renderTopology(d);
 
+  $("expertFile").innerHTML = d.claims.some((c) => c.verdict !== "verified")
+    ? `<a href="/api/v1/incidents/${d.incident_id}/expert-claims.jsonl" style="color:inherit">Download unverified claims for expert review</a>` : "";
+
   // payload
   if (d.action_payload) {
     $("payload").innerHTML = `<div class="muted">repo <code>${esc(d.action_payload.repo || "(none set)")}</code> | sha256 <code>${esc(d.payload_sha256.slice(0, 16))}...</code></div><pre>${esc(d.action_payload.title + "\n\n" + d.action_payload.body_md)}</pre>`;
@@ -168,6 +171,16 @@ $("execute").onclick = async () => {
 $("audit").onclick = async () => {
   const a = await api(`/api/v1/audit/${current.incident_id}`);
   $("actionOut").innerHTML = a.chain_ok ? `<span style="color:var(--green)">Audit chain verified (${a.entries.length} entries for this incident).</span>` : `<span class="err">Audit chain BROKEN at entry ${a.first_bad_seq}</span>`;
+};
+
+$("expert").onclick = async () => {
+  $("expertOut").textContent = "Loading...";
+  try {
+    const r = await api("/api/v1/expert-review");
+    if (!r.configured) { $("expertOut").textContent = "Toloka is not configured."; return; }
+    const rows = r.rows.map((x) => `<tr><td>${esc(x.verdict || "waiting")}</td><td>${esc(x.content || x.item_id)}<div class="muted">${esc(x.explanation)}</div></td></tr>`).join("");
+    $("expertOut").innerHTML = `<div>Run ${esc(r.status)} | ${esc(r.done)} of ${esc(r.total)} done | spent $${esc(r.spent_usd)}</div>` + (rows ? `<table>${rows}</table>` : "");
+  } catch (e) { $("expertOut").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 };
 
 renderTicker([]);

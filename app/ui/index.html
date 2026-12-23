@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qubro SecOps Agent</title>
-<link rel="icon" type="image/png" href="/static/favicon.png?v=23">
+<link rel="icon" type="image/png" href="/static/favicon.png?v=24">
 <style>
   :root { --bg:#14100a; --panel:#1f190d; --line:#4a3d17; --ink:#fbf5e3; --mute:#bfae7e; --gold:#ffd200; --green:#34c070; --amber:#ff8c32; --red:#e5594b; }
   * { box-sizing: border-box; }
@@ -52,7 +52,7 @@
 </head>
 <body>
 <header>
-  <img src="/static/logo.png?v=23" alt="Qubro SecOps Agent logo" width="40" height="40">
+  <img src="/static/logo.png?v=24" alt="Qubro SecOps Agent logo" width="40" height="40">
   <h1>Qubro SecOps Agent</h1>
   <span id="mode">connecting...</span>
   <span>Synthetic fixtures only. Nothing is written to GitHub without human approval.</span>
@@ -93,6 +93,7 @@
     <div class="panel" style="margin-top:14px">
       <h2>Claims and citations</h2>
       <div id="claims" class="muted">-</div>
+      <div id="expertFile" style="margin-top:8px"></div>
     </div>
     <div class="panel" style="margin-top:14px">
       <h2>4. Approval and action</h2>
@@ -105,17 +106,23 @@
       </div>
       <div id="actionOut" class="muted" style="margin-top:8px"></div>
     </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>Expert review (Toloka)</h2>
+      <div class="muted" style="font-size:11px;margin-bottom:6px">Human opinions from the latest review run. They never change a verified or unverified verdict.</div>
+      <button id="expert">Refresh</button>
+      <div id="expertOut" class="muted" style="margin-top:8px">-</div>
+    </div>
   </section>
 </main>
 <div id="busy" role="status" aria-live="polite" hidden>
   <div class="busycard">
-    <div class="spin"><img src="/static/logo.png?v=23" alt=""></div>
+    <div class="spin"><img src="/static/logo.png?v=24" alt=""></div>
     <div><b>Processing evidence...</b></div>
     <div id="busyTime" aria-hidden="true">0 s</div>
     <div class="muted">Redact &rarr; vision model &rarr; grounding &rarr; verify &rarr; draft</div>
     <div class="muted">A live run can take up to a minute. Please wait.</div>
   </div>
 </div>
-<script src="/static/app.js?v=23"></script>
+<script src="/static/app.js?v=24"></script>
 </body>
 </html>
