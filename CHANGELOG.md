@@ -2,6 +2,15 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v22
+
+- New case `f21-log4shell`: an invented web portal log and dashboard naming the real CVE-2021-44228, so a live run can ground claims in a real source. Its replay response is a synthetic placeholder.
+- Demo script shows a green claim with f21.
+
+Known limit: `verified` means the CVE id and the version string appear together on an allowlisted page. It does not check the meaning of the sentence, so a wrong statement that reuses a version listed on that page (for example an affected version called "fixed") could pass.
+
+Not changed: f01-f20 bytes, verifier rules. f21 has not been run live yet.
+
 ## v21
 
 - Blast radius is now computed only from the extracted topology (2 hops). Before, the model's own asset list took priority, and a live f02 run counted 7 assets where 2 hops give 6.

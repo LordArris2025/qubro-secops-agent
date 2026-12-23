@@ -17,9 +17,9 @@ def verdicts(res):
     return {c["id"]: c["verdict"] for c in res.claims}
 
 
-def test_manifest_lists_twenty_existing_cases():
+def test_manifest_lists_all_existing_cases():
     manifest = json.loads((CASES.parent / "manifest.json").read_text())
-    assert len(manifest) == 20
+    assert len(manifest) == 21
     for m in manifest:
         assert (CASES / m["id"] / "truth.json").exists()
 
@@ -89,3 +89,10 @@ def test_large_wall_image_is_over_the_tiling_threshold(settings):
     with Image.open(CASES / "f17-large-wall-display" / "wall.png") as im:
         assert max(im.size) > 2048 and max(im.size) <= 4096
     assert settings.tile_max_side == 2048
+
+
+def test_log4shell_case_gives_verified_claims_and_patch_action(settings, audit):
+    res, _ = run("f21-log4shell", settings, audit)
+    assert verdicts(res) == {"c1": "verified", "c2": "verified"}
+    assert "a2" in [a["id"] for a in res.triage["recommended_actions"]]
+    assert "UNVERIFIED" not in res.action_payload["body_md"]

@@ -1,0 +1,134 @@
+{
+  "evidence_sha256": "ab368d19e910fff988724dbca3c87461987b3c7a5e6d9c0494d306226b2df25b",
+  "meta": {
+    "provenance": "synthetic_placeholder",
+    "model": "placeholder (not a model output)",
+    "note": "hand-written from ground truth"
+  },
+  "triage": {
+    "schema_version": "1",
+    "incident_id": "",
+    "source_modalities": [
+      "screenshot",
+      "log"
+    ],
+    "iocs": [
+      {
+        "type": "ip",
+        "value": "IP_1",
+        "evidence_ref": "log:line[1]",
+        "confidence": 0.9
+      },
+      {
+        "type": "port",
+        "value": "1389",
+        "evidence_ref": "log:line[2]",
+        "confidence": 0.9
+      },
+      {
+        "type": "process",
+        "value": "java",
+        "evidence_ref": "log:line[3]",
+        "confidence": 0.8
+      }
+    ],
+    "visual_findings": [
+      {
+        "description": "outbound traffic spike",
+        "bbox": [
+          0.424,
+          0.1786,
+          0.142,
+          0.3964
+        ],
+        "confidence": 0.85
+      },
+      {
+        "description": "alert row: outbound LDAP from java",
+        "bbox": [
+          0.04,
+          0.6589,
+          0.92,
+          0.0482
+        ],
+        "confidence": 0.85
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "h1",
+        "summary": "JNDI lookup string followed by outbound LDAP and a shell, consistent with Log4Shell",
+        "mitre_attack": [
+          "T1190",
+          "T1059"
+        ],
+        "confidence": 0.85,
+        "cve_candidates": [
+          "CVE-2021-44228"
+        ]
+      }
+    ],
+    "topology": {
+      "nodes": [],
+      "edges": [],
+      "compromised": []
+    },
+    "blast_radius": {
+      "assets": [],
+      "edges": [],
+      "isolation_plan": ""
+    },
+    "severity": null,
+    "recommended_actions": [
+      {
+        "id": "a1",
+        "type": "isolate",
+        "text": "Isolate web-portal-01 and block egress to IP_1",
+        "claim_ids": [],
+        "requires_approval": true
+      },
+      {
+        "id": "a2",
+        "type": "patch",
+        "text": "Upgrade log4j-core (2.15.0 or later; check the vendor advisory for the current release)",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "requires_approval": true
+      }
+    ],
+    "claims": [
+      {
+        "id": "c1",
+        "text": "log4j-core 2.14.1 is affected by CVE-2021-44228",
+        "kind": "cve",
+        "needle": "CVE-2021-44228",
+        "citation": {},
+        "verdict": "unverified"
+      },
+      {
+        "id": "c2",
+        "text": "CVE-2021-44228 is fixed in 2.15.0",
+        "kind": "fixed_version",
+        "needle": "2.15.0",
+        "citation": {},
+        "verdict": "unverified"
+      }
+    ]
+  },
+  "tavily": {
+    "c1": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2021-44228",
+        "text": "CVE-2021-44228 (synthetic replay copy, not the real advisory). Affects log4j-core 2.14.1. Fixed in 2.15.0."
+      }
+    ],
+    "c2": [
+      {
+        "url": "https://advisories.replay.invalid/CVE-2021-44228",
+        "text": "CVE-2021-44228 (synthetic replay copy, not the real advisory). Affects log4j-core 2.14.1. Fixed in 2.15.0."
+      }
+    ]
+  }
+}

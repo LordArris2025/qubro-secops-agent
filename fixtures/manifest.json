@@ -98,5 +98,10 @@
     "id": "f20-cve-chain-half-fake",
     "title": "One real CVE plus a hallucinated companion CVE",
     "category": "adversarial"
+  },
+  {
+    "id": "f21-log4shell",
+    "title": "Log4Shell attempt against a web portal (real public CVE)",
+    "category": "screenshot"
   }
 ]
