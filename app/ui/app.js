@@ -131,10 +131,10 @@ function renderTopology(d) {
   const pos = {}; t.nodes.forEach((n, i) => { const a = (2 * Math.PI * i) / t.nodes.length - Math.PI / 2; pos[n] = [cx + R * 1.5 * Math.cos(a), cy + R * Math.sin(a)]; });
   const blast = new Set(d.triage.blast_radius.assets), bad = new Set(t.compromised);
   const edges = t.edges.filter(([a, b]) => pos[a] && pos[b]).map(([a, b]) =>
-    `<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="${blast.has(a) && blast.has(b) ? "#e5594b" : "#3a4a6b"}" stroke-width="${blast.has(a) && blast.has(b) ? 2.5 : 1}"/>`).join("");
+    `<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" stroke="${blast.has(a) && blast.has(b) ? "#e5594b" : "#6b5a24"}" stroke-width="${blast.has(a) && blast.has(b) ? 2.5 : 1}"/>`).join("");
   const nodes = t.nodes.map((n) => {
-    const [x, y] = pos[n]; const fill = bad.has(n) ? "#e5594b" : blast.has(n) ? "#e8b23a" : "#1d2a47";
-    return `<g><circle cx="${x}" cy="${y}" r="15" fill="${fill}" stroke="#4b5e86"/><text x="${x}" y="${y + 28}" text-anchor="middle">${esc(n)}</text></g>`;
+    const [x, y] = pos[n]; const fill = bad.has(n) ? "#e5594b" : blast.has(n) ? "#ff8c32" : "#3a2f10";
+    return `<g><circle cx="${x}" cy="${y}" r="15" fill="${fill}" stroke="#b89a2e"/><text x="${x}" y="${y + 28}" text-anchor="middle">${esc(n)}</text></g>`;
   }).join("");
   const plan = d.triage.blast_radius.isolation_plan;
   $("topo").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%">${edges}${nodes}</svg><div class="muted">Red: compromised. Amber: within blast radius (${[...blast].length} assets).</div>` +

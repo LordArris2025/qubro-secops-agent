@@ -2,6 +2,30 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v20
+
+- Image evidence is shown with a yellow tint in the browser (CSS only), so no blue remains on screen.
+
+Not changed: evidence files, redaction and what the model receives. Colours inside a screenshot are not true to the original on screen.
+
+## v19
+
+- UI theme changed from blue to royal yellow (page colours, spinner, topology graph).
+- Logo and favicon recoloured to match.
+
+Not changed: any app behaviour. The pitch deck and documentation screenshots still show the blue theme.
+
+## v18
+
+Stronger redaction of screenshots.
+
+- Found by probing with small synthetic text: image redaction missed a `Bearer <token>` (patterns were matched word by word) and missed an IP address in dim text on a dark background.
+- Patterns now run over whole OCR lines, and OCR runs twice (as is, and on a grey, dark-on-light, 2x copy); anything found by either pass is covered. 4 new tests.
+- On fixture f06 the last characters of a token stayed readable where a panel border crossed it. A covered box is now widened sideways until a blank gap.
+- `app/core/locate.py` shares the same image preparation.
+
+Not changed: redaction of log text. Image redaction is still best effort: whatever OCR misreads is not covered.
+
 ## v17
 
 A false "verified" found in a live run, and a one-command start.
