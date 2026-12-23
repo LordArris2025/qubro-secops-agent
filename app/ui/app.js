@@ -159,6 +159,10 @@ $("execute").onclick = async () => {
     const out = await api(`/api/v1/incidents/${current.incident_id}/execute`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
     $("actionOut").innerHTML = `<pre>${esc(JSON.stringify(out, null, 2))}</pre>`;
     $("execute").disabled = true;
+    if (out.live_composio_call) {  // one real issue per incident
+      $("approve").disabled = true;
+      $("actionOut").insertAdjacentHTML("afterbegin", '<div style="color:var(--green)">Published. This incident cannot be published again.</div>');
+    }
   } catch (e) { $("actionOut").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 };
 $("audit").onclick = async () => {

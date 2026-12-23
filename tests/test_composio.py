@@ -169,3 +169,14 @@ def test_api_failed_live_call_spends_the_token(settings):
     c, iid = api(settings, gh)
     assert c.post(f"/api/v1/incidents/{iid}/execute").status_code == 502
     assert c.post(f"/api/v1/incidents/{iid}/execute").status_code == 409  # must be re-approved, never silently retried
+
+
+def test_api_published_incident_cannot_be_approved_and_published_again(settings):
+    gh, fc = make(settings)
+    c, iid = api(settings, gh)
+    sha = c.get(f"/api/v1/incidents/{iid}").json()["payload_sha256"]
+    assert c.post(f"/api/v1/incidents/{iid}/execute").status_code == 200
+    again = c.post(f"/api/v1/incidents/{iid}/approve", json={"payload_sha256": sha, "approver": "analyst"})
+    assert again.status_code == 409 and "already published" in again.json()["error"]
+    assert c.post(f"/api/v1/incidents/{iid}/execute").status_code == 409
+    assert len(fc.session.calls) == 1

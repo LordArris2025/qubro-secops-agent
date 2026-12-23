@@ -2,6 +2,13 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v23
+
+- An incident can be published to GitHub only once. A live run on 2026-12-23 created two issues for one incident: Approve and Execute were used twice, and the app allowed it. A second approval or execution after a real write now returns 409, and executions run one at a time.
+- The UI disables Approve after a real write.
+
+Not changed: dry-run can still be repeated; a live call that fails can still be re-approved (if it failed after GitHub accepted it, check the repository before retrying). The block is held in memory, like the incidents themselves.
+
 ## v22
 
 - New case `f21-log4shell`: an invented web portal log and dashboard naming the real CVE-2021-44228, so a live run can ground claims in a real source. Its replay response is a synthetic placeholder.

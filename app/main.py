@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 from pathlib import Path
 
@@ -30,6 +31,7 @@ def create_app(settings: Settings | None = None, composio: ComposioGitHub | None
     gate = ApprovalGate(s.approval_secret, s.approval_ttl_seconds, db_path=s.data_dir / "approvals.db")
     composio = composio or ComposioGitHub(s)
     incidents: dict[str, dict] = {}
+    publish_lock = threading.Lock()
 
     @app.middleware("http")
     async def revalidate_ui(request, call_next):
@@ -137,10 +139,16 @@ def create_app(settings: Settings | None = None, composio: ComposioGitHub | None
 
         return StreamingResponse(gen(), media_type="text/event-stream")
 
+    def _refuse_if_published(rec: dict) -> None:
+        """One incident, at most one real issue: a new approval must not publish it again."""
+        if (rec["executed"] or {}).get("live_composio_call"):
+            raise HTTPException(409, "already published: this incident has a GitHub issue")
+
     @app.post("/api/v1/incidents/{incident_id}/approve")
     def approve(incident_id: str, body: dict):
         rec = _get(incident_id)
         res: IncidentResult = rec["result"]
+        _refuse_if_published(rec)
         if res.action_payload is None:
             raise HTTPException(409, "nothing to approve: no verified claims or actions")
         if body.get("payload_sha256") != res.payload_sha256:
@@ -156,6 +164,11 @@ def create_app(settings: Settings | None = None, composio: ComposioGitHub | None
     @app.post("/api/v1/incidents/{incident_id}/execute")
     def execute(incident_id: str, body: dict | None = None):
         rec = _get(incident_id)
+        with publish_lock:  # single process, demo scale: executions run one at a time
+            _refuse_if_published(rec)
+            return _execute(incident_id, rec)
+
+    def _execute(incident_id: str, rec: dict) -> dict:
         res: IncidentResult = rec["result"]
         if rec["token"] is None or res.action_payload is None:
             raise HTTPException(409, "not approved")
