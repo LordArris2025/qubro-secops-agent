@@ -2,6 +2,13 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v25
+
+- Fixed `HTTP 400` from the Toloka reader: the run overview endpoint requires the `Toloka-Experimental: true` header. Found on the first live read. Toloka may change that endpoint in any release.
+- A Toloka error now names the call that failed.
+
+Not changed: everything else, including read-only behaviour. A successful live read with this fix is not yet confirmed.
+
 ## v24
 
 - Optional Toloka integration, read-only. A new panel shows the latest expert review run (status, items done, money spent, verdicts and explanations). The client only sends GET requests, so it cannot start a run or spend money.

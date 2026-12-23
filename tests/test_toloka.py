@@ -36,6 +36,7 @@ def test_reads_latest_run_with_get_only(settings):
     assert out["status"] == "running" and out["done"] == 1 and out["spent_usd"] == "1.07"
     assert out["rows"][0]["verdict"] == "incorrect" and out["rows"][0]["content"] == "claim ..."
     assert {r.method for r in seen} == {"GET"}
+    assert all(r.headers["Toloka-Experimental"] == "true" for r in seen)
     assert any("d.new" in r.url.path for r in seen) and not any("r.old" in r.url.path for r in seen)
 
 

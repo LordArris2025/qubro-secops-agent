@@ -6,6 +6,8 @@ Paths and response shapes follow the official SDK (@toloka-platform/sdk, checked
   GET /api/v2-beta/datasets/{datasetId}/fields  -> {fields: [{id, name}]}
   GET /api/v2-beta/datasets/{datasetId}/rows    -> {rows: [{itemId, cells: {key: {preview, truncated}}}]}
 
+The run overview is marked experimental by Toloka and may change.
+
 STATUS: tested with mocked HTTP only. Check it live with `python scripts/smoke_toloka.py`.
 
 This client only sends GET requests: it cannot start a run, upload data or spend money.
@@ -46,7 +48,8 @@ class TolokaClient:
             raise TolokaError("TOLOKA_PIPELINE_ID has unexpected characters")
         self.pipeline_id = settings.toloka_pipeline_id
         self._http = httpx.Client(base_url=BASE, timeout=timeout, transport=transport,
-                                  headers={"Authorization": f"ApiKey {settings.toloka_api_key}"})
+                                  headers={"Authorization": f"ApiKey {settings.toloka_api_key}",
+                                           "Toloka-Experimental": "true"})  # the run overview needs the opt-in
 
     def _get(self, path: str, **params) -> dict:
         try:
@@ -54,7 +57,7 @@ class TolokaClient:
         except httpx.HTTPError as exc:
             raise TolokaError(f"Toloka unreachable: {type(exc).__name__}") from exc
         if r.status_code != 200:
-            raise TolokaError(f"Toloka returned HTTP {r.status_code}")
+            raise TolokaError(f"Toloka returned HTTP {r.status_code} for {path.rsplit('/', 1)[-1]}")
         try:
             return r.json()
         except ValueError as exc:
