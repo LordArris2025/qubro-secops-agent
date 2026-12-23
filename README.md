@@ -20,18 +20,20 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v25) - read this first
+## Status (v26) - read this first
+
+"Live" means run by the author on his own machine against the real service. It is not an accuracy measurement.
 
 | Area | State |
 |---|---|
-| Pipeline, verifier, redaction, approval, audit, overlay, graph, UI, API | Implemented and covered by tests |
+| Pipeline, verifier, redaction, approval, audit, overlay, graph, UI, API | Implemented and covered by 194 tests |
 | Replay mode (runs with **no API keys**) | Works, but uses **synthetic placeholder responses**, not real model output |
-| Nebius Token Factory client | Live smoke test passed on one synthetic fixture (22 Dec 2026). The other fixtures and accuracy are **not yet measured** |
-| Tavily client | Matches the published API spec, tested with mocked HTTP, and one live smoke run passed (`scripts/smoke_tavily.py`, Dec 2026, owner's machine). Not yet exercised on the fixtures with real data |
-| Composio / GitHub | Live `GITHUB_CREATE_AN_ISSUE` via the Tool Router was **run live once** (Dec 2026): one real issue created in a throw-away test repo on a separate test GitHub account (`scripts/smoke_composio.py`). Dry-run is the default; live writes need `DRY_RUN=false`, `ALLOWED_REPOS` and a human approval |
-| Toloka expert review | Optional and read-only: shows the latest review run. A 2-claim review was started by hand on 23 Dec 2026; the in-app reader is tested with mocked HTTP only |
-| Fixtures | 21 synthetic cases (f21 names a real public CVE, Log4Shell), incl. adversarial ones (fake CVE, wrong fixed version, 2.4.1 vs 2.4.10, untrusted source, prompt injection, half-fake CVE chain) and a benign case |
-| Large screenshots | Tiling fallback (overview + overlapping tiles, merged) is implemented and unit-tested with a fake client; **not yet run against the real model** |
+| Nebius Token Factory | Run live on fixtures f01-f05 and f21 (22-23 Dec 2026). Accuracy is **not yet measured** |
+| Tavily | Run live, including sources for a real CVE (f21, Log4Shell) |
+| Composio / GitHub | Live issues created in a throw-away repository on a separate test GitHub account (21 and 23 Dec 2026). The 23 Dec run from the app created a duplicate; fixed in v23 (covered by tests, not re-run live). Dry-run is the default; live writes need `DRY_RUN=false`, `ALLOWED_REPOS` and a human approval |
+| Toloka expert review | Optional and read-only. One trial run (23 Dec 2026): 2 test claims, 1 expert, $2.82. The in-app reader read the result live (24 Dec 2026). Upload and run start are manual |
+| Fixtures | 21 synthetic cases (f21 names a real public CVE), incl. adversarial ones (fake CVE, wrong fixed version, 2.4.1 vs 2.4.10, untrusted source, prompt injection, half-fake CVE chain) and a benign case |
+| Large screenshots | Tiling fallback is unit-tested with a fake client; **not yet run against the real model** |
 | Benchmark | Harness works. Current numbers measure **pipeline plumbing, not model accuracy** |
 
 No accuracy claim is made until the harness is run on recorded live model responses.
@@ -71,7 +73,7 @@ Set `REPLAY_MODE=false` and fill `.env`:
 - `TAVILY_API_KEY`.
 - `ALLOWED_REPOS`: a dedicated **test** repository only.
 
-Set `REPLAY_RECORD=true` to capture redacted live responses into `fixtures/replay_cache/` (recorder in `app/replay/recorder.py`; wiring into the API is a Day 6 task).
+Set `REPLAY_RECORD=true` to capture redacted live responses into `fixtures/replay_cache/` (recorder in `app/replay/recorder.py`; not yet wired into the API).
 
 ## Security model
 
@@ -88,7 +90,7 @@ app/        FastAPI service, pipeline, core (verifier, approval, audit, overlay,
 fixtures/   synthetic cases + ground truth + replay cache; `python fixtures/generate.py` regenerates them
 bench/      benchmark harness
 tests/      pytest suite
-docs/       notes (endpoint verification, demo script)
+docs/       documentation PDF, pitch deck, diagrams, PDF builder (docs/build), notes
 ```
 
 All fixture data is synthetic: documentation IP ranges, `CVE-2099-*` identifiers, `.invalid` domains. No real organisation or vulnerability is depicted.

@@ -2,6 +2,17 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v26
+
+Documentation brought up to date. No application code changed.
+
+- System Documentation PDF rebuilt for v26 (14 pages): live status of each integration, Toloka, current verifier rules, API and configuration. Its generator is now in the repo (`docs/build/build_pdf.py`).
+- Pitch deck rebuilt in the royal yellow theme with new replay screenshots, current status and a Toloka slide (12 slides).
+- Diagrams updated (Toloka, fixed-version rule, one publish per incident) and recoloured. Banner and logo in `docs/assets` recoloured to match.
+- README status and live-integration notes updated: the Toloka live read succeeded (owner's machine, 24 Dec 2026), superseding the note in v25.
+
+Not changed: app code, tests, fixtures. No accuracy claim.
+
 ## v25
 
 - Fixed `HTTP 400` from the Toloka reader: the run overview endpoint requires the `Toloka-Experimental: true` header. Found on the first live read. Toloka may change that endpoint in any release.

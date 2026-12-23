@@ -1,17 +1,17 @@
 digraph F {
   graph [rankdir=TB, splines=spline, nodesep=0.5, ranksep=0.42, fontname="Helvetica", pad=0.2, bgcolor="white"];
-  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, color="#1B3A57", fillcolor="#EAF3FA", penwidth=1.4, margin="0.18,0.10", width=4.3];
-  edge  [fontname="Helvetica", fontsize=12, color="#4A5B6B", penwidth=1.5, arrowsize=0.85];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, color="#3A2E05", fillcolor="#FFF9E0", penwidth=1.4, margin="0.18,0.10", width=4.3];
+  edge  [fontname="Helvetica", fontsize=12, color="#5A5036", penwidth=1.5, arrowsize=0.85];
 
   s1 [label="1  INGEST + VALIDATE\nup to 6 files; image 10 MB / 4096 px; text 2 MB UTF-8\nmagic bytes = extension, EXIF stripped, SHA-256 fingerprint"];
   s2 [label="2  REDACT + INJECTION SCAN  (local)\nsecrets, JWT, emails -> [REDACTED:KIND]; public IPs -> IP_n\nimage: OCR boxes blacked out; 6 injection heuristics", fillcolor="#FFF1D6", color="#B27A18"];
-  s3 [label="3  VISION + IOC EXTRACTION\nNebius Token Factory (live)  or  replay cache\nstrict JSON schema v1; one repair prompt; tiling if image > 2048 px", fillcolor="#EFE4FA", color="#5B2B8A"];
-  s4 [label="4  OVERLAY + TOPOLOGY\nbbox sanity check; networkx graph; blast radius (2 hops)\nmodel-claimed assets must exist in the graph"];
-  s5 [label="5  GROUND\nTavily Search (allowlisted hosts) + Extract\nup to 3 pages per claim; client-side path rules", fillcolor="#EFE4FA", color="#5B2B8A"];
-  s6 [label="6  VERIFY  (deterministic, no LLM)\nexact identifier in text from an allowlisted https URL\nverified / partial / unverified", fillcolor="#DDF3E6", color="#2E7D52", penwidth=2.2];
+  s3 [label="3  VISION + IOC EXTRACTION\nNebius Token Factory (live)  or  replay cache\nstrict JSON schema v1; one repair prompt; tiling if image > 2048 px", fillcolor="#FFF1B8", color="#7A5C00"];
+  s4 [label="4  OVERLAY + TOPOLOGY\nbbox sanity check; networkx graph; blast radius computed by code (2 hops)\nindicators located on the image by local OCR"];
+  s5 [label="5  GROUND\nTavily Search (allowlisted hosts) + Extract\nup to 3 pages per claim; client-side path rules", fillcolor="#FFF1B8", color="#7A5C00"];
+  s6 [label="6  VERIFY  (deterministic, no LLM)\nexact identifier in text from an allowlisted https URL\nfixed version / patch: same source must name the CVE\nverified / partial / unverified", fillcolor="#DDF3E6", color="#2E7D52", penwidth=2.2];
   s7 [label="7  SEVERITY + DRAFT PAYLOAD\nexplainable score 0-100; GitHub issue body from verified claims only\npayload SHA-256 over canonical JSON"];
   s8 [label="8  HUMAN APPROVAL\nanalyst reviews diff -> HMAC token bound to payload, nonce, expiry", fillcolor="#FBE3E3", color="#A33A3A", penwidth=2.4];
-  s9 [label="9  EXECUTE\nlocal guard -> consume token -> Composio create_issue\nDRY_RUN=true by default (no network)", fillcolor="#FBE3E3", color="#A33A3A"];
+  s9 [label="9  EXECUTE\nlocal guard -> consume token -> Composio create_issue\nDRY_RUN=true by default; one real write per incident", fillcolor="#FBE3E3", color="#A33A3A"];
   s10[label="10  AUDIT\nevery stage appended to the hash-chained log", fillcolor="#F0F0F0", color="#555555"];
 
   node [shape=note, style="filled", fillcolor="#FFFFFF", color="#C94B4B", fontcolor="#7A1F1F", fontsize=12, width=3.3, margin="0.12,0.06"];
@@ -23,7 +23,7 @@ digraph F {
   r6 [label="unverified / partial claim:\ndropped from payload, linked actions excluded"];
   r7 [label="no verified claim and no action:\nno payload, nothing to approve"];
   r8 [label="409 hash mismatch\n400 approver missing"];
-  r9 [label="422 refused (allowlist, caps, secret re-scan)\n409 replayed / expired / mismatch / repo\n502 live failure: token spent, re-approve"];
+  r9 [label="422 refused (allowlist, caps, secret re-scan)\n409 replayed / expired / mismatch / repo\n409 already published\n502 live failure: token spent, re-approve"];
 
   s1->s2->s3->s4->s5->s6->s7->s8->s9->s10;
   {rank=same; s1; r1} {rank=same; s2; r2} {rank=same; s3; r3} {rank=same; s4; r4}

@@ -1,7 +1,8 @@
-# Live integration notes (Tavily, Composio)
+# Live integration notes (Tavily, Composio, Toloka)
 
 Written Dec 2026. Read this before the first live run. Tavily: one live smoke run passed on the
-owner's machine (3 sources, verdict `verified` from cve.org). Composio: not run live yet. The smoke scripts are for that.
+owner's machine (3 sources, verdict `verified` from cve.org). Composio: run live (21 and 23 Dec 2026, test repository).
+Toloka: one trial run and a live read (23-24 Dec 2026). The smoke scripts repeat the checks.
 
 ## What was checked against official sources
 
@@ -58,3 +59,10 @@ python scripts/check_public_ready.py   # must print OK
 ```
 
 If it reports a secret in history, revoke that key at the provider first; deleting the file does not remove it from history.
+
+## Toloka (optional, read-only)
+
+1. Set `TOLOKA_API_KEY` and `TOLOKA_PIPELINE_ID` in `.env`.
+2. `python scripts/smoke_toloka.py` prints the latest review run. It only sends GET requests.
+3. The run overview needs the header `Toloka-Experimental: true`; Toloka may change that endpoint.
+4. Uploading claims and starting a run are done by hand in Toloka, and cost money.

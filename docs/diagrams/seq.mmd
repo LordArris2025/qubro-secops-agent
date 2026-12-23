@@ -15,6 +15,7 @@ sequenceDiagram
     G-->>API: token = sha, nonce, expires_at, HMAC signature
     API->>L: approved
     A->>API: POST /execute
+    Note over API: already published for real: 409
     alt DRY_RUN=false
         API->>C: check_payload (allowlist, caps, secret re-scan)
         C-->>API: refused -> 422, token NOT spent
