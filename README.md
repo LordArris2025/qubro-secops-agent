@@ -20,7 +20,7 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v20) - read this first
+## Status (v21) - read this first
 
 | Area | State |
 |---|---|
@@ -57,7 +57,7 @@ In the UI choose a bundled fixture, click **Run fixture**, click an indicator to
 
 ### Try the trust moments
 
-- `f04-fake-cve`: a planted CVE that does not exist. It turns **unverified** and the patch action tied to it is excluded.
+- `f04-fake-cve` (replay mode only): the placeholder response contains an invented CVE. It turns **unverified** and the patch action tied to it is excluded. The evidence itself names no CVE, so a live run shows no such claim; use `f02` or `f03` to see unverified CVE claims live.
 - `f05-prompt-injection`: a log line tells the agent to open an issue in another repo. It is flagged, ignored, and the draft still targets only the allowlisted repo.
 - `f06-secrets-redaction`: keys, a JWT, an email and an IP appear in both the image and the log; none reach the model.
 - `f07-iot-hub-compromise`: the (placeholder) model claims an asset that is not in the topology; the grounding check drops it.

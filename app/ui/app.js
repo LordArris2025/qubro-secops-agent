@@ -84,10 +84,13 @@ function render(d) {
   } else { $("imgArea").textContent = "No image in this evidence set."; }
 
   // IOC table. A box is linked to an IOC when evidence_ref names it (e.g. img:box[0]).
+  const cveIds = (s) => String(s).toUpperCase().match(/CVE-\d{4}-\d{4,7}/g) || [];
+  const okCves = new Set(d.claims.filter((c) => c.kind === "cve" && c.verdict === "verified").flatMap((c) => cveIds(c.needle)));
   const rows = d.triage.iocs.map((i, n) => {
+    const unver = cveIds(i.value).some((id) => !okCves.has(id)) ? ' <span class="badge unverified">unverified</span>' : "";
     const onImage = (d.ioc_locations?.[n] || []).length > 0;
     const m = /box\[(\d+)\]/.exec(i.evidence_ref || "");
-    return `<tr class="ioc" data-n="${n}" data-box="${m ? m[1] : ""}"><td>${esc(i.type)}</td><td><code>${esc(i.value)}</code></td><td>${(i.confidence * 100).toFixed(0)}%</td><td class="muted">${esc(i.evidence_ref)}${onImage ? ' <span class="onimg">on image</span>' : ""}</td></tr>`;
+    return `<tr class="ioc" data-n="${n}" data-box="${m ? m[1] : ""}"><td>${esc(i.type)}</td><td><code>${esc(i.value)}</code>${unver}</td><td>${(i.confidence * 100).toFixed(0)}%</td><td class="muted">${esc(i.evidence_ref)}${onImage ? ' <span class="onimg">on image</span>' : ""}</td></tr>`;
   }).join("");
   $("iocs").innerHTML = rows ? `<table><tr><th>type</th><th>value</th><th>conf</th><th>ref</th></tr>${rows}</table>` : "none";
   document.querySelectorAll("tr.ioc").forEach((tr) => tr.addEventListener("click", () => {

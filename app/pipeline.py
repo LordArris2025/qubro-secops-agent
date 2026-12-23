@@ -148,7 +148,9 @@ def run_pipeline(
     boxes, dropped_boxes = overlaymod.validate_boxes(triage.visual_findings)
     g = graphmod.build_graph(triage.topology)
     computed = graphmod.blast_radius(g, triage.topology.compromised, settings.blast_hops)
-    kept_assets, dropped_assets = graphmod.ground_assets(triage.blast_radius.assets or computed, g)
+    # The blast radius is computed here; the model's asset list is only checked for invented names.
+    _, dropped_assets = graphmod.ground_assets(triage.blast_radius.assets, g)
+    kept_assets = computed
     triage = triage.model_copy(update={
         "blast_radius": triage.blast_radius.model_copy(update={
             "assets": kept_assets,
@@ -214,9 +216,21 @@ def run_pipeline(
     )
 
 
+def _cve_note(value: str, claims) -> str:
+    """Flag a CVE id read from the evidence that no cve claim has verified."""
+    ids = _lookalike_cves(value)
+    if not ids:
+        return ""
+    ok = set()
+    for c in claims:
+        if c.kind == "cve" and c.verdict == "verified":
+            ok |= _lookalike_cves(c.needle)
+    return "" if ids <= ok else " **UNVERIFIED: seen in evidence, no supporting source**"
+
+
 def _issue_body(incident_id: str, triage: TriageResult, verified_claims) -> str:
     lines = [f"## Incident {incident_id}", "", f"**Severity:** {triage.severity.label} ({triage.severity.score}/100)" if triage.severity else ""]
-    lines += ["", "### Indicators"] + [f"- `{i.type}`: `{i.value}` (confidence {i.confidence:.2f})" for i in triage.iocs]
+    lines += ["", "### Indicators"] + [f"- `{i.type}`: `{i.value}` (confidence {i.confidence:.2f}){_cve_note(i.value, triage.claims)}" for i in triage.iocs]
     if triage.blast_radius.assets:
         lines += ["", "### Blast radius"] + [f"- {a}" for a in triage.blast_radius.assets]
         if triage.blast_radius.isolation_plan:

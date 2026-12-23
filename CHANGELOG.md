@@ -2,6 +2,15 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v21
+
+- Blast radius is now computed only from the extracted topology (2 hops). Before, the model's own asset list took priority, and a live f02 run counted 7 assets where 2 hops give 6.
+- A CVE id that no claim has verified is marked UNVERIFIED in the indicator table and in the issue draft.
+- Demo script and README no longer present f04 as a live trap (its evidence names no CVE).
+- UI files are served with no-cache and versioned links, so the old logo does not stick.
+
+Not changed: fixtures, verifier rules, severity weights. The isolation plan text still comes from the model.
+
 ## v20
 
 - Image evidence is shown with a yellow tint in the browser (CSS only), so no blue remains on screen.

@@ -31,6 +31,13 @@ def create_app(settings: Settings | None = None, composio: ComposioGitHub | None
     composio = composio or ComposioGitHub(s)
     incidents: dict[str, dict] = {}
 
+    @app.middleware("http")
+    async def revalidate_ui(request, call_next):
+        response = await call_next(request)
+        if request.url.path == "/" or request.url.path.startswith("/static/"):
+            response.headers["Cache-Control"] = "no-cache"  # so an updated UI shows without a hard refresh
+        return response
+
     def _clients():
         if s.replay_mode:
             return None, None
