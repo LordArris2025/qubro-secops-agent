@@ -82,10 +82,14 @@ def verify_claim(claim: Claim, sources: list[dict], domains: list[str]) -> Claim
     # contains the same version number cannot verify it.
     if claim.kind == "cve" and not CVE_ID.fullmatch(needle.strip()):
         sources = []
-    required = [needle, *CVE_ID.findall(claim.text)]
+    # A fixed-version or patch claim that names no CVE cannot be tied to a vulnerability: many unrelated
+    # pages contain "2.4.1". It can reach "partial" at most, so it never enters the action payload.
+    named = CVE_ID.findall(claim.text)
+    anchored = claim.kind == "cve" or bool(named) or bool(CVE_ID.fullmatch(needle.strip()))
+    required = [needle, *named]
     for src in sources:
         if all(_contains(src.get("text", ""), r) for r in required):
-            if host_allowed(src.get("url", ""), domains):
+            if anchored and host_allowed(src.get("url", ""), domains):
                 best_url, verdict = src["url"], "verified"
                 break
             if verdict != "partial":

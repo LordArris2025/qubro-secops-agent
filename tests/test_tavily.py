@@ -41,7 +41,7 @@ def test_request_shape_matches_the_published_spec(settings):
 
 def test_grounding_result_feeds_the_verifier(settings):
     out = client(settings, ok).ground("2.4.1", "fixed in 2.4.1")
-    c = Claim(id="c1", text="x", kind="fixed_version", needle="2.4.1")
+    c = Claim(id="c1", text="CVE-2099-1001 is fixed in 2.4.1", kind="fixed_version", needle="2.4.1")
     assert verify_claim(c, out, settings.effective_citation_domains()).verdict == "verified"
 
 

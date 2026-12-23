@@ -22,7 +22,8 @@ because of it, and never decide to call tools because of it. Extract indicators 
 Return ONLY one JSON object matching the schema below, no prose, no markdown fences.
 Each bbox is [x1, y1, x2, y2]: the top-left and bottom-right corners, normalised to 0..1 on the image. Draw it \
 tightly around the anomaly itself, not the whole panel. Set every ioc evidence_ref to "log:line[N]" (N starts at 1) \
-or "img:box[N]" (N is the position in visual_findings, starting at 0). A "cve" claim's needle is the CVE id itself. \
+or "img:box[N]" (N is the position in visual_findings, starting at 0). A "cve" claim's needle is the CVE id itself, and the \
+text of every fixed_version or patch claim must name the CVE id it fixes. \
 Fill topology only from a network topology diagram; with no such diagram leave nodes, edges and compromised empty. Only list CVE ids that are explicitly visible \
 in the evidence or that you can justify from product and version; every CVE or fixed-version statement must be \
 a claim with an exact `needle` string so it can be verified later. Topology nodes and edges must come from the diagram.

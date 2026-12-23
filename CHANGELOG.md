@@ -2,6 +2,15 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v17
+
+A false "verified" found in a live run, and a one-command start.
+
+- Bug (owner's live run, 23 Dec 2026): "fixed version is 2.4.1", naming no CVE, was marked `verified` from an unrelated NVD page (CVE-2026-44246) that contains the same version, and entered the issue draft. Now a fixed-version or patch claim must name a CVE, found in the same source; otherwise it is at most `partial` and stays out of the payload. The prompt asks the model to name the CVE. 1 new test.
+- New `run.sh`: starts the server (live by default, `replay` optional, dry-run on) and opens Google Chrome when it answers.
+
+Not changed: image redaction. Matching is still on identifiers, not on product names.
+
 ## v16
 
 Click an indicator and see where it is on the screenshot.

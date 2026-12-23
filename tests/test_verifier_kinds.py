@@ -17,3 +17,9 @@ def test_fixed_version_needs_the_named_cve_in_the_same_source():
     claim = Claim(id="c2", text="CVE-2099-1001 is fixed in 2.4.1", kind="fixed_version", needle="2.4.1")
     assert verify_claim(claim, _src("CVE-2099-7777 fixed in 2.4.1"), DOMAINS).verdict == "unverified"
     assert verify_claim(claim, _src("CVE-2099-1001 fixed in 2.4.1"), DOMAINS).verdict == "verified"
+
+
+def test_fixed_version_without_a_cve_is_never_verified():
+    # Seen live on 23 Dec 2026: an unrelated NVD page containing "2.4.1" verified this claim.
+    claim = Claim(id="c3", text="firmware-agent fixed version is 2.4.1", kind="fixed_version", needle="2.4.1")
+    assert verify_claim(claim, _src("CVE-2026-44246 affects versions before 2.4.1"), DOMAINS).verdict == "partial"

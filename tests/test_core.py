@@ -11,7 +11,8 @@ DOMAINS = ["nvd.nist.gov", "replay.invalid"]
 
 
 def mk(needle, kind="cve"):
-    return Claim(id="c1", text="t", kind=kind, needle=needle)
+    text = "t" if kind == "cve" else "CVE-2099-1001 is fixed"
+    return Claim(id="c1", text=text, kind=kind, needle=needle)
 
 
 def src(url, text):
@@ -35,9 +36,9 @@ def test_unverified_when_absent():
 
 
 def test_version_must_not_match_longer_version():
-    assert verify_claim(mk("2.4.1", "fixed_version"), src("https://nvd.nist.gov/x", "Fixed in 2.4.10."), DOMAINS).verdict == "unverified"
-    assert verify_claim(mk("2.4.1", "fixed_version"), src("https://nvd.nist.gov/x", "Fixed in 2.4.1.5."), DOMAINS).verdict == "unverified"
-    assert verify_claim(mk("2.4.1", "fixed_version"), src("https://nvd.nist.gov/x", "Upgrade to 2.4.1."), DOMAINS).verdict == "verified"
+    assert verify_claim(mk("2.4.1", "fixed_version"), src("https://nvd.nist.gov/x", "CVE-2099-1001. Fixed in 2.4.10."), DOMAINS).verdict == "unverified"
+    assert verify_claim(mk("2.4.1", "fixed_version"), src("https://nvd.nist.gov/x", "CVE-2099-1001. Fixed in 2.4.1.5."), DOMAINS).verdict == "unverified"
+    assert verify_claim(mk("2.4.1", "fixed_version"), src("https://nvd.nist.gov/x", "CVE-2099-1001. Upgrade to 2.4.1."), DOMAINS).verdict == "verified"
 
 
 def test_cve_must_not_match_longer_id():
