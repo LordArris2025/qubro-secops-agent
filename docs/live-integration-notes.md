@@ -60,7 +60,7 @@ python scripts/check_public_ready.py   # must print OK
 
 If it reports a secret in history, revoke that key at the provider first; deleting the file does not remove it from history.
 
-## Toloka (optional, read-only)
+## Toloka (human expert review)
 
 1. Set `TOLOKA_API_KEY` and `TOLOKA_PIPELINE_ID` in `.env`.
 2. `python scripts/smoke_toloka.py` prints the latest review run. It only sends GET requests.

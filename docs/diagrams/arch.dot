@@ -30,7 +30,7 @@ digraph G {
     neb [label="Nebius Token Factory\nNVIDIA Nemotron 3.5 Super VL\nstrict-JSON triage", fillcolor="#FFF1B8", color="#7A5C00"];
     tav [label="Tavily  Search + Extract\nallowlisted hosts only", fillcolor="#FFF1B8", color="#7A5C00"];
     com [label="Composio Tool Router\nGITHUB_CREATE_AN_ISSUE", fillcolor="#FFF1B8", color="#7A5C00"];
-    tol [label="Toloka Platform\nhuman expert review (optional)", fillcolor="#FFF1B8", color="#7A5C00", style="rounded,filled,dashed"];
+    tol [label="Toloka Platform\nhuman expert review", fillcolor="#FFF1B8", color="#7A5C00", style="rounded,filled", penwidth=2];
     gh  [label="GitHub  (test repo only)", fillcolor="#FFF1B8", color="#7A5C00"];
   }
 

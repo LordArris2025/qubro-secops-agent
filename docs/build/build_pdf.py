@@ -109,7 +109,7 @@ def story(fig: dict) -> list:
                 ["Author", "Hasrizal Husin"], ["Repository", "github.com/LordArris2025/qubro-secops-agent"],
                 ["Licence", "Apache-2.0"],
                 ["Stack", "Python 3.11+, FastAPI, Pydantic v2, networkx, Pillow + Tesseract OCR, SQLite; Nebius Token Factory "
-                          "(NVIDIA Nemotron 3.5 Super VL), Tavily, Composio Tool Router, Toloka (optional)"]], [0.2, 0.8])
+                          "(NVIDIA Nemotron 3.5 Super VL), Tavily, Composio Tool Router, Toloka"]], [0.2, 0.8])
     s += [P("Honesty note. This document separates what is implemented and tested from what has been run live. "
             "Section 2 lists the status of every integration. No model-accuracy claim is made anywhere in it.")]
     toc = TableOfContents()
@@ -127,7 +127,8 @@ def story(fig: dict) -> list:
         "Grounds CVE and fixed-version claims with Tavily, then runs a deterministic Citation Verifier.",
         "Shows where indicators sit on the screenshot, computes a blast radius, scores severity and drafts a GitHub issue.",
         "Creates the issue through Composio only after a human approval; dry-run is the default.",
-        "Writes every step to a hash-chained audit log, and can show a human expert review from Toloka (read-only).")
+        "Sends claims without a trusted source to human expert review on Toloka and shows the verdicts to the analyst.",
+        "Writes every step to a hash-chained audit log.")
     s += [P("1.2 What it deliberately does not do", H2)] + bullets(
         "It does not isolate hosts, change firewall rules or patch anything. The isolation plan is drafted text, never executed.",
         "It does not let the model choose tools, repositories or URLs. Orchestration is code.",
@@ -149,7 +150,7 @@ def story(fig: dict) -> list:
         ["Benchmark harness", "Works", "Current numbers measure plumbing, not accuracy"]], [0.33, 0.19, 0.48])
 
     s += [PageBreak(), P("3. System architecture", H1)]
-    s += picture(fig["arch"], "Figure 1. Components and trust zones. Toloka is optional and the app only reads from it.", max_h=125 * mm)
+    s += picture(fig["arch"], "Figure 1. Components and trust zones. The app only reads from Toloka.", max_h=125 * mm)
     s += [Spacer(1, 8), P("3.1 Components", H2)]
     s += table([["Component", "Module", "Responsibility"],
         ["HTTP API and UI host", "app/main.py", "FastAPI app factory, in-memory incident store, approve/execute, static UI"],
@@ -176,13 +177,13 @@ def story(fig: dict) -> list:
         ["IP map (real IP to IP_n)", "nobody", "Shown in the local UI only"],
         ["Claim identifiers and claim text", "Tavily", "Derived from redacted evidence"],
         ["Issue title and body", "GitHub via Composio", "Only after approval; re-scanned and refused if anything would still be redacted"],
-        ["Unverified claims (optional)", "Toloka, by hand", "The app offers a redacted JSONL download; the analyst uploads it. The app sends nothing"],
+        ["Unverified claims", "Toloka, by hand", "The app offers a redacted JSONL download; the analyst uploads it. The app sends nothing"],
         ["API keys, approval secret", "only their own service", "From .env (git-ignored); hidden from repr and error messages"],
         ["Audit log, approvals database", "nobody", "Local files under data/"]], [0.3, 0.19, 0.51])
     s += [P("OCR redaction is best effort: a secret that OCR misreads is not covered. In live mode the image is refused (HTTP 422) "
             "if OCR is unavailable, unless ALLOW_UNREDACTED_IMAGES=true is set on purpose.")]
 
-    s += [PageBreak(), P("5. System flow", H1), P("Stages 1-7 run inside the pipeline. Approval and execution are separate calls, so a human sits between draft and action.")]
+    s += [PageBreak(), P("5. System flow", H1), P("Stages 1-7 run inside the pipeline. Expert review, approval and execution are separate, so humans sit between draft and action. In this version the upload to Toloka is done by hand and approval is not blocked while a review is pending.")]
     s += picture(fig["flow"], "Figure 2. Pipeline stages. Red notes show how each stage rejects, drops or refuses.", max_h=185 * mm)
     s += [P("5.1 Stage notes", H2)] + bullets(
         "Ingest: image 10 MB and 4096 px longest side; text 2 MB; file signature must match the extension. The fingerprint is SHA-256 over the sorted file hashes.",
@@ -249,8 +250,8 @@ def story(fig: dict) -> list:
         "A failed live call spends the token and must be approved again. If it may have reached GitHub, check the repository first.",
         "The audit log chains each entry to the previous hash and is verified on export. It is local, with no external anchor.")
 
-    s += [P("11. Expert review (Toloka, optional)", H1), P("A human second opinion on claims that no trusted source supports. It is "
-          "advisory: it never changes a verifier verdict, the issue draft or any model prompt.")]
+    s += [P("11. Human expert review (Toloka)", H1), P("The human stage for claims that no trusted source supports. The analyst sees "
+          "the expert verdicts before approving. It never changes a verifier verdict, the issue draft or any model prompt.")]
     s += bullets(
         "Set TOLOKA_API_KEY and TOLOKA_PIPELINE_ID. Without them the panel says Toloka is not configured.",
         "Download the redacted unverified claims from the app, upload them in Toloka and start the run there.",
@@ -297,7 +298,7 @@ def story(fig: dict) -> list:
         ["TAVILY_API_KEY", "empty", "Live grounding"],
         ["COMPOSIO_API_KEY, COMPOSIO_USER_ID", "empty / qubro-secops-demo", "Project key with Write permission; Tool Router user"],
         ["ALLOWED_REPOS", "empty", "owner/repo allowlist; a test repository only"],
-        ["TOLOKA_API_KEY, TOLOKA_PIPELINE_ID", "empty", "Optional expert review panel"],
+        ["TOLOKA_API_KEY, TOLOKA_PIPELINE_ID", "empty", "Expert review panel"],
         ["APPROVAL_SECRET, APPROVAL_TTL_SECONDS", "random / 600", "Token key and lifetime"],
         ["REDACT_IPS", "public", "public, all or none"],
         ["ALLOW_UNREDACTED_IMAGES", "false", "Override when OCR is unavailable"],
@@ -344,7 +345,8 @@ def story(fig: dict) -> list:
         ["v15-v18", "Progress spinner, click-to-locate, false 'verified' fixed, run.sh, stronger redaction"],
         ["v19-v20", "Royal yellow theme"], ["v21-v23", "Code-computed blast radius; Log4Shell case; one real publish per incident"],
         ["v24-v25", "Read-only Toloka panel and claim export; experimental header fix"],
-        ["v26", "Documentation and deck brought up to date"]], [0.15, 0.85])
+        ["v26", "Documentation and deck brought up to date"],
+        ["v27", "Toloka presented as the human expert stage; Toloka added to the banner"]], [0.15, 0.85])
     s += [P("Appendix C. Glossary", H1)]
     s += table([["Term", "Meaning"], ["IOC", "Indicator of compromise"], ["Blast radius", "Assets within N graph hops of a compromised node"],
         ["Needle", "The exact identifier a claim must find in a source"], ["Grounding", "Fetching external sources so a claim can be checked"],

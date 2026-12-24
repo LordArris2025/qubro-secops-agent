@@ -2,6 +2,13 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v27
+
+- Toloka is presented as the human expert stage of the solution, no longer as an optional extra (README, PDF, diagrams, deck).
+- Banner: "Toloka expert review" added.
+
+Not changed: app code. Uploading claims and starting a Toloka run are still manual, and approval does not wait for a review.
+
 ## v26
 
 Documentation brought up to date. No application code changed.

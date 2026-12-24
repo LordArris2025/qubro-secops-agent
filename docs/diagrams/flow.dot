@@ -10,9 +10,10 @@ digraph F {
   s5 [label="5  GROUND\nTavily Search (allowlisted hosts) + Extract\nup to 3 pages per claim; client-side path rules", fillcolor="#FFF1B8", color="#7A5C00"];
   s6 [label="6  VERIFY  (deterministic, no LLM)\nexact identifier in text from an allowlisted https URL\nfixed version / patch: same source must name the CVE\nverified / partial / unverified", fillcolor="#DDF3E6", color="#2E7D52", penwidth=2.2];
   s7 [label="7  SEVERITY + DRAFT PAYLOAD\nexplainable score 0-100; GitHub issue body from verified claims only\npayload SHA-256 over canonical JSON"];
-  s8 [label="8  HUMAN APPROVAL\nanalyst reviews diff -> HMAC token bound to payload, nonce, expiry", fillcolor="#FBE3E3", color="#A33A3A", penwidth=2.4];
-  s9 [label="9  EXECUTE\nlocal guard -> consume token -> Composio create_issue\nDRY_RUN=true by default; one real write per incident", fillcolor="#FBE3E3", color="#A33A3A"];
-  s10[label="10  AUDIT\nevery stage appended to the hash-chained log", fillcolor="#F0F0F0", color="#555555"];
+  sx [label="8  HUMAN EXPERT REVIEW  (Toloka)\nclaims without a trusted source go to a human expert\nverdicts shown to the analyst before approval", fillcolor="#FFEB8A", color="#7A5C00", penwidth=2.2];
+  s8 [label="9  HUMAN APPROVAL\nanalyst reviews diff -> HMAC token bound to payload, nonce, expiry", fillcolor="#FBE3E3", color="#A33A3A", penwidth=2.4];
+  s9 [label="10  EXECUTE\nlocal guard -> consume token -> Composio create_issue\nDRY_RUN=true by default; one real write per incident", fillcolor="#FBE3E3", color="#A33A3A"];
+  s10[label="11  AUDIT\nevery stage appended to the hash-chained log", fillcolor="#F0F0F0", color="#555555"];
 
   node [shape=note, style="filled", fillcolor="#FFFFFF", color="#C94B4B", fontcolor="#7A1F1F", fontsize=12, width=3.3, margin="0.12,0.06"];
   r1 [label="rejected: 413 size / 415 type / unreadable"];
@@ -22,12 +23,13 @@ digraph F {
   r5 [label="grounding failure -> claim stays unverified"];
   r6 [label="unverified / partial claim:\ndropped from payload, linked actions excluded"];
   r7 [label="no verified claim and no action:\nno payload, nothing to approve"];
+  rx [label="upload and run start are done in Toloka\nverifier verdicts never change"];
   r8 [label="409 hash mismatch\n400 approver missing"];
   r9 [label="422 refused (allowlist, caps, secret re-scan)\n409 replayed / expired / mismatch / repo\n409 already published\n502 live failure: token spent, re-approve"];
 
-  s1->s2->s3->s4->s5->s6->s7->s8->s9->s10;
+  s1->s2->s3->s4->s5->s6->s7->sx->s8->s9->s10;
   {rank=same; s1; r1} {rank=same; s2; r2} {rank=same; s3; r3} {rank=same; s4; r4}
-  {rank=same; s5; r5} {rank=same; s6; r6} {rank=same; s7; r7} {rank=same; s8; r8} {rank=same; s9; r9}
+  {rank=same; s5; r5} {rank=same; s6; r6} {rank=same; s7; r7} {rank=same; sx; rx} {rank=same; s8; r8} {rank=same; s9; r9}
   edge [style=dashed, color="#C94B4B", arrowhead=none, penwidth=1.2];
-  s1->r1; s2->r2; s3->r3; s4->r4; s5->r5; s6->r6; s7->r7; s8->r8; s9->r9;
+  s1->r1; s2->r2; s3->r3; s4->r4; s5->r5; s6->r6; s7->r7; sx->rx; s8->r8; s9->r9;
 }
