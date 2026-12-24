@@ -11,6 +11,21 @@ Full technical write-up: [`docs/Qubro_SecOps_Agent_System_Documentation.pdf`](do
 
 Pitch deck: [`docs/Qubro_SecOps_Agent_Deck.pptx`](docs/Qubro_SecOps_Agent_Deck.pptx).
 
+**Judges and reviewers: start with [JUDGES.md](JUDGES.md)** (one page: criteria, evidence, 30-second test).
+More: [run guide](docs/USER_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [compliance](docs/COMPLIANCE.md),
+[live model answer](docs/evidence/README.md), [documentation index](docs/README.md). Demo video: **pending**.
+
+## Who it is for
+
+Security analysts and small teams who must triage an incident from screenshots, diagrams and logs without trusting
+whatever a model says. The model proposes; sources and people decide.
+
+**Nebius:** one direct multimodal call to Nebius Token Factory, model `nvidia/Nemotron-3.5-Super-VL`
+([code](app/clients/nebius.py)). **Partner tools:** Tavily (sources), Toloka (human expert review), Composio (approved
+GitHub action).
+
+## What it does
+
 Drop in a SOC dashboard screenshot, a network topology diagram and some logs. The agent:
 
 1. **Validates and redacts** the evidence locally (secrets, emails and public IPs are removed from text, and blurred in images by OCR) *before* anything leaves your machine.
@@ -20,13 +35,13 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v27) - read this first
+## Status (v29) - read this first
 
 "Live" means run by the author on his own machine against the real service. It is not an accuracy measurement.
 
 | Area | State |
 |---|---|
-| Pipeline, verifier, redaction, approval, audit, overlay, graph, UI, API | Implemented and covered by 194 tests |
+| Pipeline, verifier, redaction, approval, audit, overlay, graph, UI, API | Implemented and covered by 197 tests |
 | Replay mode (runs with **no API keys**) | Works, but uses **synthetic placeholder responses**, not real model output |
 | Nebius Token Factory | Run live on fixtures f01-f05 and f21 (22-23 Dec 2026). Accuracy is **not yet measured** |
 | Tavily | Run live, including sources for a real CVE (f21, Log4Shell) |
@@ -56,7 +71,7 @@ make bench       # writes bench/metrics.json
 make run         # http://localhost:8000
 ```
 
-In the UI choose a bundled fixture, click **Run fixture**, click an indicator to light up its box on the image, then approve and execute (dry-run).
+In the UI choose a bundled fixture, click **Run fixture**, click an indicator to light up its box on the image, then type any approver name, approve and execute. This is a dry-run: nothing is sent, and if `ALLOWED_REPOS` is empty the draft names the example repository `example-owner/example-repo`.
 
 ### Try the trust moments
 
@@ -67,13 +82,9 @@ In the UI choose a bundled fixture, click **Run fixture**, click an indicator to
 
 ## Live mode
 
-Set `REPLAY_MODE=false` and fill `.env`:
-
-- `NEBIUS_API_KEY`, `NEBIUS_BASE_URL`, `NEBIUS_MODEL`: copy the exact values from the Nebius Token Factory documentation/catalogue. The client calls Token Factory **directly** (no third-party router). Record what you verify in `docs/model-endpoint-notes.md`.
-- `TAVILY_API_KEY`.
-- `ALLOWED_REPOS`: a dedicated **test** repository only.
-
-Set `REPLAY_RECORD=true` to capture redacted live responses into `fixtures/replay_cache/` (recorder in `app/replay/recorder.py`; not yet wired into the API).
+Set `REPLAY_MODE=false`, then `NEBIUS_API_KEY`, `NEBIUS_BASE_URL`, `NEBIUS_MODEL` and `TAVILY_API_KEY` in `.env`.
+Composio (real GitHub issues) and Toloka (expert review) are set up in the same file. Step-by-step commands for all
+four services: [docs/USER_GUIDE.md](docs/USER_GUIDE.md#live-mode-with-your-own-accounts).
 
 ## Security model
 

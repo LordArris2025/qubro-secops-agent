@@ -2,6 +2,24 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v29
+
+Documentation for first-screening reviewers.
+
+- New: `JUDGES.md`, `docs/COMPLIANCE.md`, `docs/ARCHITECTURE.md`, `docs/USER_GUIDE.md`, `docs/README.md`,
+  `docs/SUBMISSION_TEXT.md`, `PRIVACY.md`, `THIRD_PARTY.md`.
+- New: `docs/evidence/` with a saved live Nemotron answer for fixture f01, with its limits stated.
+- README: reviewer links, audience, Nebius use; live-mode steps moved to the run guide and now cover Composio and Toloka.
+- Test: relative links in the documentation must resolve.
+
+Not changed: application code, the PDF, the deck and the video (they describe v27).
+
+## v28
+
+- Fixed: on a fresh clone (empty `ALLOWED_REPOS`), Execute failed with `repo_not_allowed`. In dry-run only, an empty allowlist now uses `example-owner/example-repo`. With `DRY_RUN=false` an empty allowlist still refuses every write. Two tests added (196).
+
+Not changed: live write rules, PDF, deck and video (they still describe v27). `docker compose` was not tested.
+
 ## v27
 
 - Toloka is presented as the human expert stage of the solution, no longer as an optional extra (README, PDF, diagrams, deck).

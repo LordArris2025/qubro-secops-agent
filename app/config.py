@@ -37,6 +37,9 @@ def _load_dotenv(path: Path) -> None:
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
+DRY_RUN_EXAMPLE_REPO = "example-owner/example-repo"
+
+
 class Settings(BaseModel):
     nebius_api_key: str = Field(default="", repr=False)
     nebius_base_url: str = ""
@@ -80,6 +83,10 @@ def load_settings(use_dotenv: bool = True) -> Settings:
         _load_dotenv(ROOT / ".env")
     env = os.environ.get
     repos = [r.strip() for r in (env("ALLOWED_REPOS") or "").split(",") if r.strip()]
+    # So a fresh clone can try Approve and Execute: in dry-run only, an empty allowlist gets an example name.
+    # Nothing is sent in dry-run. With DRY_RUN=false the list stays empty and every write is refused.
+    if not repos and _bool(env("DRY_RUN"), True):
+        repos = [DRY_RUN_EXAMPLE_REPO]
     kwargs: dict = dict(
         nebius_api_key=env("NEBIUS_API_KEY", ""),
         nebius_base_url=env("NEBIUS_BASE_URL", ""),

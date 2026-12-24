@@ -1,0 +1,190 @@
+{
+  "schema_version": "1",
+  "incident_id": "",
+  "source_modalities": [
+    "log",
+    "image"
+  ],
+  "iocs": [
+    {
+      "type": "ip",
+      "value": "IP_1",
+      "evidence_ref": "",
+      "confidence": 0.9
+    },
+    {
+      "type": "ip",
+      "value": "10.20.1.15",
+      "evidence_ref": "",
+      "confidence": 0.8
+    },
+    {
+      "type": "port",
+      "value": "4444",
+      "evidence_ref": "",
+      "confidence": 0.9
+    },
+    {
+      "type": "port",
+      "value": "51822",
+      "evidence_ref": "",
+      "confidence": 0.6
+    },
+    {
+      "type": "process",
+      "value": "/tmp/.cache/updater",
+      "evidence_ref": "",
+      "confidence": 0.9
+    },
+    {
+      "type": "user",
+      "value": "svc-maint",
+      "evidence_ref": "",
+      "confidence": 0.8
+    },
+    {
+      "type": "path",
+      "value": "/tmp/.cache/updater",
+      "evidence_ref": "",
+      "confidence": 0.9
+    },
+    {
+      "type": "cve",
+      "value": "CVE-2099-1001",
+      "evidence_ref": "",
+      "confidence": 0.9
+    }
+  ],
+  "visual_findings": [
+    {
+      "description": "Gateway status panel shows state DEGRADED, uptime 41d, fw: 2.4.0",
+      "bbox": [
+        0.67,
+        0.18,
+        0.96,
+        0.36
+      ],
+      "confidence": 0.95
+    },
+    {
+      "description": "Outbound traffic graph shows a large spike labeled 'spike'",
+      "bbox": [
+        0.03,
+        0.16,
+        0.64,
+        0.6
+      ],
+      "confidence": 0.9
+    },
+    {
+      "description": "Recent alerts panel shows ALERT outbound 10.20.1.15 -> redacted 48 KB and INFO login svc-maint from redacted",
+      "bbox": [
+        0.03,
+        0.64,
+        0.96,
+        0.79
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hyp-1",
+      "summary": "cam-gw-01 likely compromised; attacker authenticated as svc-maint, spawned /tmp/.cache/updater, and established outbound connection to IP_1:4444 for potential exfiltration or C2",
+      "mitre_attack": [
+        "T1071",
+        "T1059",
+        "T1021",
+        "T1041"
+      ],
+      "confidence": 0.85,
+      "cve_candidates": [
+        "CVE-2099-1001"
+      ]
+    }
+  ],
+  "topology": {
+    "nodes": [
+      "cam-gw-01",
+      "10.20.1.15",
+      "IP_1"
+    ],
+    "edges": [
+      [
+        "cam-gw-01",
+        "IP_1"
+      ],
+      [
+        "10.20.1.15",
+        "IP_1"
+      ]
+    ],
+    "compromised": [
+      "cam-gw-01"
+    ]
+  },
+  "blast_radius": {
+    "assets": [
+      "cam-gw-01",
+      "10.20.1.15"
+    ],
+    "edges": [
+      [
+        "cam-gw-01",
+        "IP_1"
+      ]
+    ],
+    "isolation_plan": "Isolate cam-gw-01 from the network; disable svc-maint account; block outbound to IP_1:4444; preserve logs and memory for forensics"
+  },
+  "severity": {
+    "score": 85,
+    "label": "high",
+    "rationale": "Active outbound connection to external IP on port 4444, suspicious process spawned by maintenance account, degraded gateway status, and vulnerable firmware version"
+  },
+  "recommended_actions": [
+    {
+      "id": "act-1",
+      "type": "isolate",
+      "text": "Isolate cam-gw-01 from the network to halt potential exfiltration or C2 communication",
+      "claim_ids": [],
+      "requires_approval": true
+    },
+    {
+      "id": "act-2",
+      "type": "investigate",
+      "text": "Investigate svc-maint login at 03:02:11 and /tmp/.cache/updater process spawned at 03:03:06",
+      "claim_ids": [],
+      "requires_approval": true
+    },
+    {
+      "id": "act-3",
+      "type": "patch",
+      "text": "Upgrade cam-gw-01 firmware from 2.4.0 to 2.4.1 to remediate CVE-2099-1001",
+      "claim_ids": [
+        "claim-2"
+      ],
+      "requires_approval": true
+    },
+    {
+      "id": "act-4",
+      "type": "config",
+      "text": "Block outbound traffic to IP_1:4444 at perimeter firewall and review egress rules",
+      "claim_ids": [],
+      "requires_approval": true
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "text": "Firmware version 2.4.0 on cam-gw-01 is affected by CVE-2099-1001",
+      "kind": "cve",
+      "needle": "CVE-2099-1001"
+    },
+    {
+      "id": "claim-2",
+      "text": "CVE-2099-1001 is fixed in firmware version 2.4.1",
+      "kind": "fixed_version",
+      "needle": "2.4.1"
+    }
+  ]
+}
