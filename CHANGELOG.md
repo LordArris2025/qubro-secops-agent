@@ -2,6 +2,12 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v38
+
+- Removed `docs/demo-script.md` (internal recording notes).
+
+Not changed: application code, tests, fixtures, other documentation.
+
 ## v37
 
 - Documentation: two screenshots of the trial run in Toloka Platform, in `docs/evidence/`.
