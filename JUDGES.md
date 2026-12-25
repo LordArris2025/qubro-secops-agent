@@ -1,5 +1,7 @@
 # Qubro SecOps Agent: one page for judges and reviewers
 
+**Built with Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL), Tavily, Composio and Toloka.**
+
 | | |
 |---|---|
 | Project | Qubro SecOps Agent: evidence-grounded, multimodal SecOps triage with human-approved remediation |
@@ -9,7 +11,7 @@
 | Live demo | https://qubro-secops-agent.onrender.com . No login, first load may take about a minute; bundled cases only; live runs are capped per day, then labelled replay |
 | How to run | Local. No API key needed for replay mode: [30-second way to try it](#30-second-way-to-try-it) |
 | Nebius product | Token Factory (direct API), model `nvidia/Nemotron-3.5-Super-VL` |
-| Partner tools | Tavily, Composio, Toloka |
+| Partner tools | **Tavily** (sources), **Composio** (approved GitHub action), **Toloka** (human expert review) |
 
 A security analyst has a dashboard screenshot, a network diagram and some logs, and must decide what happened and
 what to do. A language model can read all of it, but can also invent a CVE, a fixed version or an asset. Qubro lets

@@ -2,6 +2,13 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v33
+
+- Documentation: Nebius, NVIDIA Nemotron, Tavily, Composio and Toloka named at the start of the README (with a
+  "Built with" table) and at the top of the other reviewer documents.
+
+Not changed: application code, PDF, deck.
+
 ## v32
 
 - Documentation: link to the hosted demo. The Docker build and deployment on Render work, and one live run with real

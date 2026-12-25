@@ -1,5 +1,7 @@
 # Architecture
 
+Qubro SecOps Agent uses Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL), Tavily, Composio and Toloka.
+
 ## Flow
 
 ```mermaid

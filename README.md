@@ -4,8 +4,21 @@
 
 # Qubro SecOps Agent
 
-Evidence-grounded, multimodal SecOps triage with human-approved remediation.
+**Built with Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL), Tavily, Composio and Toloka.**
+
+Evidence-grounded, multimodal SecOps triage with human-approved remediation: Nemotron on Nebius reads the evidence,
+Tavily finds the sources, Toloka experts review what stays unsupported, and Composio acts only after approval.
 Built for the **Nebius AI Builder Hackathon** (Submission Period began Dec 18, 2026). Licensed under Apache-2.0.
+
+## Built with Nebius, Tavily, Composio and Toloka
+
+| Technology | What it does in Qubro | Code |
+|---|---|---|
+| **Nebius Token Factory** | Direct inference API: one multimodal call reads the screenshot, diagram and logs | [nebius.py](app/clients/nebius.py) |
+| **NVIDIA Nemotron 3.5 Super VL** | The vision-language model behind that call | [nebius.py](app/clients/nebius.py) |
+| **Tavily** | Search and Extract: finds the sources that every CVE and fix claim is checked against | [tavily.py](app/clients/tavily.py) |
+| **Composio** | Creates the GitHub issue after human approval (disabled in the public demo) | [composio_gh.py](app/clients/composio_gh.py) |
+| **Toloka** | Human expert review of claims no trusted source supports | [toloka.py](app/clients/toloka.py) |
 
 Full technical write-up: [`docs/Qubro_SecOps_Agent_System_Documentation.pdf`](docs/Qubro_SecOps_Agent_System_Documentation.pdf) (architecture, system flow, security model, API, configuration).
 
@@ -22,10 +35,6 @@ More: [run guide](docs/USER_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [co
 Security analysts and small teams who must triage an incident from screenshots, diagrams and logs without trusting
 whatever a model says. The model proposes; sources and people decide.
 
-**Nebius:** one direct multimodal call to Nebius Token Factory, model `nvidia/Nemotron-3.5-Super-VL`
-([code](app/clients/nebius.py)). **Partner tools:** Tavily (sources), Toloka (human expert review), Composio (approved
-GitHub action).
-
 ## What it does
 
 Drop in a SOC dashboard screenshot, a network topology diagram and some logs. The agent:
@@ -37,9 +46,9 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v32) - read this first
+## Status (v33) - read this first
 
-"Live" means run by the author on his own machine against the real service. It is not an accuracy measurement.
+"Live" means run by the author against the real service. It is not an accuracy measurement.
 
 | Area | State |
 |---|---|

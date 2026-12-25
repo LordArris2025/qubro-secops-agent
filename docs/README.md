@@ -1,5 +1,7 @@
 # Documentation index
 
+Qubro SecOps Agent uses Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL), Tavily, Composio and Toloka.
+
 Suggested reading order for a reviewer:
 
 1. [JUDGES.md](../JUDGES.md): one page, criteria and evidence

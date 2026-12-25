@@ -1,5 +1,7 @@
 # Run guide
 
+Qubro SecOps Agent uses Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL), Tavily, Composio and Toloka.
+
 ## Before you start
 
 Python 3.11 or newer. `tesseract-ocr` is recommended for image redaction (`brew install tesseract` or

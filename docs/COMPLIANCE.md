@@ -3,6 +3,8 @@
 Status words: **Met** (evidence in this repository), **Pending** (to be done before submission).
 This is the author's own checklist, not an official ruling. The Official Rules govern.
 
+Project technologies: Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL), Tavily, Composio, Toloka.
+
 | Requirement | Status | Evidence |
 |---|---|---|
 | Uses Nebius Token Factory and/or Nebius AI Cloud with a direct runtime call | Met | [`app/clients/nebius.py`](../app/clients/nebius.py) posts to `/chat/completions`; [live answer](evidence/README.md) |
@@ -18,6 +20,6 @@ This is the author's own checklist, not an official ruling. The Official Rules g
 | Feedback on Nebius and partner technology | **Pending** (submission form) | |
 | Materials in English | Met | |
 | New project, or significant updates explained | Met | Built for this hackathon from v1; [CHANGELOG](../CHANGELOG.md) and git history |
-| Works as described | Met for the documented scope | [Status table](../README.md#status-v32---read-this-first), `make test` |
+| Works as described | Met for the documented scope | [Status table](../README.md#status-v33---read-this-first), `make test` |
 | Third-party software and licences listed | Met | [THIRD_PARTY.md](../THIRD_PARTY.md) |
 | Free to test until judging ends | Met for replay mode | No key or payment needed. Live mode uses the reviewer's own accounts |

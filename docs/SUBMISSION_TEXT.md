@@ -2,6 +2,8 @@
 
 **Qubro SecOps Agent: evidence-grounded triage, human-approved action**
 
+**Built with Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL), Tavily, Composio and Toloka.**
+
 Security analysts get screenshots, network diagrams and logs, and need to know what happened and what to do. A model can
 read them, but it can also invent a CVE or a fix. Qubro lets the model propose, and lets sources and people decide.
 
