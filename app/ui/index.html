@@ -64,11 +64,12 @@
       <div class="row">
         <select id="fixture"><option value="">(choose a bundled fixture)</option></select>
         <button id="runFixture" class="primary">Run fixture</button>
-        <span class="muted">or</span>
-        <input id="files" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.txt,.log,.json,.csv">
-        <button id="runUpload">Upload</button>
+        <span class="muted upload">or</span>
+        <input id="files" class="upload" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.txt,.log,.json,.csv">
+        <button id="runUpload" class="upload">Upload</button>
       </div>
       <div id="ticker"></div>
+      <div id="replayBanner" class="warn" style="margin-top:8px;font-weight:700" hidden></div>
       <div id="notice" class="muted" style="margin-top:6px"></div>
     </div>
     <div class="panel" style="margin-top:14px">
@@ -123,6 +124,6 @@
     <div class="muted">A live run can take up to a minute. Please wait.</div>
   </div>
 </div>
-<script src="/static/app.js?v=25"></script>
+<script src="/static/app.js?v=30"></script>
 </body>
 </html>

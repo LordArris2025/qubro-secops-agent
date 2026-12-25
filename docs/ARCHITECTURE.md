@@ -89,9 +89,15 @@ More in [PRIVACY.md](../PRIVACY.md).
 | OCR unavailable in live mode | The image is refused unless explicitly overridden |
 | Live GitHub call fails | The approval is spent; a new approval is required, never a silent retry |
 
+## Public demo mode
+
+With `PUBLIC_DEMO=true` the app takes bundled fixtures only, never writes to GitHub, and caps live runs per day. When
+the cap is reached or a live service fails, it answers from replay and says so on screen and in the result
+(`demo_fallback`). Setup: [DEPLOY.md](DEPLOY.md).
+
 ## Testing
 
-`make test` runs 197 tests with mocked external services. `scripts/smoke_*.py` check the live services with your own keys.
+`make test` runs 205 tests with mocked external services. `scripts/smoke_*.py` check the live services with your own keys.
 `make bench` runs the harness; with placeholder answers it measures plumbing, not model accuracy.
 
 ## Known limitations

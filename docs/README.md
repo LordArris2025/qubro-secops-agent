@@ -9,6 +9,7 @@ Suggested reading order for a reviewer:
 5. [evidence/](evidence/README.md): a real model answer
 
 Also: [PRIVACY.md](../PRIVACY.md), [THIRD_PARTY.md](../THIRD_PARTY.md), [CHANGELOG.md](../CHANGELOG.md),
+[DEPLOY.md](DEPLOY.md),
 [model-endpoint-notes.md](model-endpoint-notes.md), [live-integration-notes.md](live-integration-notes.md),
 [SUBMISSION_TEXT.md](SUBMISSION_TEXT.md).
 

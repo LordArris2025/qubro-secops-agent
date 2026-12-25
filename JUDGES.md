@@ -6,6 +6,7 @@
 | Hackathon | Nebius AI Builder Hackathon |
 | Source code and licence | This repository, [Apache-2.0](LICENSE) |
 | Demo video (under 3 minutes) | **Pending:** link to be added before submission |
+| Live demo | **Pending:** link to be added once deployed. No login; bundled cases only; live runs are capped per day, then labelled replay |
 | How to run | Local. No API key needed for replay mode: [30-second way to try it](#30-second-way-to-try-it) |
 | Nebius product | Token Factory (direct API), model `nvidia/Nemotron-3.5-Super-VL` |
 | Partner tools | Tavily, Composio, Toloka |
@@ -63,7 +64,7 @@ structured findings.
 
 | Criterion | Short answer | Evidence |
 |---|---|---|
-| Technological implementation | A typed pipeline around one multimodal call: local redaction, schema validation and repair, deterministic citation verifier, computed blast radius, HMAC approval bound to the payload, hash-chained audit, 197 automated tests | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [`app/`](app), [`tests/`](tests) |
+| Technological implementation | A typed pipeline around one multimodal call: local redaction, schema validation and repair, deterministic citation verifier, computed blast radius, HMAC approval bound to the payload, hash-chained audit, 205 automated tests | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [`app/`](app), [`tests/`](tests) |
 | Presentation and documentation | This page, run guide, architecture, compliance table, deck, PDF, diagrams | [docs/README.md](docs/README.md) |
 | Potential impact | For security analysts and small teams without a large SOC: faster first triage without trusting unsupported claims. Time saved has **not** been measured | [README.md](README.md#who-it-is-for) |
 | Quality of the idea | The model is never the authority: sources decide "verified", people decide the rest and every action | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#trust-rules) |

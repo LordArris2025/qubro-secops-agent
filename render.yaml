@@ -1,0 +1,30 @@
+# Render Blueprint for the public demo. Secret values are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: qubro-secops-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: REPLAY_MODE
+        value: "false"
+      - key: DRY_RUN
+        value: "true"
+      - key: DEMO_DAILY_LIMIT
+        value: "20"
+      - key: NEBIUS_BASE_URL
+        value: https://api.tokenfactory.nebius.com/v1/
+      - key: NEBIUS_MODEL
+        value: nvidia/Nemotron-3.5-Super-VL
+      - key: NEBIUS_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: TOLOKA_API_KEY
+        sync: false
+      - key: TOLOKA_PIPELINE_ID
+        sync: false
+      - key: APPROVAL_SECRET
+        generateValue: true

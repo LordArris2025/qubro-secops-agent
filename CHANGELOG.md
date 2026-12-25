@@ -2,6 +2,19 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v30
+
+Public demo mode, so that the app can be hosted with no login.
+
+- New: `PUBLIC_DEMO`, `DEMO_DAILY_LIMIT`: fixtures only, no GitHub writes, daily cap on live runs, labelled replay
+  when the cap is reached or Nebius / Tavily fails, cached source lookups.
+- New: `render.yaml`, `.dockerignore` (keeps `.env` out of images), `docs/DEPLOY.md`.
+- `HEAD /healthz` and `live_available` for uptime monitors; a live run no longer blocks other requests.
+- UI: a REPLAY banner on every replay answer.
+
+Not changed: live write rules outside the demo, PDF, deck and video (they describe v27). Not tested: Docker build,
+Render deployment, and the demo with real keys.
+
 ## v29
 
 Documentation for first-screening reviewers.

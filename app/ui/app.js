@@ -13,11 +13,18 @@ async function api(path, opts) {
   return body;
 }
 
-async function init() {
+async function showStatus() {
   try {
     const h = await api("/healthz");
-    $("mode").textContent = `${h.version} | ${h.mode} mode | dry-run ${h.dry_run ? "ON" : "OFF"} | Composio live: ${h.composio_live_wired ? (h.composio_live_tested ? "tested once (test account)" : "wired, untested") : "not wired"}`;
+    if (h.public_demo) document.querySelectorAll(".upload").forEach((el) => { el.hidden = true; });
+    $("mode").textContent = h.public_demo
+      ? `${h.version} | public demo | ${h.mode === "live" ? `live runs today ${h.live_runs_today} of ${h.live_daily_limit}` : "replay mode"} | GitHub writes disabled`
+      : `${h.version} | ${h.mode} mode | dry-run ${h.dry_run ? "ON" : "OFF"} | Composio live: ${h.composio_live_wired ? (h.composio_live_tested ? "tested once (test account)" : "wired, untested") : "not wired"}`;
   } catch (e) { $("mode").textContent = "backend unreachable"; }
+}
+
+async function init() {
+  await showStatus();
   try {
     const list = await api("/api/v1/fixtures");
     const sel = $("fixture");
@@ -44,13 +51,14 @@ function setBusy(on) {
 
 async function run(form) {
   $("notice").textContent = "";
+  $("replayBanner").hidden = true;
   $("actionOut").textContent = "";
   renderTicker([]);
   let data;
   setBusy(true);
   try {
     data = await api("/api/v1/incidents", { method: "POST", body: form });
-  } catch (e) { $("notice").innerHTML = `<span class="err">${esc(e.message)}</span>`; return; } finally { setBusy(false); }
+  } catch (e) { $("notice").innerHTML = `<span class="err">${esc(e.message)}</span>`; return; } finally { setBusy(false); showStatus(); }
   current = data;
   const seen = [];
   const es = new EventSource(`/api/v1/incidents/${data.incident_id}/events`);
@@ -60,6 +68,9 @@ async function run(form) {
 }
 
 function render(d) {
+  $("replayBanner").hidden = d.mode !== "replay";
+  $("replayBanner").textContent = "REPLAY: placeholder recorded answer, not a live model answer." +
+    (d.demo_fallback ? ` Shown because ${d.demo_fallback}.` : "");
   const warns = [...(d.warnings || [])];
   if (d.injection_flags.length) warns.push(`${d.injection_flags.length} prompt-injection pattern(s) flagged in evidence and ignored`);
   if (d.overlay_dropped.length) warns.push(`${d.overlay_dropped.length} invalid bounding box(es) dropped`);

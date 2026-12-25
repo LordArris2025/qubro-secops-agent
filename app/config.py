@@ -54,6 +54,8 @@ class Settings(BaseModel):
     replay_mode: bool = True
     replay_record: bool = False
     allow_unredacted_images: bool = False
+    public_demo: bool = False  # login-free hosted demo: fixtures only, no GitHub writes, daily live cap
+    demo_daily_limit: int = 20
     redact_ips: str = "public"  # public | all | none
     approval_secret: str = Field(default_factory=lambda: secrets.token_hex(32), repr=False)
     approval_ttl_seconds: int = 600
@@ -85,7 +87,9 @@ def load_settings(use_dotenv: bool = True) -> Settings:
     repos = [r.strip() for r in (env("ALLOWED_REPOS") or "").split(",") if r.strip()]
     # So a fresh clone can try Approve and Execute: in dry-run only, an empty allowlist gets an example name.
     # Nothing is sent in dry-run. With DRY_RUN=false the list stays empty and every write is refused.
-    if not repos and _bool(env("DRY_RUN"), True):
+    public_demo = _bool(env("PUBLIC_DEMO"), False)
+    dry_run = public_demo or _bool(env("DRY_RUN"), True)
+    if not repos and dry_run:
         repos = [DRY_RUN_EXAMPLE_REPO]
     kwargs: dict = dict(
         nebius_api_key=env("NEBIUS_API_KEY", ""),
@@ -97,7 +101,9 @@ def load_settings(use_dotenv: bool = True) -> Settings:
         toloka_pipeline_id=env("TOLOKA_PIPELINE_ID", ""),
         composio_user_id=env("COMPOSIO_USER_ID") or "qubro-secops-demo",
         allowed_repos=repos,
-        dry_run=_bool(env("DRY_RUN"), True),
+        dry_run=dry_run,
+        public_demo=public_demo,
+        demo_daily_limit=int(env("DEMO_DAILY_LIMIT") or 20),
         replay_mode=_bool(env("REPLAY_MODE"), True),
         replay_record=_bool(env("REPLAY_RECORD"), False),
         allow_unredacted_images=_bool(env("ALLOW_UNREDACTED_IMAGES"), False),
