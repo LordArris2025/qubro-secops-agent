@@ -2,6 +2,12 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v31
+
+- Documentation: link to the demo video in README, JUDGES and the compliance table.
+
+Not changed: application code, PDF, deck.
+
 ## v30
 
 Public demo mode, so that the app can be hosted with no login.

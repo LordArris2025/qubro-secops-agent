@@ -5,7 +5,7 @@
 | Project | Qubro SecOps Agent: evidence-grounded, multimodal SecOps triage with human-approved remediation |
 | Hackathon | Nebius AI Builder Hackathon |
 | Source code and licence | This repository, [Apache-2.0](LICENSE) |
-| Demo video (under 3 minutes) | **Pending:** link to be added before submission |
+| Demo video (under 3 minutes) | https://youtu.be/OuHsLxv8uZU |
 | Live demo | **Pending:** link to be added once deployed. No login; bundled cases only; live runs are capped per day, then labelled replay |
 | How to run | Local. No API key needed for replay mode: [30-second way to try it](#30-second-way-to-try-it) |
 | Nebius product | Token Factory (direct API), model `nvidia/Nemotron-3.5-Super-VL` |
