@@ -63,7 +63,7 @@ structured findings.
 |---|---|---|---|
 | Tavily | Finds and extracts sources for each CVE / fixed-version claim, from allowlisted domains only | [`app/clients/tavily.py`](app/clients/tavily.py) | Run live, including Log4Shell |
 | Composio | Creates the GitHub issue, only after human approval | [`app/clients/composio_gh.py`](app/clients/composio_gh.py) | Run live on a test account and test repository |
-| Toloka | Human expert review of claims no trusted source supports | [`app/clients/toloka.py`](app/clients/toloka.py) | One trial run, read live by the app. Upload and run start are manual |
+| Toloka | Human expert review of claims no trusted source supports | [`app/clients/toloka.py`](app/clients/toloka.py) | One trial run, read live by the app. Upload and run start are manual ([screenshot](docs/evidence/README.md#toloka-human-expert-review)) |
 
 ## The judging criteria and where to look
 
