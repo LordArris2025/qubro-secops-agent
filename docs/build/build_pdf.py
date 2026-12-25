@@ -31,7 +31,7 @@ from reportlab.platypus.tableofcontents import TableOfContents
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "Qubro_SecOps_Agent_System_Documentation.pdf"
 VERSION = (ROOT / "VERSION").read_text().strip()
-DATE = "24 December 2026"
+DATE = "25 December 2026"
 INK, GOLD, PALE, LINE = map(colors.HexColor, ("#2B2205", "#8A6A00", "#FFF6CC", "#D9C77A"))
 W = A4[0] - 36 * mm
 
@@ -108,10 +108,12 @@ def story(fig: dict) -> list:
     s += table([["Item", "Value"], ["Version", f"{VERSION} (documents the code at this release)"], ["Date", DATE],
                 ["Author", "Hasrizal Husin"], ["Repository", "github.com/LordArris2025/qubro-secops-agent"],
                 ["Licence", "Apache-2.0"],
+                ["Live demo", "qubro-secops-agent.onrender.com (no login; the first load may take about a minute)"],
+                ["Video", "youtu.be/OuHsLxv8uZU"],
                 ["Stack", "Python 3.11+, FastAPI, Pydantic v2, networkx, Pillow + Tesseract OCR, SQLite; Nebius Token Factory "
                           "(NVIDIA Nemotron 3.5 Super VL), Tavily, Composio Tool Router, Toloka"]], [0.2, 0.8])
-    s += [P("Honesty note. This document separates what is implemented and tested from what has been run live. "
-            "Section 2 lists the status of every integration. No model-accuracy claim is made anywhere in it.")]
+    s += [P("Built with Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL), Tavily, Composio and Toloka. This document "
+            "separates what is implemented and tested from what has been run live; section 2 lists the status of every integration.")]
     toc = TableOfContents()
     toc.levelStyles = [ParagraphStyle("toc", parent=base, fontSize=10.5, leading=17)]
     s += [PageBreak(), Paragraph("Contents", H2), toc, PageBreak()]
@@ -132,23 +134,27 @@ def story(fig: dict) -> list:
     s += [P("1.2 What it deliberately does not do", H2)] + bullets(
         "It does not isolate hosts, change firewall rules or patch anything. The isolation plan is drafted text, never executed.",
         "It does not let the model choose tools, repositories or URLs. Orchestration is code.",
-        "It does not claim detection accuracy. Replay benchmarks measure pipeline plumbing only.",
         "It does not send raw evidence outside the machine it runs on.")
 
     s += [P("2. Status and provenance", H1), P(f"Status at {VERSION}, {DATE}. 'Live' means run against the real service by the "
           "author on his own machine; 'mocked' means covered by tests with fake HTTP or SDK objects.")]
     s += table([["Area", "State", "Evidence"],
-        ["Pipeline, verifier, redaction, approval, audit, overlay, graph, UI, API", "Implemented, tested", "194 automated tests; ruff clean"],
+        ["Pipeline, verifier, redaction, approval, audit, overlay, graph, UI, API", "Implemented, tested", "205 automated tests; ruff clean"],
         ["Replay mode (no keys)", "Works", "Synthetic placeholder responses, not model output"],
-        ["Nebius Token Factory", "Run live", "22-23 Dec 2026: fixtures f01-f05 and f21 in the app. First answers failed the schema; fixed in v13-v14. Not scored"],
+        ["Nebius Token Factory", "Run live", "22-23 Dec 2026: fixtures f01-f05 and f21 in the app. First answers failed the schema; fixed in v13-v14. 25 Dec: f21 on the hosted demo"],
         ["Tavily", "Run live", "21 Dec smoke test; 23 Dec live runs, including cve.org sources for CVE-2021-44228 (f21)"],
         ["Composio / GitHub", "Run live", "21 Dec script write; 23 Dec issues from the app into a test repository. That run created a duplicate, fixed in v23 (fix covered by tests, not re-run live)"],
         ["Approve and execute through the UI", "Run live", "Dry-run on 22 Dec; real write on 23 Dec"],
         ["Toloka expert review", "Run once; reader confirmed live", "23 Dec: 2 test claims, 1 expert, $2.82. 24 Dec: the app read the result"],
+        ["Hosted public demo", "Run live", "Render, 25 Dec 2026: live model answer for f21, claim verified from cve.org"],
         ["Tiling for large screenshots", "Unit-tested only", "Fake client; not run against the real model"],
         ["Recorder for live responses", "Written, not wired", "Not reachable from the API yet"],
-        ["Benchmark harness", "Works", "Current numbers measure plumbing, not accuracy"]], [0.33, 0.19, 0.48])
+        ["Benchmark harness", "Works", "Checks the pipeline on replay data"]], [0.33, 0.19, 0.48])
 
+    s += [P("2.1 Evidence", H2)]
+    ev = ROOT / "docs" / "evidence"
+    s += picture(ev / "live-run-f21.png", "Live run on the hosted demo, f21: Nemotron on Nebius, claim verified from cve.org (25 Dec 2026).", max_h=85 * mm)
+    s += [Spacer(1, 8)] + picture(ev / "toloka-panel.png", "Toloka expert verdicts read by the app (trial run of 23 Dec 2026).", max_h=85 * mm)
     s += [PageBreak(), P("3. System architecture", H1)]
     s += picture(fig["arch"], "Figure 1. Components and trust zones. The app only reads from Toloka.", max_h=125 * mm)
     s += [Spacer(1, 8), P("3.1 Components", H2)]
@@ -261,7 +267,7 @@ def story(fig: dict) -> list:
     s += table([["Test claim (written by the author)", "Expert verdict", "Reason given (summarised)"],
         ["log4j-core 2.14.1 is affected by CVE-2021-44228 (Log4Shell).", "correct", "NVD lists 2.14.1 inside the affected range"],
         ["Version 2.5.0 fixes CVE-2099-1002. (invented CVE)", "incorrect", "No record on NVD or cve.org"]], [0.5, 0.17, 0.33])
-    s += [P("Two claims and one expert show that the loop works. They are not a measure of accuracy.")]
+    s += [P("Two claims and one expert show that the loop works.")]
 
     s += [P("12. Security model", H1)]
     s += table([["Threat", "Mitigation", "Residual risk"],
@@ -304,30 +310,39 @@ def story(fig: dict) -> list:
         ["ALLOW_UNREDACTED_IMAGES", "false", "Override when OCR is unavailable"],
         ["REPLAY_RECORD", "false", "Recorder, not yet wired to the API"],
         ["TILE_MAX_SIDE, TILE_SIZE, TILE_OVERLAP, TILE_MAX", "2048, 1280, 0.15, 6", "Tiling"],
-        ["DATA_DIR", "./data", "approvals.db and audit.jsonl"]], [0.45, 0.22, 0.33])
+        ["DATA_DIR", "./data", "approvals.db and audit.jsonl"],
+        ["PUBLIC_DEMO, DEMO_DAILY_LIMIT", "false / 20", "Login-free hosted demo and its daily live-run cap"]], [0.45, 0.22, 0.33])
     s += [Preformatted("cp .env.example .env && docker compose up --build     # replay, no keys\n"
                        "bash run.sh replay        # without Docker, opens Chrome\n"
                        "bash run.sh               # live Nebius + Tavily, dry-run\n"
                        "python scripts/smoke_nebius.py | smoke_tavily.py | smoke_composio.py | smoke_toloka.py", CODE)]
 
-    s += [P("15. Testing and benchmark", H1), P("194 tests (pytest) and ruff. External services are mocked, and tests never read a real .env. "
+    s += [P("14.1 Public demo mode", H2), P("PUBLIC_DEMO=true makes a login-free hosted demo. It is deployed on Render (Docker, free plan).")]
+    s += bullets(
+        "Bundled cases only; uploads are refused. GitHub writes are off: dry-run is forced and the Composio key is dropped.",
+        f"At most DEMO_DAILY_LIMIT live runs a day (default 20, UTC day). Source lookups are cached; {2} live runs at most in parallel.",
+        "When the cap is reached, or Nebius or Tavily fails, the answer comes from replay and the page shows a REPLAY banner with the reason.",
+        "GET /healthz reports public_demo, live_available, live_runs_today and live_daily_limit.",
+        "Counters, the cache and incidents are held in memory; only the last 50 incidents are kept.")
+
+    s += [P("15. Testing and benchmark", H1), P("205 tests (pytest) and ruff. External services are mocked, and tests never read a real .env. "
           "Areas: verifier and allowlist, redaction, upload validation, pipeline and API for every bundled case, approval (replay, "
           "expiry, tampering, concurrency), single publishing, audit chain, clients, tiling, Toloka reader, publication scanner.")]
     s += [P("21 synthetic cases live in fixtures/cases/, including fake CVE, wrong fixed version, version boundary (2.4.1 vs 2.4.10), "
             "untrusted source, two prompt injections, secrets, a benign case, a large screenshot (f17) and f21, an invented log naming the real Log4Shell CVE.")]
     s += [P("python bench/run_bench.py writes bench/metrics.json. In replay mode the model output is a placeholder written from the same "
-            "ground truth, so near-perfect scores measure plumbing, not accuracy. Accuracy can only be reported from recorded live responses.")]
+            "ground truth, so it checks the pipeline only.")]
 
     s += [P("16. Limitations and next steps", H1)] + bullets(
-        "No accuracy result yet: wire the recorder, record live responses, then run the benchmark on them.",
+        "Wire the recorder, record live responses for the 21 cases, then run the benchmark on them.",
         "Tiling has not been run against the real model.",
         "Only the first image of an incident is analysed; only IPv4 is tokenised; injection heuristics are English-only.",
-        "Single analyst and single process: no user authentication; incidents and the one-write block are lost on restart.",
+        "Single analyst and single process: no user authentication; incidents, the one-write block and demo counters are lost on restart.",
         "One action type (GitHub issue). Isolation and patch steps are text only.",
         "The Toloka loop is manual on the upload side and has been run once.")
 
     s += [P("Appendix A. Repository layout", H1), Preformatted(
-        "app/        main.py pipeline.py schemas.py config.py\n"
+        "app/        main.py pipeline.py schemas.py config.py demo.py\n"
         "  ingest/   validator.py redactor.py injection.py\n"
         "  core/     approval.py audit.py verifier.py overlay.py locate.py graph.py scoring.py tiling.py\n"
         "  clients/  nebius.py tavily.py composio_gh.py toloka.py\n"
@@ -346,7 +361,10 @@ def story(fig: dict) -> list:
         ["v19-v20", "Royal yellow theme"], ["v21-v23", "Code-computed blast radius; Log4Shell case; one real publish per incident"],
         ["v24-v25", "Read-only Toloka panel and claim export; experimental header fix"],
         ["v26", "Documentation and deck brought up to date"],
-        ["v27", "Toloka presented as the human expert stage; Toloka added to the banner"]], [0.15, 0.85])
+        ["v27", "Toloka presented as the human expert stage; Toloka added to the banner"],
+        ["v28-v29", "Reviewer documentation"], ["v30", "Public demo mode and Render deployment files"],
+        ["v31-v38", "Video and demo links, partner names up front, evidence screenshots, clean-up"],
+        ["v39", "This document and the deck brought up to date"]], [0.15, 0.85])
     s += [P("Appendix C. Glossary", H1)]
     s += table([["Term", "Meaning"], ["IOC", "Indicator of compromise"], ["Blast radius", "Assets within N graph hops of a compromised node"],
         ["Needle", "The exact identifier a claim must find in a source"], ["Grounding", "Fetching external sources so a claim can be checked"],

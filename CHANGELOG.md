@@ -2,6 +2,13 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v39
+
+- System documentation PDF and pitch deck brought up to date: hosted demo, public demo mode, 205 tests, live
+  evidence screenshots.
+
+Not changed: application code, tests, fixtures, video.
+
 ## v38
 
 - Removed `docs/demo-script.md` (internal recording notes).
