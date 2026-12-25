@@ -10,6 +10,10 @@ Evidence-grounded, multimodal SecOps triage with human-approved remediation: Nem
 Tavily finds the sources, Toloka experts review what stays unsupported, and Composio acts only after approval.
 Built for the **Nebius AI Builder Hackathon** (Submission Period began Dec 18, 2026). Licensed under Apache-2.0.
 
+**The problem:** a security analyst has to triage an incident from screenshots, diagrams and logs, and an AI model can
+invent a CVE or a fix. **The answer:** a deterministic Citation Verifier marks a claim verified only when a trusted
+source supports it, and nothing is written without human approval.
+
 ## Built with Nebius, Tavily, Composio and Toloka
 
 | Technology | What it does in Qubro | Code |
@@ -64,7 +68,7 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v40) - read this first
+## Status (v41) - read this first
 
 "Live" means run by the author against the real service.
 

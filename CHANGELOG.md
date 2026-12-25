@@ -2,6 +2,12 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v41
+
+- README: the problem and the Citation Verifier stated near the top.
+
+Not changed: application code, tests, PDF, deck.
+
 ## v40
 
 - README: new section on how NVIDIA Nemotron and Nebius Token Factory are used.
