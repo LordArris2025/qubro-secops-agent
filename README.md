@@ -30,6 +30,24 @@ Pitch deck: [`docs/Qubro_SecOps_Agent_Deck.pptx`](docs/Qubro_SecOps_Agent_Deck.p
 More: [run guide](docs/USER_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [compliance](docs/COMPLIANCE.md),
 [live evidence](docs/evidence/README.md), [documentation index](docs/README.md). [Demo video](https://youtu.be/OuHsLxv8uZU).
 
+## How NVIDIA Nemotron and Nebius Token Factory are used
+
+**NVIDIA Nemotron 3.5 Super VL** (`nvidia/Nemotron-3.5-Super-VL`) is the model that reads the evidence. One multimodal
+request carries the redacted screenshot, topology diagram and log text. It returns strict JSON: indicators, bounding
+boxes, a topology graph, hypotheses and claims. Code then validates the answer, checks the claims against sources and
+computes severity and blast radius.
+
+**Where Nebius Token Factory accelerated the work:**
+
+- Hosted inference: no GPU to provision and no model to serve, so the app runs on a small free web host.
+- One vision-language call replaces separate steps for reading a screenshot, a diagram and logs.
+- The chat completions API let the client be a short, direct HTTPS call with no third-party model router
+  ([nebius.py](app/clients/nebius.py)).
+- A smoke script ([smoke_nebius.py](scripts/smoke_nebius.py)) made it quick to test prompts on a fixture; it is how the
+  schema and bounding-box problems were found and fixed.
+
+Token Factory is the only Nebius service this project uses.
+
 ## Who it is for
 
 Security analysts and small teams who must triage an incident from screenshots, diagrams and logs without trusting
@@ -46,7 +64,7 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v39) - read this first
+## Status (v40) - read this first
 
 "Live" means run by the author against the real service.
 
