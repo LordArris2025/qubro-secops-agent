@@ -2,6 +2,13 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v32
+
+- Documentation: link to the hosted demo. The Docker build and deployment on Render work, and one live run with real
+  keys was checked by the author (25 Dec 2026).
+
+Not changed: application code, PDF, deck. `docker compose` is still untested.
+
 ## v31
 
 - Documentation: link to the demo video in README, JUDGES and the compliance table.

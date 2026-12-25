@@ -6,7 +6,7 @@
 | Hackathon | Nebius AI Builder Hackathon |
 | Source code and licence | This repository, [Apache-2.0](LICENSE) |
 | Demo video (under 3 minutes) | https://youtu.be/OuHsLxv8uZU |
-| Live demo | **Pending:** link to be added once deployed. No login; bundled cases only; live runs are capped per day, then labelled replay |
+| Live demo | https://qubro-secops-agent.onrender.com . No login, first load may take about a minute; bundled cases only; live runs are capped per day, then labelled replay |
 | How to run | Local. No API key needed for replay mode: [30-second way to try it](#30-second-way-to-try-it) |
 | Nebius product | Token Factory (direct API), model `nvidia/Nemotron-3.5-Super-VL` |
 | Partner tools | Tavily, Composio, Toloka |
@@ -17,6 +17,9 @@ the model **propose** and lets code and people **decide**: claims are checked ag
 claims go to a human expert, and nothing is written to GitHub without a signed human approval.
 
 ## 30-second way to try it
+
+**Fastest:** open the [live demo](https://qubro-secops-agent.onrender.com), pick `f21-log4shell`, click **Run fixture**. It calls Nemotron and Tavily live
+unless a REPLAY banner says otherwise. Or run it yourself:
 
 ```bash
 git clone https://github.com/LordArris2025/qubro-secops-agent.git

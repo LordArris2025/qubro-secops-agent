@@ -11,6 +11,8 @@ Full technical write-up: [`docs/Qubro_SecOps_Agent_System_Documentation.pdf`](do
 
 Pitch deck: [`docs/Qubro_SecOps_Agent_Deck.pptx`](docs/Qubro_SecOps_Agent_Deck.pptx).
 
+**[Live demo](https://qubro-secops-agent.onrender.com)** (no login; the first load may take about a minute).
+
 **Judges and reviewers: start with [JUDGES.md](JUDGES.md)** (one page: criteria, evidence, 30-second test).
 More: [run guide](docs/USER_GUIDE.md), [architecture](docs/ARCHITECTURE.md), [compliance](docs/COMPLIANCE.md),
 [live model answer](docs/evidence/README.md), [documentation index](docs/README.md). [Demo video](https://youtu.be/OuHsLxv8uZU).
@@ -35,7 +37,7 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v31) - read this first
+## Status (v32) - read this first
 
 "Live" means run by the author on his own machine against the real service. It is not an accuracy measurement.
 
@@ -47,7 +49,7 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 | Tavily | Run live, including sources for a real CVE (f21, Log4Shell) |
 | Composio / GitHub | Live issues created in a throw-away repository on a separate test GitHub account (21 and 23 Dec 2026). The 23 Dec run from the app created a duplicate; fixed in v23 (covered by tests, not re-run live). Dry-run is the default; live writes need `DRY_RUN=false`, `ALLOWED_REPOS` and a human approval |
 | Toloka human expert review | The human stage for claims that no trusted source supports. The app reads verdicts and never changes a verifier result. One trial run (23 Dec 2026): 2 test claims, 1 expert, $2.82. The in-app reader read the result live (24 Dec 2026). Upload and run start are manual |
-| Public demo mode | `PUBLIC_DEMO=true` for a login-free hosted demo ([deploy guide](docs/DEPLOY.md)). Tested with fake services; **not yet deployed** |
+| Public demo mode | `PUBLIC_DEMO=true` for a login-free hosted demo ([deploy guide](docs/DEPLOY.md)). Deployed on Render; one live run of f21 by the author (25 Dec 2026): live model answer, one claim verified from cve.org |
 | Fixtures | 21 synthetic cases (f21 names a real public CVE), incl. adversarial ones (fake CVE, wrong fixed version, 2.4.1 vs 2.4.10, untrusted source, prompt injection, half-fake CVE chain) and a benign case |
 | Large screenshots | Tiling fallback is unit-tested with a fake client; **not yet run against the real model** |
 | Benchmark | Harness works. Current numbers measure **pipeline plumbing, not model accuracy** |

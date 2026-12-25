@@ -5,6 +5,8 @@
 Security analysts get screenshots, network diagrams and logs, and need to know what happened and what to do. A model can
 read them, but it can also invent a CVE or a fix. Qubro lets the model propose, and lets sources and people decide.
 
+Live demo (no login): https://qubro-secops-agent.onrender.com
+
 **What it does**
 - Redacts secrets and public IPs locally before anything is sent.
 - Reads the screenshot, diagram and logs and returns indicators, boxes on the image, a topology and claims.
