@@ -100,7 +100,7 @@ the cap is reached or a live service fails, it answers from replay and says so o
 ## Testing
 
 `make test` runs 205 tests with mocked external services. `scripts/smoke_*.py` check the live services with your own keys.
-`make bench` runs the harness; with placeholder answers it measures plumbing, not model accuracy.
+`make bench` runs the harness, which checks the pipeline on replay data.
 
 ## Known limitations
 

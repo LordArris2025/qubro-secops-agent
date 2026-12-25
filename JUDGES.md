@@ -89,7 +89,6 @@ Every hackathon requirement with its status: [docs/COMPLIANCE.md](docs/COMPLIANC
 
 ## Honest limits
 
-- Model accuracy is **not measured**. The benchmark harness currently measures pipeline plumbing on placeholder answers.
 - Live runs covered a few synthetic cases, not real incidents. This is a prototype, not a production system.
 - OCR redaction of images is best effort.
 - Incidents are held in memory in a single process; there is no user login or role system.

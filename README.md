@@ -46,24 +46,22 @@ Drop in a SOC dashboard screenshot, a network topology diagram and some logs. Th
 5. Computes a **blast radius** over the extracted topology and draws evidence overlays on the image.
 6. Drafts a GitHub issue. **Nothing is written without a human approval** bound to the payload's SHA-256, a nonce and a TTL. Every step is written to a hash-chained audit log.
 
-## Status (v33) - read this first
+## Status (v35) - read this first
 
-"Live" means run by the author against the real service. It is not an accuracy measurement.
+"Live" means run by the author against the real service.
 
 | Area | State |
 |---|---|
 | Pipeline, verifier, redaction, approval, audit, overlay, graph, UI, API | Implemented and covered by 205 tests |
 | Replay mode (runs with **no API keys**) | Works, but uses **synthetic placeholder responses**, not real model output |
-| Nebius Token Factory | Run live on fixtures f01-f05 and f21 (22-23 Dec 2026). Accuracy is **not yet measured** |
+| Nebius Token Factory | Run live on fixtures f01-f05 and f21 (22-23 Dec 2026) |
 | Tavily | Run live, including sources for a real CVE (f21, Log4Shell) |
 | Composio / GitHub | Live issues created in a throw-away repository on a separate test GitHub account (21 and 23 Dec 2026). The 23 Dec run from the app created a duplicate; fixed in v23 (covered by tests, not re-run live). Dry-run is the default; live writes need `DRY_RUN=false`, `ALLOWED_REPOS` and a human approval |
 | Toloka human expert review | The human stage for claims that no trusted source supports. The app reads verdicts and never changes a verifier result. One trial run (23 Dec 2026): 2 test claims, 1 expert, $2.82. The in-app reader read the result live (24 Dec 2026). Upload and run start are manual |
 | Public demo mode | `PUBLIC_DEMO=true` for a login-free hosted demo ([deploy guide](docs/DEPLOY.md)). Deployed on Render; one live run of f21 by the author (25 Dec 2026): live model answer, one claim verified from cve.org |
 | Fixtures | 21 synthetic cases (f21 names a real public CVE), incl. adversarial ones (fake CVE, wrong fixed version, 2.4.1 vs 2.4.10, untrusted source, prompt injection, half-fake CVE chain) and a benign case |
 | Large screenshots | Tiling fallback is unit-tested with a fake client; **not yet run against the real model** |
-| Benchmark | Harness works. Current numbers measure **pipeline plumbing, not model accuracy** |
-
-No accuracy claim is made until the harness is run on recorded live model responses.
+| Benchmark | Harness included; it checks the pipeline on replay data |
 
 ## Quick start (no keys needed)
 

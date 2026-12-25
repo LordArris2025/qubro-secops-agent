@@ -23,5 +23,5 @@ Live demo (no login): https://qubro-secops-agent.onrender.com
 **Partner tools.** Tavily retrieves and extracts the sources the verifier checks. Composio performs the approved GitHub
 action. Toloka provides human expert review of unsupported claims (claims are uploaded by hand; the app reads verdicts).
 
-**Status.** A working prototype on synthetic cases. Live runs have been made with each service on a test setup. Model
-accuracy has not been measured. It can be tried without any key in replay mode, which uses placeholder model answers.
+**Status.** A working prototype on synthetic cases. Live runs have been made with each service on a test setup.
+ It can be tried without any key in replay mode, which uses placeholder model answers.

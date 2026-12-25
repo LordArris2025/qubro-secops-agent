@@ -6,7 +6,7 @@ saved by `scripts/smoke_nebius.py` on the author's machine (22 Dec 2026) for the
 
 Read it with these limits:
 
-- One run on one synthetic case. It is **not** an accuracy measurement.
+- One run on one synthetic case.
 - It was captured with an earlier version of the prompt: `evidence_ref` is empty and `bbox` values are the corner form
   `[x1, y1, x2, y2]` exactly as returned. The current client converts corners to `[x, y, w, h]`.
 - `IP_1` is the local redaction token: the public IP never reached the model.

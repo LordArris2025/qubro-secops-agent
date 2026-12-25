@@ -20,6 +20,6 @@ Project technologies: Nebius Token Factory (NVIDIA Nemotron 3.5 Super VL), Tavil
 | Feedback on Nebius and partner technology | **Pending** (submission form) | |
 | Materials in English | Met | |
 | New project, or significant updates explained | Met | Built for this hackathon from v1; [CHANGELOG](../CHANGELOG.md) and git history |
-| Works as described | Met for the documented scope | [Status table](../README.md#status-v33---read-this-first), `make test` |
+| Works as described | Met for the documented scope | [Status table](../README.md#status-v35---read-this-first), `make test` |
 | Third-party software and licences listed | Met | [THIRD_PARTY.md](../THIRD_PARTY.md) |
 | Free to test until judging ends | Met for replay mode | No key or payment needed. Live mode uses the reviewer's own accounts |

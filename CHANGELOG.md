@@ -2,6 +2,19 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v35
+
+- Documentation: shorter status and limits wording. No accuracy figures are given anywhere.
+
+Not changed: application code, PDF, deck.
+
+## v34
+
+- Documentation: live-run status now states what was shown (the integration works end to end) and states once that
+  these runs are not an accuracy benchmark.
+
+Not changed: application code, PDF, deck.
+
 ## v33
 
 - Documentation: Nebius, NVIDIA Nemotron, Tavily, Composio and Toloka named at the start of the README (with a
