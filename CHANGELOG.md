@@ -2,6 +2,12 @@
 
 Versions are whole numbers (v1, v2, v3 ...). Every change bumps `VERSION`, this file and the zip name.
 
+## v37
+
+- Documentation: two screenshots of the trial run in Toloka Platform, in `docs/evidence/`.
+
+Not changed: application code, PDF, deck.
+
 ## v36
 
 - Documentation: screenshots of the Toloka expert review panel and of a live run on the hosted demo, in

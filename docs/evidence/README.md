@@ -8,6 +8,15 @@ The app's "Expert review" panel on the hosted demo (25 Dec 2026), reading the tr
 Toloka API: 2 claims, 1 expert, $2.82. The expert judged the Log4Shell claim correct and the invented
 `CVE-2099-1002` claim incorrect, with sources. Claims are uploaded and runs started by hand in Toloka.
 
+### The same run in Toloka Platform
+
+![Toloka Platform run overview: completed, 2 of 2 items done, $2.82 spent](toloka-platform-run.png)
+
+![Toloka Platform experts panel: 3 started training or exam, 1 qualified, 1 submitted](toloka-platform-experts.png)
+
+Pipeline "Verify correctness", run on 23 Dec 2026. Three experts started the training or exam, one qualified and
+submitted the work. Screenshots are cropped from the author's account.
+
 ## Live run on the hosted demo
 
 ![Fixture f21 in live mode: Nemotron 3.5 Super VL, boxes on the screenshot, a claim verified from cve.org](live-run-f21.png)
